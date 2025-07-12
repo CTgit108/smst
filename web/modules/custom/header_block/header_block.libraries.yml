@@ -1,0 +1,19 @@
+header:
+  css:
+    theme:
+      css/header.css: {}
+  js:
+    js/header.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal
+
+admin:
+  css:
+    theme:
+      css/admin.css: {}
+  js:
+    js/admin.js: {}
+  dependencies:
+    - core/jquery
+    - core/drupal

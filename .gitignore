@@ -1,0 +1,31 @@
+# Ignore Composer dependencies
+/vendor/
+
+# Ignore Drupal core and contrib modules/themes
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+
+# Ignore uploaded files
+/web/sites/default/files/
+
+# Ignore IDE/editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore environment/config files
+.env
+*.local.yml
+
+# Ignore backup and log files
+*.bak
+*.log
+
+# Ignore user-specific Drupal settings (uncomment if needed)
+# /web/sites/default/settings.php

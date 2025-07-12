@@ -1,0 +1,170 @@
+footer {
+    background-color: c.$smst-primary-color;
+    @include p-top-bottom();
+    @include p-left-right();
+    color: c.$smst-white-color;
+
+    .footer-grid {
+        display: flex;
+        gap: 40px;
+        flex-direction: column;
+        @include mymedia(1024px) {
+            flex-direction: row;
+        }
+
+        h4 {
+            color: c.$smst-tertiary-color;
+            font-family: f.$roboto-SemiBold;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+
+            @include mymedia(1280px) {
+                font-size: 2rem;
+            }
+        }
+        h6 {
+            font-family: f.$roboto-SemiBold;
+        }
+        .footer-links {
+            margin-bottom: 25px;
+            ul {
+                @include unorder-list();
+                padding-left: 22px;
+                li {
+                    padding: 7px 0px;
+                    list-style-type: disc;
+                    font-family: f.$roboto-Regular;
+                    a {
+                        color: c.$smst-white-color;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+        .contact-address {
+            @include mymedia(1024px) {
+                width: 40%;
+            }
+            .footer_logo {
+                margin-bottom: 25px;
+                object-fit: cover;
+
+                @include mymedia(767px) {
+                    margin-bottom: 25px;
+                    object-fit: contain;
+                }
+            }
+            .contact-list {
+                ul {
+                    @include unorder-list();
+                    li {
+                        padding: 7px 0px;
+                        display: flex;
+                        gap: 8px;
+                        font-size: 1rem;
+                        align-items: center;
+                        &::before {
+                            color: c.$smst-tertiary-color;
+                            font-size: 1.3rem;
+                        }
+                        &.address {
+                            &::before {
+                                content: "\F3E8";
+                                font-family: bootstrap-icons !important;
+                                border: 1px solid #fff;
+                                width: 41px;
+                                height: 34px;
+                                border-radius: 100%;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+                        }
+                        &.phone {
+                            &::before {
+                                content: "\F5BC";
+                                font-family: bootstrap-icons !important;
+                                border: 1px solid #fff;
+                                width: 31px;
+                                height: 32px;
+                                border-radius: 100%;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+                        }
+                        &.fax {
+                            &::before {
+                                content: "\F501";
+                                font-family: bootstrap-icons !important;
+                                border: 1px solid #fff;
+                                width: 34px;
+                                height: 34px;
+                                border-radius: 100%;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+                        }
+                        &.email {
+                            &::before {
+                                content: "\F32F";
+                                font-family: bootstrap-icons !important;
+                                border: 1px solid #fff;
+                                width: 34px;
+                                height: 34px;
+                                border-radius: 100%;
+                                display: flex;
+                                justify-content: center;
+                                align-items: center;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .quick-links {
+            @include mymedia(1024px) {
+                width: 30%;
+            }
+
+            .social-link {
+                display: flex;
+                gap: 8px;
+                a {
+                    display: flex;
+                    background-color: c.$smst-white-color;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 100%;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 1.5rem;
+                    color: c.$smst-primary-color;
+                }
+            }
+        }
+        .important-links {
+            @include mymedia(1024px) {
+                width: 30%;
+            }
+            .visitor {
+                font-size: 1.5rem;
+                letter-spacing: 3px;
+                font-family: f.$roboto-SemiBold;
+            }
+        }
+    }
+    .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        flex-direction: column;
+        gap: 20px;
+        @include mymedia(600px) {
+            flex-direction: row;
+        }
+        a {
+            color: c.$smst-tertiary-color;
+        }
+    }
+}

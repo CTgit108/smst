@@ -1,0 +1,5 @@
+name: 'Header Block'
+type: module
+description: 'Provides a complete header block with logo, navigation, and social media'
+core_version_requirement: ^10 || ^11
+package: Custom

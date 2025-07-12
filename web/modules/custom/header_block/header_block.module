@@ -1,0 +1,26 @@
+<?php
+
+/**
+ * @file
+ * Contains header_block.module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function header_block_theme() {
+  return [
+    'complete_header' => [
+      'variables' => [
+        'social_links' => [],
+        'contact_links' => [],
+        'logo_url' => '',
+        'logo_alt' => '',
+        'site_name' => '',
+        'main_menu' => [],
+        'search_enabled' => TRUE,
+      ],
+      'template' => 'complete-header',
+    ],
+  ];
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {{ attach_library('univ_theme/global-styling') }}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ head_title }}</title>
+    {{ head }}
+    {{ styles }}
+    {{ scripts }}
+  </head>
+  <body{{ attributes }}>
+  <button id="backToTop" title="Go to top">↑</button>
+    {% if page.header %}
+      {{ page.header }}
+    {% endif %}
+    {% if page.primary_menu %}
+      <nav>
+        {{ page.primary_menu }}
+      </nav>
+    {% endif %}
+    {% if page.secondary_menu %}
+      <nav class="secondary-menu">
+        {{ page.secondary_menu }}
+      </nav>
+    {% endif %}
+    {% if page.highlighted %}
+      <div class="highlighted">
+        {{ page.highlighted }}
+      </div>
+    {% endif %}
+    {% if page.help %}
+      <div class="help">
+        {{ page.help }}
+      </div>
+    {% endif %}
+    {% if page.breadcrumb %}
+      <div class="breadcrumb-wrapper">
+        {{ page.breadcrumb }}
+      </div>
+    {% endif %}
+    <div class="layout-container">
+      {% if page.sidebar_first %}
+        <aside class="sidebar-first">{{ page.sidebar_first }}</aside>
+      {% endif %}
+      <main>
+        {% block content %}
+          <div class="content">{{ page.content }}</div>
+        {% endblock %}
+      </main>
+      {% if page.sidebar_second %}
+        <aside class="sidebar-second">{{ page.sidebar_second }}</aside>
+      {% endif %}
+    </div>
+    {% if page.footer %}
+      <footer>
+        {{ page.footer }}
+      </footer>
+    {% endif %}
+    {{ page.bottom }}
+    {{ scripts_bottom }}
+  </body>
+</html>

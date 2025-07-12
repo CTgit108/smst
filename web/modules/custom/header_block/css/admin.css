@@ -1,0 +1,45 @@
+/* Header Block Admin Styles */
+.header-block-admin table {
+  width: 100%;
+}
+
+.header-block-admin .form-item {
+  margin-bottom: 0.5rem;
+}
+
+.header-block-admin .button {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+
+.header-block-admin table td {
+  padding: 8px;
+  vertical-align: top;
+}
+
+.header-block-admin .form-select,
+.header-block-admin .form-text,
+.header-block-admin .form-url {
+  width: 100%;
+  min-width: 120px;
+}
+
+/* Make social and contact sections visible by default */
+.header-block-admin .fieldset-legend {
+  cursor: pointer;
+}
+
+.header-block-admin .fieldset-wrapper {
+  margin-top: 10px;
+}
+
+/* AJAX processing states */
+.header-block-admin .ajax-processing {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.header-block-admin .updating {
+  background-color: #fff3cd;
+  border-color: #ffeaa7;
+}

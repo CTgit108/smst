@@ -1,0 +1,56 @@
+global-styling:
+  css:
+    theme:
+      https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css: { type: external }
+      assets/laibray/bootstrap/bootstrap.min.css: {}
+      assets/css/animate.min.css: {}
+      assets/laibray/owlcarousel/owl.carousel.min.css: {}
+      assets/laibray/owlcarousel/owl.theme.default.min.css: {}
+      assets/css/theme-style.min.css: {}
+
+  js:
+    assets/laibray/jquery/jquery-3.7.1.min.js: {}
+    assets/laibray/bootstrap/bootstrap.bundle.min.js: {}
+    assets/laibray/owlcarousel/owl.carousel.js: {}
+    assets/laibray/bootstrap/jquery.bootstrap.newsbox.js: {}
+    assets/js/menu-script.js: {}
+    assets/js/custom-script.js: {}
+
+  dependencies:
+    - core/drupal
+
+# Component-specific libraries
+block-styling:
+  css:
+    component:
+      assets/css/components/blocks.css: {}
+
+menu-styling:
+  css:
+    component:
+      assets/css/components/menus.css: {}
+
+node-styling:
+  css:
+    component:
+      assets/css/components/nodes.css: {}
+
+field-styling:
+  css:
+    component:
+      assets/css/components/fields.css: {}
+
+breadcrumb-styling:
+  css:
+    component:
+      assets/css/components/breadcrumb.css: {}
+
+status-messages:
+  css:
+    component:
+      assets/css/components/status-messages.css: {}
+
+pager:
+  css:
+    component:
+      assets/css/components/pager.css: {}

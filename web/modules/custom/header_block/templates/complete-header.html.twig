@@ -1,0 +1,107 @@
+{{ attach_library('header_block/header') }}
+<header>
+  {# Top Bar with Social Media and Contact Info #}
+  <div class="top_bar">
+    {% if social_links %}
+      <div class="social_icon">
+        <ul>
+          {% for link in social_links %}
+            {% if link.url %}
+              <li>
+                <a href="{{ link.url }}" target="_blank" rel="noopener" title="{{ link.label }}">
+                  <i class="{{ link.icon }}"></i>
+                </a>
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    
+    {% if contact_links %}
+      <div class="contact_details">
+        <ul>
+          {% for contact in contact_links %}
+            {% if contact.value %}
+              <li>
+                {% if contact.type == 'phone' or contact.type == 'mobile' %}
+                  <a href="tel:{{ contact.value|replace({'+91-': '+91', '-': '', ' ': '', '(': '', ')': ''}) }}" title="{{ contact.label }}">
+                    <i class="{{ contact.icon }}"></i>{{ contact.value }}
+                  </a>
+                {% elseif contact.type == 'email' %}
+                  <a href="mailto:{{ contact.value }}" title="{{ contact.label }}">
+                    <i class="{{ contact.icon }}"></i>{{ contact.value }}
+                  </a>
+                {% elseif contact.type == 'website' %}
+                  <a href="{{ contact.value }}" target="_blank" rel="noopener" title="{{ contact.label }}">
+                    <i class="{{ contact.icon }}"></i>{{ contact.value }}
+                  </a>
+                {% else %}
+                  <a href="#" title="{{ contact.label }}">
+                    <i class="{{ contact.icon }}"></i>{{ contact.value }}
+                  </a>
+                {% endif %}
+              </li>
+            {% endif %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  </div>
+
+  {# Main Header with Logo, Navigation, and Search #}
+  <div class="menu">
+    <div class="logo-container">
+      {% if logo_url %}
+        <img src="{{ logo_url }}" alt="{{ logo_alt }}" class="site-logo" />
+      {% else %}
+        <div class="site-name">{{ site_name }}</div>
+      {% endif %}
+    </div>
+    
+    <nav id="navigation1" class="navigation navigation-landscape">
+      <div class="nav-header">
+        <div class="nav-toggle"></div>
+      </div>
+      
+      <div class="nav-menus-wrapper" style="transition-property: none">
+        {% if main_menu %}
+          {{ main_menu }}
+        {% else %}
+          <ul class="nav-menu align-to-right">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/academics">Academics</a></li>
+            <li><a href="/research">Research</a></li>
+            <li><a href="/students">Students</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        {% endif %}
+      </div>
+      
+      {% if search_enabled %}
+        <div class="search" onclick="openSearchPopup()">
+          <i class="bi bi-search"></i>
+        </div>
+
+        <div class="search-popup" id="searchPopup">
+          <div class="popup-content">
+            <span class="close-btn" onclick="closeSearchPopup()">&times;</span>
+            <input
+              type="text"
+              placeholder="Search here..."
+              class="form-control search_input" />
+            <div class="btn-boxb">
+              <a href="javascript:void(0);" class="know_more">
+                <span class="text">Search Now</span>
+                <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="clearfix"></div>
+    </nav>
+  </div>
+</header>

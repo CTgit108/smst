@@ -1,0 +1,20 @@
+<?php
+
+/**
+ * @file
+ * Contains avt_slider.module.
+ */
+
+/**
+ * Implements hook_theme().
+ */
+function avt_slider_theme() {
+  return [
+    'avt_slider' => [
+      'variables' => [
+        'slides' => [],
+      ],
+      'template' => 'avt-slider',
+    ],
+  ];
+}

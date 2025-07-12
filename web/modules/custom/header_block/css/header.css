@@ -1,0 +1,171 @@
+/* Complete Header Styles */
+.site-logo {
+  max-height: 60px;
+  width: auto;
+}
+
+.site-name {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Top bar styles matching your navbar.php */
+.top_bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  background-color: #f8f9fa;
+}
+
+.social_icon ul,
+.contact_details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 15px;
+}
+
+.social_icon a,
+.contact_details a {
+  color: #333;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.social_icon a:hover,
+.contact_details a:hover {
+  color: #007bff;
+}
+
+/* Menu and navigation styles */
+.menu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-menus-wrapper {
+  display: flex;
+}
+
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-menu a {
+  color: #333;
+  text-decoration: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Search styles */
+.search {
+  cursor: pointer;
+  font-size: 20px;
+  color: #333;
+}
+
+.search:hover {
+  color: #007bff;
+}
+
+.search-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: none;
+  z-index: 9999;
+}
+
+.search-popup.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-content {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 30px;
+  cursor: pointer;
+  color: #999;
+}
+
+.close-btn:hover {
+  color: #333;
+}
+
+.search_input {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .top_bar {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+  
+  .menu {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .nav-menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .social_icon ul,
+  .contact_details ul {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

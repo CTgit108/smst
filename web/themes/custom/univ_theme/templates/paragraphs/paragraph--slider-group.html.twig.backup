@@ -1,0 +1,33 @@
+{# Example of dynamic slider template #}
+{% if content.field_hero_slider %}
+  <section class="sliderbanner">
+    <div id="carouselExampleFade" class="carousel slide carousel-fade" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        {% for slide in content.field_hero_slider.0.field_slider_items %}
+          <div class="carousel-item{% if loop.first %} active{% endif %}">
+            <div class="overlay"></div>
+            {{ slide.field_slide_image }}
+            <div class="carousel-caption">
+              <h5>{{ slide.field_slide_subtitle }}</h5>
+              <h2>{{ slide.field_slide_title }}</h2>
+              <p>{{ slide.field_slide_description }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </section>
+{% else %}
+  {# Fallback to static slider if no content #}
+  <section class="sliderbanner">
+    <!-- Static slider content as fallback -->
+  </section>
+{% endif %}

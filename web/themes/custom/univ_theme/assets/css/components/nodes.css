@@ -1,0 +1,37 @@
+/* Node styling */
+.node {
+  margin-bottom: 2rem;
+}
+
+.node h1,
+.node h2 {
+  margin-bottom: 1rem;
+}
+
+.node__meta {
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+.node__content {
+  line-height: 1.6;
+}
+
+.node--unpublished {
+  background-color: #fff4e6;
+  padding: 1rem;
+  border-left: 4px solid #ff9800;
+}
+
+.node--promoted {
+  border: 2px solid #e3f2fd;
+  background-color: #f9f9f9;
+  padding: 1rem;
+}
+
+.node--sticky {
+  background-color: #fff3e0;
+  border-left: 4px solid #ff9800;
+  padding: 1rem;
+}

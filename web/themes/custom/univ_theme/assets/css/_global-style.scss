@@ -1,0 +1,151 @@
+@mixin mymedia($minwidth) {
+    @media (min-width: #{$minwidth}) {
+        @content;
+    }
+}
+
+@mixin unorder-list() {
+    padding: 0px;
+    margin: 0px;
+    list-style-type: none;
+}
+
+@mixin p-left-right {
+    @include mymedia(1280px) {
+        padding-left: 50px;
+        padding-right: 50px;
+    }
+    @include mymedia(1400px) {
+        padding-left: 80px;
+        padding-right: 80px;
+    }
+    @include mymedia(1600px) {
+        padding-left: 140px;
+        padding-right: 140px;
+    }
+}
+@mixin p-top-bottom {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    @include mymedia(1280px) {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+    @include mymedia(1400px) {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
+
+    @include mymedia(1600px) {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+}
+
+@mixin inside-page-padding-t-b {
+    padding-top: 40px;
+    padding-bottom: 40px;
+}
+
+@mixin home-page-section-heading($color, $border-color, $mb) {
+    display: flex;
+    margin: 0px;
+    padding: 10px 0px 10px 10px;
+    color: $color;
+
+    border-color: $border-color !important;
+    font-size: 2rem;
+
+    gap: 15px;
+    margin-bottom: $mb;
+    font-family: f.$roboto-Bold;
+    flex-direction: column;
+    @include mymedia(768px) {
+        flex-direction: row;
+        align-items: center;
+    }
+    @include mymedia(1279px) {
+        font-size: 2.5rem;
+    }
+    @include mymedia(1400px) {
+        font-size: 3rem;
+    }
+}
+
+@mixin know_more($bg, $hoverBg, $mt, $mb, $color, $arrowBg, $Iconcolr) {
+    padding: 11px 20px;
+    background-color: $bg;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: $mt;
+    margin-bottom: $mb;
+
+    border-radius: 50px;
+    color: $color;
+    text-decoration: none;
+    position: relative;
+    // width: 21%;
+    transition: background-color 0.4s ease-in-out;
+
+    .text {
+        transition: transform 0.4s ease;
+    }
+
+    .arrow {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: $arrowBg;
+        transition: transform 0.4s ease;
+
+        i {
+            color: $Iconcolr;
+        }
+    }
+
+    &:hover {
+        background-color: $hoverBg;
+        color: c.$smst-black;
+
+        .text {
+            transform: translateX(38px); // Text moves slightly to the right
+        }
+
+        .arrow {
+            transform: translateX(-90px); // Arrow moves to the left
+        }
+    }
+}
+
+body {
+    font-family: f.$roboto-Regular;
+    font-size: 1rem;
+
+    @include mymedia(2000px) {
+        font-size: 1.3rem;
+    }
+}
+
+.container-fluid {
+    max-width: 1920px;
+}
+
+@mixin headline_icon($border-color) {
+    width: 80px;
+    height: 80px;
+    border: 1px dashed $border-color;
+    border-radius: 50%;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}

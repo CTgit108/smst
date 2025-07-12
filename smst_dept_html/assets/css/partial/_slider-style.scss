@@ -1,0 +1,106 @@
+.sliderbanner {
+    .carousel {
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 130px;
+        }
+        .carousel-inner {
+            .carousel-item {
+                position: relative;
+
+                .overlay {
+                    position: absolute;
+                    left: 0;
+                    right: 0;
+                    top: 0;
+                    bottom: 0;
+                    background: url(../images/slider/overlay.png) no-repeat center center;
+                    z-index: 5;
+                    .img-fluid {
+                        width: 100%;
+                        height: auto;
+                    }
+                }
+                img {
+                    height: 350px;
+                    object-fit: cover;
+                    @include mymedia(767px) {
+                        height: 400px;
+                        width: 100%;
+                    }
+                    @include mymedia(1000px) {
+                        height: 500px;
+                        width: 100%;
+                    }
+                    @include mymedia(1280px) {
+                        height: 700px;
+                        width: 100%;
+                    }
+                }
+
+                .carousel-caption {
+                    width: 90%;
+                    text-align: left;
+                    z-index: 10;
+                    top: 0rem;
+                    left: 10%;
+                    @include mymedia(400px) {
+                        top: 2rem;
+                        width: 90%;
+                    }
+                    @include mymedia(767px) {
+                        top: 5rem;
+                        width: 70%;
+                    }
+                    @include mymedia(1000px) {
+                        top: 6rem;
+                        width: 60%;
+                    }
+
+                    @include mymedia(1200px) {
+                        top: 7rem;
+                        width: 50%;
+                    }
+                    @include mymedia(1400px) {
+                        top: 10rem;
+                        width: 50%;
+                    }
+                    h5 {
+                        font-size: 1.3rem;
+                        @include mymedia(767px) {
+                            font-size: 1.8rem;
+                        }
+                    }
+                    h2 {
+                        font-size: 1.6rem;
+                        font-family: f.$roboto-Bold;
+                        span {
+                            color: c.$smst-secondary-color;
+                        }
+                        @include mymedia(767px) {
+                            font-size: 2.2rem;
+                        }
+                        @include mymedia(1000px) {
+                            font-size: 2.5rem;
+                        }
+                        @include mymedia(1400px) {
+                            font-size: 3.4rem;
+                        }
+                    }
+                    p {
+                        font-size: 1rem;
+                        width: 100%;
+                        @include mymedia(1000px) {
+                            font-size: 1rem;
+                            width: 90%;
+                        }
+                        @include mymedia(1400px) {
+                            font-size: 1.3rem;
+                            width: 60%;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

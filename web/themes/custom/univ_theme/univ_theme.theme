@@ -1,0 +1,139 @@
+<?php
+/**
+ * @file
+ * Functions to support theming in the univ_theme theme.
+ */
+
+use Drupal\Component\Utility\SafeMarkup;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Template\Attribute;
+use Drupal\Core\Template\RenderWrapper;
+use Drupal\Core\Url;
+use Drupal\file\Entity\File;
+use Drupal\file\FileInterface;
+use Drupal\search\Form\SearchBlockForm;
+use Drupal\system\Form\ThemeSettingsForm;
+
+/**
+ * Implements hook_form_system_theme_settings_alter().
+ */
+function univ_theme_form_system_theme_settings_alter(&$form, FormStateInterface $form_state) {
+  $form['univ_theme_settings'] = [
+    '#type' => 'details',
+    '#title' => \Drupal::translation()->translate('Univ Theme Settings'),
+    '#open' => TRUE,
+  ];
+
+  // Social icons.
+  $social_options = [
+    'facebook' => 'Facebook',
+    'instagram' => 'Instagram',
+    'twitter' => 'Twitter',
+    'linkedin' => 'LinkedIn',
+    // Add more as needed.
+  ];
+  for ($i = 1; $i <= 4; $i++) {
+    $form['univ_theme_settings']["social_icon_$i"] = [
+      '#type' => 'select',
+      '#title' => \Drupal::translation()->translate('Social Icon @num', ['@num' => $i]),
+      '#options' => $social_options,
+      '#default_value' => \Drupal::config('univ_theme.settings')->get("social_icon_$i"),
+    ];
+    $form['univ_theme_settings']["social_icon_url_$i"] = [
+      '#type' => 'url',
+      '#title' => \Drupal::translation()->translate('Social Icon @num URL', ['@num' => $i]),
+      '#default_value' => \Drupal::config('univ_theme.settings')->get("social_icon_url_$i"),
+    ];
+  }
+
+  // Phone numbers.
+  for ($i = 1; $i <= 2; $i++) {
+    $form['univ_theme_settings']["phone_$i"] = [
+      '#type' => 'textfield',
+      '#title' => \Drupal::translation()->translate('Phone Number @num', ['@num' => $i]),
+      '#default_value' => \Drupal::config('univ_theme.settings')->get("phone_$i"),
+    ];
+  }
+
+  // Emails.
+  for ($i = 1; $i <= 2; $i++) {
+    $form['univ_theme_settings']["email_$i"] = [
+      '#type' => 'email',
+      '#title' => \Drupal::translation()->translate('Email @num', ['@num' => $i]),
+      '#default_value' => \Drupal::config('univ_theme.settings')->get("email_$i"),
+    ];
+  }
+
+  // Logo.
+  $form['univ_theme_settings']['footer_logo'] = [
+    '#type' => 'managed_file',
+    '#title' => \Drupal::translation()->translate('Footer Logo'),
+    '#upload_location' => 'public://theme_footer_logo/',
+    '#default_value' => \Drupal::config('univ_theme.settings')->get('footer_logo'),
+    '#upload_validators' => [
+      'file_validate_extensions' => ['png jpg jpeg svg'],
+    ],
+  ];
+
+  // Copyright.
+  $form['univ_theme_settings']['footer_copyright'] = [
+    '#type' => 'textfield',
+    '#title' => \Drupal::translation()->translate('Footer Copyright'),
+    '#default_value' => \Drupal::config('univ_theme.settings')->get('footer_copyright'),
+  ];
+}
+
+/**
+ * Implements hook_preprocess_page() for page.html.twig.
+ */
+function univ_theme_preprocess_page(array &$variables) {
+  // Add theme settings to page variables.
+  $variables['theme_settings'] = [];
+  $config = \Drupal::config('univ_theme.settings');
+  
+  // Social media settings.
+  for ($i = 1; $i <= 4; $i++) {
+    $variables['theme_settings']["social_icon_$i"] = $config->get("social_icon_$i");
+    $variables['theme_settings']["social_icon_url_$i"] = $config->get("social_icon_url_$i");
+  }
+  
+  // Contact information.
+  for ($i = 1; $i <= 2; $i++) {
+    $variables['theme_settings']["phone_$i"] = $config->get("phone_$i");
+    $variables['theme_settings']["email_$i"] = $config->get("email_$i");
+  }
+  
+  // Footer settings.
+  $variables['theme_settings']['footer_logo'] = $config->get('footer_logo');
+  $variables['theme_settings']['footer_copyright'] = $config->get('footer_copyright');
+}
+
+/**
+ * Implements hook_preprocess_html() for html.html.twig.
+ */
+function univ_theme_preprocess_html(array &$variables) {
+  // Add body classes.
+  $variables['attributes']['class'][] = 'univ-theme';
+  
+  // Add viewport meta tag if not present.
+  $viewport = [
+    '#type' => 'html_tag',
+    '#tag' => 'meta',
+    '#attributes' => [
+      'name' => 'viewport',
+      'content' => 'width=device-width, initial-scale=1',
+    ],
+  ];
+  $variables['page']['#attached']['html_head'][] = [$viewport, 'viewport'];
+}
+
+/**
+ * Implements hook_theme_suggestions_HOOK_alter().
+ */
+function univ_theme_theme_suggestions_page_alter(array &$suggestions, array $variables) {
+  // Add template suggestions for different content types.
+  if ($node = \Drupal::routeMatch()->getParameter('node')) {
+    $content_type = $node->bundle();
+    $suggestions[] = 'page__' . $content_type;
+  }
+}

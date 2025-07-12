@@ -1,0 +1,41 @@
+/* Field styling */
+.field {
+  margin-bottom: 1rem;
+}
+
+.field__label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  display: block;
+}
+
+.field__item {
+  margin-bottom: 0.5rem;
+}
+
+.field__items .field__item:last-child {
+  margin-bottom: 0;
+}
+
+.field--label-inline {
+  display: flex;
+  align-items: baseline;
+}
+
+.field--label-inline .field__label {
+  margin-right: 0.5rem;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.field--label-inline .field__items {
+  flex: 1;
+}
+
+.field--label-above .field__label {
+  margin-bottom: 0.5rem;
+}
+
+.field--label-hidden .field__label {
+  display: none;
+}
