@@ -1,0 +1,25 @@
+<div class="contact-address">
+  {% if logo %}
+    <img src="{{ logo }}" alt="Footer Logo" class="img-fluid footer_logo" />
+  {% endif %}
+  
+  <div class="contact-list">
+    <ul>
+      {% if address %}
+        <li class="address">{{ address }}</li>
+      {% endif %}
+      
+      {% if phone %}
+        <li class="phone">{{ phone }}</li>
+      {% endif %}
+      
+      {% if fax %}
+        <li class="fax">{{ fax }}</li>
+      {% endif %}
+      
+      {% if email %}
+        <li class="email">{{ email }}</li>
+      {% endif %}
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<section class="research-areas">
+  <div class="container-fluid">
+    {% if title %}
+      <h3>
+        {% if title_icon %}
+          <div class="headline_icon">
+            <img src="{{ title_icon }}" alt="" class="img" />
+          </div>
+        {% endif %}
+        {{ title }}
+      </h3>
+    {% endif %}
+
+    <div class="research-box">
+      {% if slider_images %}
+        <div class="custom-slider-container">
+          <div class="custom-slider">
+            {% for image_url in slider_images %}
+              <img
+                src="{{ image_url }}"
+                class="custom-slide {% if loop.first %}custom-active{% endif %}"
+                alt="Slide {{ loop.index }}"
+              />
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="items_content">
+        {% if research_links %}
+          <div class="rsearch-scroll-list">
+            <ul class="itemScoller">
+              {% for link in research_links %}
+                <li><a href="{{ link.url }}">{{ link.text }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        
+        {% if button_text and button_url %}
+          <div class="btn-boxb">
+            <a href="{{ button_url }}" class="know_more">
+              <span class="text">{{ button_text }}</span>
+              <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

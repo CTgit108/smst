@@ -17,4 +17,7 @@ regions:
   content: 'Content'
   sidebar_first: 'Sidebar First'
   sidebar_second: 'Sidebar Second'
-  footer: 'Footer'
+  footer_contact: 'Footer Contact'
+  footer_research: 'Footer Research Links'
+  footer_quick: 'Footer Quick Links'
+  footer_bottom: 'Footer Bottom'

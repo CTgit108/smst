@@ -1,0 +1,26 @@
+<section class="gallery-section">
+  <div class="container-fluid">
+    <div class="photo-grid">
+      {% for item in gallery_items %}
+        {% if item.image %}
+          <div class="item item{{ loop.index }}">
+            {% if item.url %}
+              <a href="{{ item.url }}">
+                <img src="{{ item.image }}" alt="Gallery Image {{ loop.index }}" />
+              </a>
+            {% else %}
+              <img src="{{ item.image }}" alt="Gallery Image {{ loop.index }}" />
+            {% endif %}
+          </div>
+        {% endif %}
+        
+        {# Insert title after the 4th image (item4) #}
+        {% if loop.index == 4 %}
+          <div class="title">
+            {{ title }}<span>{{ title_highlight }}</span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>

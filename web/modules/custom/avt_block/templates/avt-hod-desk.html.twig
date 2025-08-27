@@ -1,0 +1,50 @@
+<section class="hods-desk">
+  <div class="container-fluid">
+    <div class="hods-box shadow">
+      <div class="items">
+        {% if title %}
+          <h3>
+            {% if title_icon %}
+              <div class="headline_icon">
+                <img src="{{ title_icon }}" alt="" class="img" />
+              </div>
+            {% endif %}
+            {{ title }}
+          </h3>
+        {% endif %}
+        
+        {% if description %}
+          <div class="description">
+            {{ description }}
+          </div>
+        {% endif %}
+        
+        {% if hod_name %}
+          <h6>
+            {{ hod_name }}<br />
+            {% if hod_designation %}
+              <span>{{ hod_designation }}</span>
+            {% endif %}
+          </h6>
+        {% endif %}
+        
+        {% if button_text and button_url %}
+          <div class="btn-boxb">
+            <a href="{{ button_url }}" class="know_more">
+              <span class="text">{{ button_text }}</span>
+              <span class="arrow">
+                <i class="bi bi-chevron-double-right"></i>
+              </span>
+            </a>
+          </div>
+        {% endif %}
+      </div>
+      
+      {% if hod_image %}
+        <div class="items">
+          <img src="{{ hod_image }}" alt="{{ hod_name }}" class="img-fluid" />
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

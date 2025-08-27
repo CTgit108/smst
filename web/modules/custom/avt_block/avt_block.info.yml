@@ -1,0 +1,10 @@
+name: 'AVT Block'
+type: module
+description: 'A collection of custom blocks for the SMST website'
+core_version_requirement: ^10 || ^11
+package: Custom
+
+dependencies:
+  - drupal:block
+  - drupal:field
+  - drupal:file

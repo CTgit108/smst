@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * @file
+ * Contains avt_block.module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function avt_block_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    // Main module help for the avt_block module.
+    case 'help.page.avt_block':
+      $output = '';
+      $output .= '<h3>' . \Drupal::service('string_translation')->translate('About') . '</h3>';
+      $output .= '<p>' . \Drupal::service('string_translation')->translate('A collection of custom blocks for the SMST website') . '</p>';
+      return $output;
+
+    default:
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function avt_block_theme() {
+  return [
+    'avt_stats_counter' => [
+      'variables' => [
+        'stats' => [],
+        'about_title' => '',
+        'about_icon' => '',
+        'about_content' => '',
+        'about_images' => [],
+        'button_text' => '',
+        'button_url' => '',
+      ],
+    ],
+    'avt_research_areas' => [
+      'variables' => [
+        'title' => '',
+        'title_icon' => '',
+        'slider_images' => [],
+        'research_links' => [],
+        'button_text' => '',
+        'button_url' => '',
+      ],
+    ],
+    'avt_academic_programs' => [
+      'variables' => [
+        'title' => '',
+        'title_icon' => '',
+        'programs' => [],
+        'button_text' => '',
+        'button_url' => '',
+      ],
+    ],
+    'avt_hod_desk' => [
+      'variables' => [
+        'title' => '',
+        'title_icon' => '',
+        'description' => '',
+        'hod_name' => '',
+        'hod_designation' => '',
+        'hod_image' => '',
+        'button_text' => '',
+        'button_url' => '',
+      ],
+    ],
+    'avt_gallery' => [
+      'variables' => [
+        'title' => '',
+        'title_highlight' => '',
+        'gallery_items' => [],
+      ],
+    ],
+    'avt_footer_contact' => [
+      'variables' => [
+        'logo' => '',
+        'address' => '',
+        'phone' => '',
+        'fax' => '',
+        'email' => '',
+      ],
+    ],
+    'avt_curriculum' => [
+      'variables' => [
+        'curriculum_tabs' => [],
+      ],
+    ],
+  ];
+}

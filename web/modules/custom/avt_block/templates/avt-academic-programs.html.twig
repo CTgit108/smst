@@ -1,0 +1,65 @@
+<section class="academic-programs">
+  <div class="container-fluid">
+    {% if title %}
+      <h3>
+        {% if title_icon %}
+          <div class="headline_icon">
+            <img src="{{ title_icon }}" alt="" class="img" />
+          </div>
+        {% endif %}
+        {{ title }}
+      </h3>
+    {% endif %}
+
+    {% if programs %}
+      <div class="academic_box">
+        {% set programs_per_column = (programs|length / 2)|round(0, 'ceil') %}
+        
+        <div class="items">
+          <ul>
+            {% for program in programs[:programs_per_column] %}
+              <li>
+                <div class="icon">
+                  {% if program.icon %}
+                    <img src="{{ program.icon }}" alt="" />
+                  {% else %}
+                    <img src="assets/images/Group 62.svg" alt="" />
+                  {% endif %}
+                </div>
+                <a href="{{ program.url }}">{{ program.title }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+        
+        <div class="items">
+          <ul>
+            {% for program in programs[programs_per_column:] %}
+              <li>
+                <div class="icon">
+                  {% if program.icon %}
+                    <img src="{{ program.icon }}" alt="" />
+                  {% else %}
+                    <img src="assets/images/Group 62.svg" alt="" />
+                  {% endif %}
+                </div>
+                <a href="{{ program.url }}">{{ program.title }}</a>
+              </li>
+            {% endfor %}
+            
+            {% if button_text and button_url %}
+              <div class="btn-boxb">
+                <a href="{{ button_url }}" class="know_more">
+                  <span class="text">{{ button_text }}</span>
+                  <span class="arrow">
+                    <i class="bi bi-chevron-double-right"></i>
+                  </span>
+                </a>
+              </div>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,58 @@
+<section class="about-counter-section">
+  <div class="container-fluid">
+    <div class="about_counter">
+      <div class="item_box">
+        {% if stats %}
+          <div class="stats_container">
+            {% for stat in stats %}
+              <div class="stat-item">
+                <h2 class="counter" data-count="{{ stat.count }}">0</h2>
+                <p>{{ stat.label }}</p>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="about_box">
+          <div class="about_Content">
+            {% if about_title %}
+              <h3>
+                {% if about_icon %}
+                  <div class="headline_icon">
+                    <img src="{{ about_icon }}" alt="" class="img" />
+                  </div>
+                {% endif %}
+                {{ about_title }}
+              </h3>
+            {% endif %}
+            
+            {% if about_content %}
+              <p>{{ about_content }}</p>
+            {% endif %}
+
+            {% if button_text and button_url %}
+              <div class="btn-boxb">
+                <a href="{{ button_url }}" class="know_more">
+                  <span class="text">{{ button_text }}</span>
+                  <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
+                </a>
+              </div>
+            {% endif %}
+          </div>
+          
+          {% if about_images %}
+            <div class="about_content_image">
+              {% for image_url in about_images %}
+                {% if loop.last and about_images|length == 3 %}
+                  <img src="{{ image_url }}" alt="" class="img-fluid wide" />
+                {% else %}
+                  <img src="{{ image_url }}" alt="" class="img-fluid" />
+                {% endif %}
+              {% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

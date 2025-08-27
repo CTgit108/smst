@@ -52,9 +52,33 @@
         <aside class="sidebar-second">{{ page.sidebar_second }}</aside>
       {% endif %}
     </div>
-    {% if page.footer %}
+    {% if page.footer_contact or page.footer_research or page.footer_quick or page.footer_bottom %}
       <footer>
-        {{ page.footer }}
+        <div class="container-fluid">
+          <div class="footer-grid">
+            {% if page.footer_contact %}
+              <div class="contact-address">
+                {{ page.footer_contact }}
+              </div>
+            {% endif %}
+            {% if page.footer_research %}
+              <div class="quick-links">
+                {{ page.footer_research }}
+              </div>
+            {% endif %}
+            {% if page.footer_quick %}
+              <div class="important-links">
+                {{ page.footer_quick }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+        {% if page.footer_bottom %}
+          <hr />
+          <div class="footer-bottom container-fluid">
+            {{ page.footer_bottom }}
+          </div>
+        {% endif %}
       </footer>
     {% endif %}
     {{ page.bottom }}
