@@ -111,10 +111,10 @@ class AvtFooterContactBlock extends BlockBase {
     }
 
     $this->configuration['logo_fid'] = $logo_fid;
-    $this->configuration['address'] = $values['address'];
-    $this->configuration['phone'] = $values['phone'];
-    $this->configuration['fax'] = $values['fax'];
-    $this->configuration['email'] = $values['email'];
+    $this->configuration['address'] = $values['contact_details']['address'];
+    $this->configuration['phone'] = $values['contact_details']['phone'];
+    $this->configuration['fax'] = $values['contact_details']['fax'];
+    $this->configuration['email'] = $values['contact_details']['email'];
   }
 
   /**
