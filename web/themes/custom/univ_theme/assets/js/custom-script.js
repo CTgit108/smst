@@ -1,29 +1,70 @@
-// counter
-$(document).ready(function () {
-  $(".counter").each(function () {
-    var $this = $(this),
-      countTo = $this.attr("data-count");
+// counter - Modern JavaScript with Intersection Observer
+(function (Drupal, drupalSettings) {
+  "use strict";
 
-    $({ countNum: 0 }).animate(
-      {
-        countNum: countTo,
+  function animateCounter(element) {
+    const countTo = parseInt(element.getAttribute("data-count"));
+    const duration = 2000; // 2 seconds
+    const start = performance.now();
+
+    function updateCount(currentTime) {
+      const elapsed = currentTime - start;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Easing function (similar to jQuery's swing)
+      const easeOut = 1 - Math.pow(1 - progress, 2);
+      const currentCount = Math.floor(easeOut * countTo);
+
+      element.textContent = currentCount + "+";
+
+      if (progress < 1) {
+        requestAnimationFrame(updateCount);
+      } else {
+        element.textContent = countTo + "+";
+      }
+    }
+
+    requestAnimationFrame(updateCount);
+  }
+
+  // Use Intersection Observer for better performance
+  function initCounters() {
+    const counters = document.querySelectorAll(".counter");
+
+    if (counters.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (
+            entry.isIntersecting &&
+            !entry.target.classList.contains("animated")
+          ) {
+            entry.target.classList.add("animated");
+            animateCounter(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
       },
       {
-        duration: 2000,
-        easing: "swing",
-        step: function () {
-          $this.text(Math.floor(this.countNum) + "+");
-        },
-        complete: function () {
-          $this.text(countTo + "+");
-        },
+        threshold: 0.5,
       }
     );
-  });
-});
 
-// scoller li
+    counters.forEach((counter) => {
+      observer.observe(counter);
+    });
+  }
 
+  // Drupal behaviors pattern
+  Drupal.behaviors.statsCounter = {
+    attach: function (context, settings) {
+      initCounters();
+    },
+  };
+})(Drupal, drupalSettings);
+
+// Research areas - only left side images slide
 let currentCustomSlide = 0;
 const customSlides = document.querySelectorAll(".custom-slide");
 
@@ -39,19 +80,13 @@ function nextCustomSlide() {
   showCustomSlide(currentCustomSlide);
 }
 
-setInterval(nextCustomSlide, 3000); // Change slide every 3 seconds
-
-if ($(".itemScoller").length !== 0) {
-  $(".itemScoller").bootstrapNews({
-    newsPerPage: 7,
-    autoplay: true,
-    pauseOnHover: true,
-    navigation: false,
-    direction: "up",
-    newsTickerInterval: 3000, // speed
-    onToDo: function () {},
-  });
+// Auto-slide only the research area images every 3 seconds
+if (customSlides.length > 0) {
+  setInterval(nextCustomSlide, 3000);
 }
+
+// Research areas list - static display (no auto-scrolling)
+// List items remain visible, only "Know More" button for navigation
 
 // back to top button
 
@@ -78,63 +113,7 @@ function closeSearchPopup() {
   document.getElementById("searchPopup").classList.remove("active");
 }
 
-//////Latest News/////
-
-$(document).ready(function () {
-  $(".news_box").owlCarousel({
-    loop: true,
-    margin: 20,
-    autoplay: true,
-    autoplayTimeout: 3000,
-    autoplayHoverPause: true,
-    dots: false, // <<< Disable bullets
-    responsive: {
-      0: {
-        items: 1,
-      },
-      576: {
-        items: 2,
-      },
-      768: {
-        items: 3,
-      },
-      992: {
-        items: 3,
-      },
-      1200: {
-        items: 4,
-      },
-    },
-  });
-});
-
-$(document).ready(function () {
-  $(".event_box").owlCarousel({
-    loop: true,
-    margin: 20,
-    autoplay: true,
-    autoplayTimeout: 3000, // 3 seconds
-    autoplayHoverPause: true,
-    dots: false,
-    responsive: {
-      0: {
-        items: 1,
-      },
-      576: {
-        items: 2,
-      },
-      768: {
-        items: 3,
-      },
-      992: {
-        items: 3,
-      },
-      1024: {
-        items: 4,
-      },
-    },
-  });
-});
+// Carousel functionality removed as requested
 
 // show more show less
 document.addEventListener("DOMContentLoaded", function () {
