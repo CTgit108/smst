@@ -13,6 +13,8 @@ use Drupal\file\Entity\File;
  *   id = "avt_stats_counter_block",
  *   admin_label = @Translation("AVT Stats Counter & About"),
  *   category = @Translation("AVT Blocks"),
+ *   context_definitions = {
+ *   }
  * )
  */
 class AvtStatsCounterBlock extends BlockBase {
@@ -22,13 +24,7 @@ class AvtStatsCounterBlock extends BlockBase {
    */
   public function defaultConfiguration() {
     return [
-      'stats' => [
-        ['count' => '118', 'label' => 'Student'],
-        ['count' => '42899', 'label' => 'Faculty'],
-        ['count' => '85', 'label' => 'Placement'],
-        ['count' => '56080', 'label' => 'Research Area'],
-        ['count' => '3590', 'label' => 'Project'],
-      ],
+      'stats' => [],
       'about_title' => 'About SMST',
       'about_icon_fid' => '',
       'about_content' => 'The School of Medical Science and Technology (SMST) at IIT Kharagpur was established in 2001 with a vision to integrate medicine & technology for advancing healthcare.',
@@ -104,6 +100,8 @@ class AvtStatsCounterBlock extends BlockBase {
       '#title' => $this->t('About Content'),
       '#default_value' => $config['about_content'] ?? '',
       '#rows' => 5,
+      '#required' => FALSE,
+      '#description' => $this->t('Enter the about content for the section.'),
     ];
 
     // About images
@@ -138,28 +136,48 @@ class AvtStatsCounterBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
+  public function blockValidate($form, FormStateInterface $form_state) {
+    parent::blockValidate($form, $form_state);
+    
+    // Debug: Check if about_content is being received from the correct nested structure
+    $values = $form_state->getValues();
+    if (empty($values['about_section']['about_content'])) {
+      \Drupal::logger('avt_block')->warning('About content is empty during validation');
+    } else {
+      \Drupal::logger('avt_block')->notice('About content received during validation: @content', ['@content' => $values['about_section']['about_content']]);
+    }
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function blockSubmit($form, FormStateInterface $form_state) {
     parent::blockSubmit($form, $form_state);
     $values = $form_state->getValues();
     
+    // Debug: Log all form values to help troubleshoot
+    \Drupal::logger('avt_block')->notice('Form values: @values', ['@values' => print_r($values, TRUE)]);
+    
     $file_usage = \Drupal::service('file.usage');
     $block_id = $this->getPluginId();
 
-    // Save stats
+    // Save stats - access from stats_section
     $stats = [];
     for ($i = 0; $i < 5; $i++) {
-      if (!empty($values["count_$i"]) || !empty($values["label_$i"])) {
+      $count = $values['stats_section']["stat_$i"]["count_$i"] ?? '';
+      $label = $values['stats_section']["stat_$i"]["label_$i"] ?? '';
+      if (!empty($count) || !empty($label)) {
         $stats[] = [
-          'count' => $values["count_$i"] ?? '',
-          'label' => $values["label_$i"] ?? '',
+          'count' => $count,
+          'label' => $label,
         ];
       }
     }
 
-    // Handle about icon
+    // Handle about icon - access from nested about_section
     $about_icon_fid = '';
-    if (!empty($values['about_icon'][0])) {
-      $file = File::load($values['about_icon'][0]);
+    if (!empty($values['about_section']['about_icon'][0])) {
+      $file = File::load($values['about_section']['about_icon'][0]);
       if ($file) {
         $file->setPermanent();
         $file->save();
@@ -168,11 +186,11 @@ class AvtStatsCounterBlock extends BlockBase {
       }
     }
 
-    // Handle about images
+    // Handle about images - access from nested about_section
     $about_images = [];
     for ($i = 0; $i < 3; $i++) {
-      if (!empty($values["about_image_$i"][0])) {
-        $file = File::load($values["about_image_$i"][0]);
+      if (!empty($values['about_section']["about_image_$i"][0])) {
+        $file = File::load($values['about_section']["about_image_$i"][0]);
         if ($file) {
           $file->setPermanent();
           $file->save();
@@ -182,13 +200,17 @@ class AvtStatsCounterBlock extends BlockBase {
       }
     }
 
+    // Save configuration - access values from nested about_section
     $this->configuration['stats'] = $stats;
-    $this->configuration['about_title'] = $values['about_title'];
+    $this->configuration['about_title'] = $values['about_section']['about_title'] ?? '';
     $this->configuration['about_icon_fid'] = $about_icon_fid;
-    $this->configuration['about_content'] = $values['about_content'];
+    $this->configuration['about_content'] = $values['about_section']['about_content'] ?? '';
     $this->configuration['about_images'] = $about_images;
-    $this->configuration['button_text'] = $values['button_text'];
-    $this->configuration['button_url'] = $values['button_url'];
+    $this->configuration['button_text'] = $values['about_section']['button_text'] ?? '';
+    $this->configuration['button_url'] = $values['about_section']['button_url'] ?? '';
+    
+    // Debug: Log the saved configuration
+    \Drupal::logger('avt_block')->notice('Saved configuration: @config', ['@config' => print_r($this->configuration, TRUE)]);
   }
 
   /**
@@ -196,6 +218,9 @@ class AvtStatsCounterBlock extends BlockBase {
    */
   public function build() {
     $config = $this->getConfiguration();
+    
+    // Debug: Log the current configuration
+    \Drupal::logger('avt_block')->notice('Build method - Current config: @config', ['@config' => print_r($config, TRUE)]);
     
     // Get about icon URL
     $about_icon_url = '';
@@ -217,9 +242,13 @@ class AvtStatsCounterBlock extends BlockBase {
       }
     }
 
+    // Debug: Log what stats are being passed to template
+    $stats = $config['stats'] ?? [];
+    \Drupal::logger('avt_block')->notice('Build method - Stats being passed to template: @stats', ['@stats' => print_r($stats, TRUE)]);
+
     return [
       '#theme' => 'avt_stats_counter',
-      '#stats' => $config['stats'] ?? [],
+      '#stats' => $stats,
       '#about_title' => $config['about_title'] ?? '',
       '#about_icon' => $about_icon_url,
       '#about_content' => $config['about_content'] ?? '',
@@ -227,7 +256,9 @@ class AvtStatsCounterBlock extends BlockBase {
       '#button_text' => $config['button_text'] ?? '',
       '#button_url' => $config['button_url'] ?? '',
       '#cache' => [
-        'max-age' => 3600,
+        'max-age' => 0, // Disable caching temporarily for testing
+        'contexts' => ['url.path'],
+        'tags' => ['config:block.block.' . $this->getPluginId()],
       ],
     ];
   }

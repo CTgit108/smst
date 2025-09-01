@@ -99,6 +99,10 @@ class AvtGalleryBlock extends BlockBase {
     parent::blockSubmit($form, $form_state);
     $values = $form_state->getValues();
     
+    \Drupal::logger('avt_gallery_block')->info('Form submission values: @values', [
+      '@values' => print_r($values, TRUE),
+    ]);
+    
     $file_usage = \Drupal::service('file.usage');
     $block_id = $this->getPluginId();
 
@@ -107,8 +111,9 @@ class AvtGalleryBlock extends BlockBase {
     $gallery_urls = [];
     
     for ($i = 0; $i < 9; $i++) {
-      if (!empty($values["gallery_image_$i"][0])) {
-        $file = File::load($values["gallery_image_$i"][0]);
+      // Access values from the nested fieldset structure
+      if (!empty($values['gallery_section']["gallery_item_$i"]["gallery_image_$i"][0])) {
+        $file = File::load($values['gallery_section']["gallery_item_$i"]["gallery_image_$i"][0]);
         if ($file) {
           $file->setPermanent();
           $file->save();
@@ -119,14 +124,18 @@ class AvtGalleryBlock extends BlockBase {
         $gallery_images[] = '';
       }
       
-      // Store the URL for each gallery item
-      $gallery_urls[] = $values["gallery_url_$i"] ?? '';
+      // Store the URL for each gallery item from nested structure
+      $gallery_urls[] = $values['gallery_section']["gallery_item_$i"]["gallery_url_$i"] ?? '';
     }
 
     $this->configuration['title'] = $values['title'];
     $this->configuration['title_highlight'] = $values['title_highlight'];
     $this->configuration['gallery_images'] = $gallery_images;
     $this->configuration['gallery_urls'] = $gallery_urls;
+    
+    \Drupal::logger('avt_gallery_block')->info('Configuration saved: @config', [
+      '@config' => print_r($this->configuration, TRUE),
+    ]);
   }
 
   /**

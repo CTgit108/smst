@@ -91,5 +91,60 @@ function avt_block_theme() {
         'curriculum_tabs' => [],
       ],
     ],
+    'avt_achievements' => [
+      'variables' => [
+        'section_title' => '',
+        'section_icon_url' => '',
+        'achievements' => [],
+        'know_more_text' => '',
+        'know_more_url' => '',
+      ],
+    ],
+    'avt_latest_news' => [
+      'variables' => [
+        'section_title' => '',
+        'section_icon_url' => '',
+        'news_items' => [],
+        'know_more_text' => '',
+        'know_more_url' => '',
+      ],
+    ],
+    'avt_events' => [
+      'variables' => [
+        'section_title' => '',
+        'section_icon_url' => '',
+        'event_items' => [],
+        'know_more_text' => '',
+        'know_more_url' => '',
+      ],
+    ],
   ];
+}
+
+/**
+ * Implements hook_block_alter().
+ */
+function avt_block_block_alter(&$definitions) {
+  // Ensure AVT blocks are available everywhere including Layout Builder.
+  $avt_blocks = [
+    'avt_stats_counter_block',
+    'avt_research_areas_block',
+    'avt_academic_programs_block',
+    'avt_hod_desk_block',
+    'avt_gallery_block',
+    'avt_footer_contact_block',
+    'avt_curriculum_block',
+    'avt_slider_block',
+    'avt_achievements_block',
+    'avt_latest_news_block',
+    'avt_events_block',
+  ];
+
+  foreach ($avt_blocks as $block_id) {
+    if (isset($definitions[$block_id])) {
+      // Remove any restrictions that might prevent these blocks from appearing
+      unset($definitions[$block_id]['forms']);
+      unset($definitions[$block_id]['no_ui']);
+    }
+  }
 }

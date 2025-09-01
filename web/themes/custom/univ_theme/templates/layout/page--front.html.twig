@@ -1,80 +1,13 @@
 {% extends "page.html.twig" %}
 
+{# Override content block to show only Layout Builder content, exclude Views #}
 {% block content %}
-  {% if page.hero_slider %}
-    {{ page.hero_slider }}
-  {% endif %}
+  <div class="content">
+    {{ page.homepage }}
+  </div>
+{% endblock %}
 
-  <section class="about-counter-section">
-    <div class="container-fluid">
-      <div class="about_counter">
-        <div class="item_box">
-          <div class="stats_container">
-            <div class="stat-item">
-              <h2 class="counter" data-count="118">0</h2>
-              <p>Student</p>
-            </div>
-            <div class="stat-item">
-              <h2 class="counter" data-count="42899">0</h2>
-              <p>Faculty</p>
-            </div>
-            <div class="stat-item">
-              <h2 class="counter" data-count="85">0</h2>
-              <p>Placement</p>
-            </div>
-            <div class="stat-item">
-              <h2 class="counter" data-count="56080">0</h2>
-              <p>Research Area</p>
-            </div>
-            <div class="stat-item">
-              <h2 class="counter" data-count="3590">0</h2>
-              <p>Project</p>
-            </div>
-          </div>
-          <div class="about_box">
-            <div class="about_Content">
-              <h3>
-                <div class="headline_icon">
-                  <img
-                    src="/themes/custom/univ_theme/assets/images/school_2602412 1.png"
-                    alt=""
-                    class="img"
-                  />
-                </div>
-                About SMST
-              </h3>
-              <p>
-                The School of Medical Science and Technology (SMST) at IIT
-                Kharagpur was established in 2001 with a vision to integrate
-                medicine & technology for advancing healthcare. By fostering
-                interdisciplinary education and research, the school aims to
-                bridge the gap between medical sciences and engineering, enabling
-                innovations that improve healthcare delivery and patient
-                outcomes.  With a strong emphasis on biomedical research,
-                healthcare technology, and medical advancements, SMST is dedicated
-                to training professionals who can meet the challenges of modern
-                medicine.
-              </p>
-              <div class="btn-boxb">
-                <a href="javascript:void(0);" class="know_more">
-                  <span class="text">Know More</span>
-                  <span class="arrow"
-                    ><i class="bi bi-chevron-double-right"></i
-                  ></span>
-                </a>
-              </div>
-            </div>
-            <div class="about_content_image">
-              <img src="/themes/custom/univ_theme/assets/images/ab1.png" alt="" class="img-fluid" />
-              <img src="/themes/custom/univ_theme/assets/images/ab3.png" alt="" class="img-fluid" />
-              <img src="/themes/custom/univ_theme/assets/images/ab4.png" alt="" class="img-fluid wide" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
+{# Uncomment the following section if needed
   <section class="research-areas">
     <div class="container-fluid">
       <h3>
@@ -531,4 +464,4 @@
       </div>
     </div>
   </section>
-{% endblock %}
+  #}

@@ -1,0 +1,38 @@
+<section class="achievements-section">
+  <div class="container-fluid">
+    <h3>
+      <div class="headline_icon">
+        {% if section_icon_url %}
+          <img src="{{ section_icon_url }}" alt="" class="img" />
+        {% endif %}
+      </div>
+      {{ section_title }}
+    </h3>
+    <div class="achievements_box">
+      {% for achievement in achievements %}
+        <div class="items">
+          <div class="img-box">
+            {% if achievement.thumbnail_image %}
+              <img src="{{ achievement.thumbnail_image }}" alt="{{ achievement.title }}" class="img-fluid" />
+            {% endif %}
+            <div class="icon">
+              <img src="/themes/custom/univ_theme/assets/images/trophy.png" alt="" />
+            </div>
+          </div>
+          <div class="content">
+            <a href="{{ achievement.url }}">{{ achievement.title }}</a>
+          </div>
+        </div>
+      {% endfor %}
+      
+      {% if know_more_text and know_more_url %}
+        <div class="btn-boxb">
+          <a href="{{ know_more_url }}" class="know_more">
+            <span class="text">{{ know_more_text }}</span>
+            <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

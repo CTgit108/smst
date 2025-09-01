@@ -1,0 +1,49 @@
+<section class="event-and-announcement-section">
+  <div class="overlay"></div>
+  <div class="container-fluid">
+    <h3>
+      <div class="headline_icon">
+        {% if section_icon_url %}
+          <img src="{{ section_icon_url }}" alt="" class="img" />
+        {% endif %}
+      </div>
+      {{ section_title }}
+    </h3>
+    <div class="event_box owl-carousel owl-theme">
+      {% for event_item in event_items %}
+        <div class="event_items items">
+          <div class="event_img">
+            {% if event_item.thumbnail_image %}
+              <img src="{{ event_item.thumbnail_image }}" alt="{{ event_item.title }}" class="img-fluid" />
+            {% endif %}
+            {% if event_item.date %}
+              <div class="date">
+                <i class="bi bi-calendar-week"></i>
+                {{ event_item.date }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="event_content shadow">
+            <a href="{{ event_item.url }}">
+              {% if event_item.description %}
+                {{ event_item.description }}
+              {% else %}
+                {{ event_item.title }}
+              {% endif %}
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    {% if know_more_text and know_more_url %}
+      <div class="btn-boxb">
+        <a href="{{ know_more_url }}" class="know_more">
+          <span class="text">{{ know_more_text }}</span>
+          <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>

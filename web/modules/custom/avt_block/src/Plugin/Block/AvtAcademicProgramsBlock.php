@@ -24,43 +24,7 @@ class AvtAcademicProgramsBlock extends BlockBase {
     return [
       'title' => 'Academic Program',
       'title_icon_fid' => '',
-      'programs' => [
-        [
-          'title' => 'Doctoral Degree: Ph.D',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-        [
-          'title' => 'Joint MSc-PhD Programs in Medical Physics: MSc-PhD',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-        [
-          'title' => 'Joint MSc-PhD Programs in Molecular Medical Microbiology: MSc-PhD',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-        [
-          'title' => 'Joint MSc-PhD Programs in Nuclear Medicine: MSc-PhD',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-        [
-          'title' => 'Master in Medical Science and Technology: MMST',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-        [
-          'title' => 'Master of Science: MS',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-        [
-          'title' => 'Medical imaging and Image analysis: M.Tech',
-          'url' => '#',
-          'icon_fid' => '',
-        ],
-      ],
+      'programs' => [],
       'button_text' => 'Know More',
       'button_url' => '#',
     ] + parent::defaultConfiguration();
@@ -98,27 +62,25 @@ class AvtAcademicProgramsBlock extends BlockBase {
       '#collapsed' => FALSE,
     ];
 
-    $programs = $config['programs'] ?? [];
-    $total_programs = count($programs) > 0 ? count($programs) + 2 : 10;
-
-    for ($i = 0; $i < $total_programs; $i++) {
+    // Show up to 8 program fields
+    for ($i = 0; $i < 8; $i++) {
       $form['programs_section']["program_$i"] = [
         '#type' => 'fieldset',
         '#title' => $this->t('Program @num', ['@num' => $i + 1]),
         '#collapsible' => TRUE,
-        '#collapsed' => !isset($programs[$i]),
+        '#collapsed' => !isset($config['programs'][$i]),
       ];
       
       $form['programs_section']["program_$i"]["program_title_$i"] = [
         '#type' => 'textfield',
         '#title' => $this->t('Program Title'),
-        '#default_value' => $programs[$i]['title'] ?? '',
+        '#default_value' => $config['programs'][$i]['title'] ?? '',
       ];
       
       $form['programs_section']["program_$i"]["program_url_$i"] = [
         '#type' => 'textfield',
         '#title' => $this->t('Program URL'),
-        '#default_value' => $programs[$i]['url'] ?? '',
+        '#default_value' => $config['programs'][$i]['url'] ?? '',
       ];
 
       $form['programs_section']["program_$i"]["program_icon_$i"] = [
@@ -129,7 +91,7 @@ class AvtAcademicProgramsBlock extends BlockBase {
           'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
           'FileSizeLimit' => ['fileLimit' => 2097152],
         ],
-        '#default_value' => !empty($programs[$i]['icon_fid']) ? [$programs[$i]['icon_fid']] : [],
+        '#default_value' => !empty($config['programs'][$i]['icon_fid']) ? [$config['programs'][$i]['icon_fid']] : [],
       ];
     }
 
@@ -155,6 +117,9 @@ class AvtAcademicProgramsBlock extends BlockBase {
     parent::blockSubmit($form, $form_state);
     $values = $form_state->getValues();
     
+    // Debug: Log all form values
+    \Drupal::logger('avt_block')->notice('Academic Programs - Form values: @values', ['@values' => print_r($values, TRUE)]);
+    
     $file_usage = \Drupal::service('file.usage');
     $block_id = $this->getPluginId();
 
@@ -170,13 +135,16 @@ class AvtAcademicProgramsBlock extends BlockBase {
       }
     }
 
-    // Handle programs
+    // Handle programs - access from nested programs_section
     $programs = [];
-    for ($i = 0; $i < 50; $i++) {
-      if (!empty($values["program_title_$i"])) {
+    for ($i = 0; $i < 8; $i++) {
+      $program_title = $values['programs_section']["program_$i"]["program_title_$i"] ?? '';
+      $program_url = $values['programs_section']["program_$i"]["program_url_$i"] ?? '';
+      
+      if (!empty($program_title)) {
         $icon_fid = '';
-        if (!empty($values["program_icon_$i"][0])) {
-          $file = File::load($values["program_icon_$i"][0]);
+        if (!empty($values['programs_section']["program_$i"]["program_icon_$i"][0])) {
+          $file = File::load($values['programs_section']["program_$i"]["program_icon_$i"][0]);
           if ($file) {
             $file->setPermanent();
             $file->save();
@@ -186,18 +154,21 @@ class AvtAcademicProgramsBlock extends BlockBase {
         }
         
         $programs[] = [
-          'title' => $values["program_title_$i"],
-          'url' => $values["program_url_$i"] ?? '#',
+          'title' => $program_title,
+          'url' => !empty($program_url) ? $program_url : '#',
           'icon_fid' => $icon_fid,
         ];
       }
     }
 
-    $this->configuration['title'] = $values['title'];
+    $this->configuration['title'] = $values['title'] ?? '';
     $this->configuration['title_icon_fid'] = $title_icon_fid;
     $this->configuration['programs'] = $programs;
-    $this->configuration['button_text'] = $values['button_text'];
-    $this->configuration['button_url'] = $values['button_url'];
+    $this->configuration['button_text'] = $values['button_text'] ?? '';
+    $this->configuration['button_url'] = $values['button_url'] ?? '';
+    
+    // Debug: Log the saved configuration
+    \Drupal::logger('avt_block')->notice('Academic Programs - Saved configuration: @config', ['@config' => print_r($this->configuration, TRUE)]);
   }
 
   /**
@@ -205,6 +176,9 @@ class AvtAcademicProgramsBlock extends BlockBase {
    */
   public function build() {
     $config = $this->getConfiguration();
+    
+    // Debug: Log the current configuration
+    \Drupal::logger('avt_block')->notice('Academic Programs - Build method config: @config', ['@config' => print_r($config, TRUE)]);
     
     // Get title icon URL
     $title_icon_url = '';
@@ -233,6 +207,9 @@ class AvtAcademicProgramsBlock extends BlockBase {
       ];
     }
 
+    // Debug: Log what programs are being passed to template
+    \Drupal::logger('avt_block')->notice('Academic Programs - Programs being passed to template: @programs', ['@programs' => print_r($processed_programs, TRUE)]);
+
     return [
       '#theme' => 'avt_academic_programs',
       '#title' => $config['title'] ?? '',
@@ -241,7 +218,9 @@ class AvtAcademicProgramsBlock extends BlockBase {
       '#button_text' => $config['button_text'] ?? '',
       '#button_url' => $config['button_url'] ?? '',
       '#cache' => [
-        'max-age' => 3600,
+        'max-age' => 0, // Disable caching temporarily for testing
+        'contexts' => ['url.path'],
+        'tags' => ['config:block.block.' . $this->getPluginId()],
       ],
     ];
   }

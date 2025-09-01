@@ -9,12 +9,12 @@ libraries:
 
 regions:
   header: 'Header'
-  primary_menu: 'Primary Menu'
+  #primary_menu: 'Primary Menu'
   secondary_menu: 'Secondary Menu'
-  hero_slider: 'Hero Slider'
   highlighted: 'Highlighted'
   help: 'Help'
   content: 'Content'
+  homepage: 'Home Page Content'
   sidebar_first: 'Sidebar First'
   sidebar_second: 'Sidebar Second'
   footer_contact: 'Footer Contact'
