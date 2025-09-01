@@ -89,6 +89,17 @@
  * @endcode
  */
 $databases = [];
+$databases['default']['default'] = [
+  'database' => 'smstdept',
+  'username' => 'admin',
+  'password' => 'dbMagic@123',
+  'prefix' => '',
+  'host' => 'localhost',   // or 127.0.0.1 or remote IP
+  'port' => '3306',
+  'driver' => 'mysql',
+  'namespace' => 'Drupal\\Core\\Database\\Driver\\mysql',
+  'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
+];
 
 /**
  * Customizing database settings.
@@ -847,16 +858,3 @@ $settings['migrate_node_migrate_type_classic'] = FALSE;
 # if (file_exists($app_root . '/' . $site_path . '/settings.local.php')) {
 #   include $app_root . '/' . $site_path . '/settings.local.php';
 # }
-$databases['default']['default'] = array (
-  'database' => 'drupal11',
-  'username' => 'drupal11',
-  'password' => 'drupal11',
-  'prefix' => '',
-  'host' => 'database',
-  'port' => '3306',
-  'isolation_level' => 'READ COMMITTED',
-  'driver' => 'mysql',
-  'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
-  'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
-);
-$settings['config_sync_directory'] = 'sites/default/files/config_gjaf3F-hCTI3mrAi-Wj0XyMHSpXm-Q22mGECh8cG1J8Y6Klab8bvCGaKdF62hh5LJF5A9YRSIw/sync';
