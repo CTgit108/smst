@@ -84,10 +84,8 @@ class AvtResearchAreasBlock extends BlockBase {
       '#collapsed' => FALSE,
     ];
 
-    $research_links = $config['research_links'] ?? [];
-    $total_links = count($research_links) > 0 ? count($research_links) + 5 : 10;
-
-    for ($i = 0; $i < $total_links; $i++) {
+    // Change from 10 to 7 research links
+    for ($i = 0; $i < 7; $i++) {
       $form['links_section']["link_$i"] = [
         '#type' => 'fieldset',
         '#title' => $this->t('Link @num', ['@num' => $i + 1]),
@@ -98,13 +96,13 @@ class AvtResearchAreasBlock extends BlockBase {
       $form['links_section']["link_$i"]["link_text_$i"] = [
         '#type' => 'textfield',
         '#title' => $this->t('Link Text'),
-        '#default_value' => $research_links[$i]['text'] ?? '',
+        '#default_value' => $config['research_links'][$i]['text'] ?? '',
       ];
       
       $form['links_section']["link_$i"]["link_url_$i"] = [
         '#type' => 'textfield',
         '#title' => $this->t('Link URL'),
-        '#default_value' => $research_links[$i]['url'] ?? '',
+        '#default_value' => $config['research_links'][$i]['url'] ?? '',
       ];
     }
 
@@ -130,6 +128,9 @@ class AvtResearchAreasBlock extends BlockBase {
     parent::blockSubmit($form, $form_state);
     $values = $form_state->getValues();
     
+    // Debug: Log all form values
+    \Drupal::logger('avt_block')->notice('Research Areas - Form values: @values', ['@values' => print_r($values, TRUE)]);
+    
     $file_usage = \Drupal::service('file.usage');
     $block_id = $this->getPluginId();
 
@@ -145,11 +146,11 @@ class AvtResearchAreasBlock extends BlockBase {
       }
     }
 
-    // Handle slider images
+    // Handle slider images - access from nested slider_section
     $slider_images = [];
     for ($i = 0; $i < 6; $i++) {
-      if (!empty($values["slider_image_$i"][0])) {
-        $file = File::load($values["slider_image_$i"][0]);
+      if (!empty($values['slider_section']["slider_image_$i"][0])) {
+        $file = File::load($values['slider_section']["slider_image_$i"][0]);
         if ($file) {
           $file->setPermanent();
           $file->save();
@@ -159,23 +160,29 @@ class AvtResearchAreasBlock extends BlockBase {
       }
     }
 
-    // Handle research links
+    // Handle research links - access from nested links_section (change to 7)
     $research_links = [];
-    for ($i = 0; $i < 50; $i++) {
-      if (!empty($values["link_text_$i"])) {
+    for ($i = 0; $i < 7; $i++) {
+      $link_text = $values['links_section']["link_$i"]["link_text_$i"] ?? '';
+      $link_url = $values['links_section']["link_$i"]["link_url_$i"] ?? '';
+      
+      if (!empty($link_text)) {
         $research_links[] = [
-          'text' => $values["link_text_$i"],
-          'url' => $values["link_url_$i"] ?? '#',
+          'text' => $link_text,
+          'url' => !empty($link_url) ? $link_url : '#',
         ];
       }
     }
 
-    $this->configuration['title'] = $values['title'];
+    $this->configuration['title'] = $values['title'] ?? '';
     $this->configuration['title_icon_fid'] = $title_icon_fid;
     $this->configuration['slider_images'] = $slider_images;
     $this->configuration['research_links'] = $research_links;
-    $this->configuration['button_text'] = $values['button_text'];
-    $this->configuration['button_url'] = $values['button_url'];
+    $this->configuration['button_text'] = $values['button_text'] ?? '';
+    $this->configuration['button_url'] = $values['button_url'] ?? '';
+    
+    // Debug: Log the saved configuration
+    \Drupal::logger('avt_block')->notice('Research Areas - Saved configuration: @config', ['@config' => print_r($this->configuration, TRUE)]);
   }
 
   /**
@@ -183,6 +190,9 @@ class AvtResearchAreasBlock extends BlockBase {
    */
   public function build() {
     $config = $this->getConfiguration();
+    
+    // Debug: Log the current configuration
+    \Drupal::logger('avt_block')->notice('Research Areas - Build method config: @config', ['@config' => print_r($config, TRUE)]);
     
     // Get title icon URL
     $title_icon_url = '';
@@ -204,16 +214,22 @@ class AvtResearchAreasBlock extends BlockBase {
       }
     }
 
+    // Debug: Log what research links are being passed to template
+    $research_links = $config['research_links'] ?? [];
+    \Drupal::logger('avt_block')->notice('Research Areas - Research links being passed to template: @links', ['@links' => print_r($research_links, TRUE)]);
+
     return [
       '#theme' => 'avt_research_areas',
       '#title' => $config['title'] ?? '',
       '#title_icon' => $title_icon_url,
       '#slider_images' => $slider_image_urls,
-      '#research_links' => $config['research_links'] ?? [],
+      '#research_links' => $research_links,
       '#button_text' => $config['button_text'] ?? '',
       '#button_url' => $config['button_url'] ?? '',
       '#cache' => [
-        'max-age' => 3600,
+        'max-age' => 0, // Disable caching temporarily for testing
+        'contexts' => ['url.path'],
+        'tags' => ['config:block.block.' . $this->getPluginId()],
       ],
     ];
   }

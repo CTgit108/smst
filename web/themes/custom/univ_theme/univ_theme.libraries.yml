@@ -5,6 +5,7 @@ global-styling:
       assets/laibray/bootstrap/bootstrap.min.css: {}
       assets/css/animate.min.css: {}
       assets/css/theme-style.min.css: {}
+      css/developer.css: {}
 
   js:
     assets/laibray/bootstrap/bootstrap.bundle.min.js: {}

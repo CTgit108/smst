@@ -1,0 +1,50 @@
+<section class="latest-news-section">
+  <div class="container-fluid">
+    <h3>
+      <div class="headline_icon">
+        {% if section_icon_url %}
+          <img src="{{ section_icon_url }}" alt="" class="img" />
+        {% endif %}
+      </div>
+      {{ section_title }}
+    </h3>
+    <div class="news_box owl-carousel owl-theme">
+      {% for news_item in news_items %}
+        <div class="items">
+          <div class="news_img">
+            {% if news_item.thumbnail_image %}
+              <img src="{{ news_item.thumbnail_image }}" alt="{{ news_item.title }}" class="img-fluid" />
+            {% endif %}
+            {% if news_item.date %}
+              <div class="date">
+                <i class="bi bi-calendar-week"></i>
+                {{ news_item.date }}
+              </div>
+            {% endif %}
+          </div>
+          <div class="news_content">
+            <h6>{{ news_item.title }}:</h6>
+            <div class="line"></div>
+            <a href="{{ news_item.url }}">
+              {% if news_item.description %}
+                {{ news_item.description }}
+              {% else %}
+                {{ news_item.title }}
+              {% endif %}
+              <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    {% if know_more_text and know_more_url %}
+      <div class="btn-boxb">
+        <a href="{{ know_more_url }}" class="know_more">
+          <span class="text">{{ know_more_text }}</span>
+          <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
