@@ -2352,6 +2352,26 @@ header .logo-and-button-section .button-box .user-info {
   -webkit-transform: translateX(-90px);
           transform: translateX(-90px);
 }
+.latest-news-section .news_box {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 32px;
+}
+@media (min-width: 575px) {
+  .latest-news-section .news_box {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+@media (min-width: 767px) {
+  .latest-news-section .news_box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1280px) {
+  .latest-news-section .news_box {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 .latest-news-section .news_box .items {
   background-color: #f1f1f1;
   padding: 15px;
@@ -2359,10 +2379,11 @@ header .logo-and-button-section .button-box .user-info {
 }
 .latest-news-section .news_box .items .news_img {
   position: relative;
+  height: 280px;
 }
 .latest-news-section .news_box .items .news_img img {
   width: 100%;
-  height: 320px;
+  height: 100%;
   -o-object-fit: cover;
      object-fit: cover;
 }
@@ -2559,8 +2580,29 @@ header .logo-and-button-section .button-box .user-info {
   -ms-flex-align: center;
   align-items: center;
 }
+.event-and-announcement-section .container-fluid .event_box {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 45px;
+}
+@media (min-width: 575px) {
+  .event-and-announcement-section .container-fluid .event_box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 991px) {
+  .event-and-announcement-section .container-fluid .event_box {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .event-and-announcement-section .container-fluid .event_box {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
 .event-and-announcement-section .container-fluid .event_box .event_items .event_img {
   position: relative;
+  height: 250px;
 }
 .event-and-announcement-section .container-fluid .event_box .event_items .event_img .date {
   position: absolute;
@@ -2572,6 +2614,9 @@ header .logo-and-button-section .button-box .user-info {
 }
 .event-and-announcement-section .container-fluid .event_box .event_items .event_img img {
   width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
 }
 .event-and-announcement-section .container-fluid .event_box .event_items .event_content {
   color: #262626;
