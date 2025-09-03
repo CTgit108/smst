@@ -126,8 +126,12 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
       '#title' => $this->t('Upload Logo'),
       '#upload_location' => 'public://logos/',
       '#upload_validators' => [
-        'file_validate_extensions' => ['png jpg jpeg gif svg'],
-        'file_validate_size' => [2 * 1024 * 1024], // 2MB max
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif svg',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 2 * 1024 * 1024, // 2MB max
+        ],
       ],
       '#default_value' => !empty($config['logo_fid']) ? [$config['logo_fid']] : [],
       '#description' => $this->t('Upload a logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB.'),

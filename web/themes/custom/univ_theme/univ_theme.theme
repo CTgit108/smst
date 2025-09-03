@@ -71,7 +71,9 @@ function univ_theme_form_system_theme_settings_alter(&$form, FormStateInterface 
     '#upload_location' => 'public://theme_footer_logo/',
     '#default_value' => \Drupal::config('univ_theme.settings')->get('footer_logo'),
     '#upload_validators' => [
-      'file_validate_extensions' => ['png jpg jpeg svg'],
+      'FileExtension' => [
+        'extensions' => 'png jpg jpeg svg',
+      ],
     ],
   ];
 
