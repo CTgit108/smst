@@ -87,12 +87,16 @@ class AvtStatsCounterBlock extends BlockBase {
     $form['about_section']['about_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('About Icon'),
-      '#upload_location' => 'public://about/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
-        'FileSizeLimit' => ['fileLimit' => 5242880],
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif svg',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB max
+        ],
       ],
       '#default_value' => !empty($config['about_icon_fid']) ? [$config['about_icon_fid']] : [],
+      '#description' => $this->t('Upload an about icon (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 5MB.'),
     ];
 
     $form['about_section']['about_content'] = [
@@ -109,10 +113,13 @@ class AvtStatsCounterBlock extends BlockBase {
       $form['about_section']["about_image_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('About Image @num', ['@num' => $i + 1]),
-        '#upload_location' => 'public://about/',
         '#upload_validators' => [
-          'FileExtension' => ['extensions' => 'png jpg jpeg gif'],
-          'FileSizeLimit' => ['fileLimit' => 5242880],
+          'FileExtension' => [
+            'extensions' => 'png jpg jpeg gif',
+          ],
+          'FileSizeLimit' => [
+            'fileLimit' => 5242880, // 5MB max
+          ],
         ],
         '#default_value' => !empty($config['about_images'][$i]) ? [$config['about_images'][$i]] : [],
       ];

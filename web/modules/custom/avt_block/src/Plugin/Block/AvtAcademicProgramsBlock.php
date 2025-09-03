@@ -46,12 +46,16 @@ class AvtAcademicProgramsBlock extends BlockBase {
     $form['title_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Title Icon'),
-      '#upload_location' => 'public://academic/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
-        'FileSizeLimit' => ['fileLimit' => 5242880],
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif svg',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB max
+        ],
       ],
       '#default_value' => !empty($config['title_icon_fid']) ? [$config['title_icon_fid']] : [],
+      '#description' => $this->t('Upload a title icon (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 5MB. Files will be organized in date-based folders.'),
     ];
 
     // Programs section
@@ -86,12 +90,16 @@ class AvtAcademicProgramsBlock extends BlockBase {
       $form['programs_section']["program_$i"]["program_icon_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('Program Icon'),
-        '#upload_location' => 'public://academic/',
         '#upload_validators' => [
-          'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
-          'FileSizeLimit' => ['fileLimit' => 2097152],
+          'FileExtension' => [
+            'extensions' => 'png jpg jpeg gif svg',
+          ],
+          'FileSizeLimit' => [
+            'fileLimit' => 2097152, // 2MB max
+          ],
         ],
         '#default_value' => !empty($config['programs'][$i]['icon_fid']) ? [$config['programs'][$i]['icon_fid']] : [],
+        '#description' => $this->t('Upload a program icon (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB.'),
       ];
     }
 

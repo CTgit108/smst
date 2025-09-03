@@ -63,9 +63,10 @@ class AvtLatestNewsBlock extends BlockBase {
         'FileExtension' => [
           'extensions' => 'png jpg jpeg svg',
         ],
-        'FileSizeLimit' => ['fileLimit' => 5242880], // 5MB limit
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB limit
+        ],
       ],
-      '#upload_location' => 'public://news/',
       '#default_value' => !empty($config['section_icon_fid']) ? [$config['section_icon_fid']] : [],
       '#description' => $this->t('Upload an icon for the news section.'),
     ];

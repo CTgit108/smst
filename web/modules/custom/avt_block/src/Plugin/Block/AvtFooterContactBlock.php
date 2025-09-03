@@ -40,13 +40,16 @@ class AvtFooterContactBlock extends BlockBase {
     $form['logo'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Footer Logo'),
-      '#upload_location' => 'public://footer/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
-        'FileSizeLimit' => ['fileLimit' => 5242880],
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif svg',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB max
+        ],
       ],
       '#default_value' => !empty($config['logo_fid']) ? [$config['logo_fid']] : [],
-      '#description' => $this->t('Upload the footer logo image.'),
+      '#description' => $this->t('Upload the footer logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 5MB.'),
     ];
 
     $form['contact_details'] = [

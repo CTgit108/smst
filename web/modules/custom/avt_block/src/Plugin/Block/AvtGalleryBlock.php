@@ -73,12 +73,16 @@ class AvtGalleryBlock extends BlockBase {
       $form['gallery_section']["gallery_item_$i"]["gallery_image_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('Image'),
-        '#upload_location' => 'public://gallery/',
         '#upload_validators' => [
-          'FileExtension' => ['extensions' => 'png jpg jpeg gif'],
-          'FileSizeLimit' => ['fileLimit' => 5242880],
+          'FileExtension' => [
+            'extensions' => 'png jpg jpeg gif',
+          ],
+          'FileSizeLimit' => [
+            'fileLimit' => 5242880, // 5MB max
+          ],
         ],
         '#default_value' => !empty($gallery_images[$i]) ? [$gallery_images[$i]] : [],
+        '#description' => $this->t('Upload gallery image (PNG, JPG, JPEG, GIF). Maximum file size: 5MB.'),
       ];
       
       $form['gallery_section']["gallery_item_$i"]["gallery_url_$i"] = [

@@ -47,12 +47,16 @@ class AvtResearchAreasBlock extends BlockBase {
     $form['title_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Title Icon'),
-      '#upload_location' => 'public://research/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
-        'FileSizeLimit' => ['fileLimit' => 5242880],
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif svg',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB max
+        ],
       ],
       '#default_value' => !empty($config['title_icon_fid']) ? [$config['title_icon_fid']] : [],
+      '#description' => $this->t('Upload a title icon (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 5MB.'),
     ];
 
     // Slider images
@@ -67,12 +71,16 @@ class AvtResearchAreasBlock extends BlockBase {
       $form['slider_section']["slider_image_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('Slider Image @num', ['@num' => $i + 1]),
-        '#upload_location' => 'public://research/',
         '#upload_validators' => [
-          'FileExtension' => ['extensions' => 'png jpg jpeg gif'],
-          'FileSizeLimit' => ['fileLimit' => 5242880],
+          'FileExtension' => [
+            'extensions' => 'png jpg jpeg gif',
+          ],
+          'FileSizeLimit' => [
+            'fileLimit' => 5242880, // 5MB max
+          ],
         ],
         '#default_value' => !empty($config['slider_images'][$i]) ? [$config['slider_images'][$i]] : [],
+        '#description' => $this->t('Upload slider image (PNG, JPG, JPEG, GIF). Maximum file size: 5MB.'),
       ];
     }
 
