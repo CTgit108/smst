@@ -49,12 +49,16 @@ class AvtHodDeskBlock extends BlockBase {
     $form['title_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Title Icon'),
-      '#upload_location' => 'public://hod/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png jpg jpeg gif svg'],
-        'FileSizeLimit' => ['fileLimit' => 5242880],
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif svg',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB max
+        ],
       ],
       '#default_value' => !empty($config['title_icon_fid']) ? [$config['title_icon_fid']] : [],
+      '#description' => $this->t('Upload a title icon (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 5MB.'),
     ];
 
     $form['description'] = [
@@ -79,10 +83,13 @@ class AvtHodDeskBlock extends BlockBase {
     $form['hod_image'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('HOD Image'),
-      '#upload_location' => 'public://hod/',
       '#upload_validators' => [
-        'FileExtension' => ['extensions' => 'png jpg jpeg gif'],
-        'FileSizeLimit' => ['fileLimit' => 5242880],
+        'FileExtension' => [
+          'extensions' => 'png jpg jpeg gif',
+        ],
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB max
+        ],
       ],
       '#default_value' => !empty($config['hod_image_fid']) ? [$config['hod_image_fid']] : [],
     ];

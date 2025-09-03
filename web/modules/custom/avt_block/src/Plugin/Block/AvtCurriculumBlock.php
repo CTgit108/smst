@@ -103,13 +103,16 @@ class AvtCurriculumBlock extends BlockBase {
       $form['curriculum_section']["tab_$i"]["pdf_file_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('PDF File'),
-        '#upload_location' => 'public://curriculum/',
         '#upload_validators' => [
-          'FileExtension' => ['extensions' => 'pdf'],
-          'FileSizeLimit' => ['fileLimit' => 52428800], // 50MB
+          'FileExtension' => [
+            'extensions' => 'pdf',
+          ],
+          'FileSizeLimit' => [
+            'fileLimit' => 52428800, // 50MB
+          ],
         ],
         '#default_value' => !empty($tab['pdf_fid']) ? [$tab['pdf_fid']] : [],
-        '#description' => $this->t('Upload the PDF file for this curriculum tab'),
+        '#description' => $this->t('Upload the PDF file for this curriculum tab. Maximum file size: 50MB.'),
       ];
       
       $form['curriculum_section']["tab_$i"]["iframe_height_$i"] = [

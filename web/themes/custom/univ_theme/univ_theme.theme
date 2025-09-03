@@ -68,13 +68,16 @@ function univ_theme_form_system_theme_settings_alter(&$form, FormStateInterface 
   $form['univ_theme_settings']['footer_logo'] = [
     '#type' => 'managed_file',
     '#title' => \Drupal::translation()->translate('Footer Logo'),
-    '#upload_location' => 'public://theme_footer_logo/',
     '#default_value' => \Drupal::config('univ_theme.settings')->get('footer_logo'),
     '#upload_validators' => [
       'FileExtension' => [
         'extensions' => 'png jpg jpeg svg',
       ],
+      'FileSizeLimit' => [
+        'fileLimit' => 2097152, // 2MB max
+      ],
     ],
+    '#description' => \Drupal::translation()->translate('Upload a footer logo (PNG, JPG, JPEG, SVG). Maximum file size: 2MB. Files will be organized in date-based folders.'),
   ];
 
   // Copyright.

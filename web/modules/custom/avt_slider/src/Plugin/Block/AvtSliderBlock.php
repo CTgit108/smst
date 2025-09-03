@@ -48,12 +48,16 @@ class AvtSliderBlock extends BlockBase {
       $form["slide_$i"]["image_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('Image'),
-        '#upload_location' => 'public://slider/',
         '#upload_validators' => [
-          'FileExtension' => ['extensions' => 'png jpg jpeg gif'],
-          'FileSizeLimit' => ['fileLimit' => 20971520],
+          'FileExtension' => [
+            'extensions' => 'png jpg jpeg gif',
+          ],
+          'FileSizeLimit' => [
+            'fileLimit' => 20971520, // 20MB max
+          ],
         ],
         '#default_value' => !empty($slide['image_fid']) ? [$slide['image_fid']] : [],
+        '#description' => $this->t('Upload slider image (PNG, JPG, JPEG, GIF). Maximum file size: 20MB.'),
       ];
       $form["slide_$i"]["subtitle_$i"] = [
         '#type' => 'textfield',

@@ -63,11 +63,12 @@ class AvtEventsBlock extends BlockBase {
         'FileExtension' => [
           'extensions' => 'png jpg jpeg svg',
         ],
-        'FileSizeLimit' => ['fileLimit' => 5242880], // 5MB limit
+        'FileSizeLimit' => [
+          'fileLimit' => 5242880, // 5MB limit
+        ],
       ],
-      '#upload_location' => 'public://events/',
       '#default_value' => !empty($config['section_icon_fid']) ? [$config['section_icon_fid']] : [],
-      '#description' => $this->t('Upload an icon for the events section.'),
+      '#description' => $this->t('Upload an icon for the events section. Maximum file size: 5MB.'),
     ];
 
     $form['section_config']['events_limit'] = [
