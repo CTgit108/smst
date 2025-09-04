@@ -4,6 +4,14 @@ footer {
     @include p-left-right();
     color: c.$smst-white-color;
 
+    .menu--footer,
+    .menu--footer-quick-links {
+        display: block;
+        width: auto;
+        padding: 0px;
+        justify-content: flex-start;
+    }
+
     .footer-grid {
         display: flex;
         gap: 40px;
@@ -27,9 +35,9 @@ footer {
         }
         .footer-links {
             margin-bottom: 25px;
-            ul {
+            .nav {
                 @include unorder-list();
-                padding-left: 22px;
+
                 li {
                     padding: 7px 0px;
                     list-style-type: disc;
@@ -128,30 +136,48 @@ footer {
                 width: 30%;
             }
 
-            .social-link {
-                display: flex;
-                gap: 8px;
-                a {
-                    display: flex;
-                    background-color: c.$smst-white-color;
-                    width: 50px;
-                    height: 50px;
-                    border-radius: 100%;
-                    align-items: center;
-                    justify-content: center;
-                    font-size: 1.5rem;
-                    color: c.$smst-primary-color;
+            ul {
+                padding-left: 15px;
+                list-style-type: disc;
+                li {
+                    a {
+                        color: #fff;
+                        padding-left: 0px;
+                    }
                 }
             }
+
+            // .social-link {
+            //     display: flex;
+            //     gap: 8px;
+            //     a {
+            //         display: flex;
+            //         background-color: c.$smst-white-color;
+            //         width: 50px;
+            //         height: 50px;
+            //         border-radius: 100%;
+            //         align-items: center;
+            //         justify-content: center;
+            //         font-size: 1.5rem;
+            //         color: c.$smst-primary-color;
+            //     }
+            // }
         }
         .important-links {
-            @include mymedia(1024px) {
-                width: 30%;
-            }
             .visitor {
                 font-size: 1.5rem;
                 letter-spacing: 3px;
                 font-family: f.$roboto-SemiBold;
+            }
+            ul {
+                padding-left: 15px;
+                list-style-type: disc;
+                li {
+                    a {
+                        color: #fff;
+                        padding-left: 0px;
+                    }
+                }
             }
         }
     }

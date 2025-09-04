@@ -860,6 +860,10 @@ body {
   border-radius: 30px;
 }
 
+.block-complete-header-block {
+  margin-bottom: 0px;
+}
+
 header .top_bar {
   background-color: #565dff;
   padding: 12px 0;
@@ -3146,6 +3150,15 @@ footer {
     padding-right: 140px;
   }
 }
+footer .menu--footer,
+footer .menu--footer-quick-links {
+  display: block;
+  width: auto;
+  padding: 0px;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: flex-start;
+}
 footer .footer-grid {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -3181,18 +3194,17 @@ footer .footer-grid h6 {
 footer .footer-grid .footer-links {
   margin-bottom: 25px;
 }
-footer .footer-grid .footer-links ul {
+footer .footer-grid .footer-links .nav {
   padding: 0px;
   margin: 0px;
   list-style-type: none;
-  padding-left: 22px;
 }
-footer .footer-grid .footer-links ul li {
+footer .footer-grid .footer-links .nav li {
   padding: 7px 0px;
   list-style-type: disc;
   font-family: "roboto-Regular";
 }
-footer .footer-grid .footer-links ul li a {
+footer .footer-grid .footer-links .nav li a {
   color: #fff;
   text-decoration: none;
 }
@@ -3306,38 +3318,26 @@ footer .footer-grid .contact-address .contact-list ul li.email::before {
     width: 30%;
   }
 }
-footer .footer-grid .quick-links .social-link {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 8px;
+footer .footer-grid .quick-links ul {
+  padding-left: 15px;
+  list-style-type: disc;
 }
-footer .footer-grid .quick-links .social-link a {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  background-color: #fff;
-  width: 50px;
-  height: 50px;
-  border-radius: 100%;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-  -webkit-box-pack: center;
-      -ms-flex-pack: center;
-          justify-content: center;
-  font-size: 1.5rem;
-  color: #565dff;
-}
-@media (min-width: 1024px) {
-  footer .footer-grid .important-links {
-    width: 30%;
-  }
+footer .footer-grid .quick-links ul li a {
+  color: #fff;
+  padding-left: 0px;
 }
 footer .footer-grid .important-links .visitor {
   font-size: 1.5rem;
   letter-spacing: 3px;
   font-family: "roboto-SemiBold";
+}
+footer .footer-grid .important-links ul {
+  padding-left: 15px;
+  list-style-type: disc;
+}
+footer .footer-grid .important-links ul li a {
+  color: #fff;
+  padding-left: 0px;
 }
 footer .footer-bottom {
   display: -webkit-box;

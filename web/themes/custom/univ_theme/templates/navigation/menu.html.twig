@@ -11,9 +11,9 @@
   {% import _self as menus %}
   {% if items %}
     {% if menu_level == 0 %}
-      <ul{{ attributes.addClass('menu', 'nav') }}>
+      <ul{{ attributes.addClass('nav') }}>
     {% else %}
-      <ul class="menu nav">
+      <ul class="nav">
     {% endif %}
     {% for item in items %}
       {%
