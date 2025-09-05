@@ -53,19 +53,15 @@
 .about_section {
     @include p-left-right();
     @include p-top-bottom();
-    .about-box-flex {
+    .col-12 {
         display: flex;
         gap: 35px;
 
         .items {
             flex: 2;
 
-            h3 {
+            h2 {
                 @include home-page-section-heading(c.$smst-primary-color, c.$smst-secondary-color, 20px);
-
-                .headline_icon {
-                    @include headline_icon(#000);
-                }
             }
 
             .btn-boxb {
@@ -1106,6 +1102,18 @@
             }
             margin-bottom: 25px;
             border: 2px dashed c.$smst-primary-color;
+        }
+    }
+}
+
+.chairman-message-section {
+    .chair-img {
+        .field--name-body {
+            img {
+                width: 100%;
+                border: 3px solid c.$smst-primary-color;
+                border-radius: 15px;
+            }
         }
     }
 }

@@ -4,7 +4,7 @@
   margin: 0;
   padding: 0;
   display: flex;
-}
+} */
 
 .menu .menu-item {
   margin: 0;
@@ -21,10 +21,10 @@
 .menu .nav-link:hover,
 .menu .nav-link.active {
   background-color: rgba(0, 0, 0, 0.1);
-} */
+}
 
 /* Dropdown menus */
-/* .menu .menu {
+.menu .menu {
   position: absolute;
   top: 100%;
   left: 0;
@@ -37,4 +37,4 @@
 
 .menu .menu-item:hover .menu {
   display: flex;
-} */
+}

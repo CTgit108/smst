@@ -139,6 +139,7 @@ footer {
             ul {
                 padding-left: 15px;
                 list-style-type: disc;
+                flex-direction: column !important;
                 li {
                     a {
                         color: #fff;
@@ -172,6 +173,7 @@ footer {
             ul {
                 padding-left: 15px;
                 list-style-type: disc;
+                flex-direction: column;
                 li {
                     a {
                         color: #fff;

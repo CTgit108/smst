@@ -35,6 +35,10 @@
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
 }
+.navbar-nav {
+    flex-direction: row;
+    gap: 15px;
+}
 
 .navigation-portrait {
     height: 48px;
@@ -700,17 +704,7 @@
     font-size: 24px;
     cursor: pointer;
 }
-.know_more {
-    @include know_more(
-        c.$smst-primary-color,
-        c.$smst-tertiary-color,
-        15px,
-        0px,
-        #ffffff,
-        c.$smst-ass-color,
-        c.$smst-primary-color
-    );
-}
+
 .search_input {
     padding: 12px 30px;
     border: 1px solid c.$smst-primary-color;

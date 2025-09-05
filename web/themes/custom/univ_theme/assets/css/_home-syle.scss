@@ -46,7 +46,6 @@
         .items_content {
             border-radius: 0;
             background-color: c.$smst-primary-color;
-            border: 1px solid #fff;
             flex: 1;
             padding: 25px;
             display: flex;
@@ -430,23 +429,11 @@
                 grid-template-columns: repeat(3, 1fr);
                 width: 75%;
             }
-            .btn-boxb {
-                .know_more {
-                    @include know_more(
-                        c.$smst-ass-color,
-                        c.$smst-tertiary-color,
-                        10px,
-                        0px,
-                        #000,
-                        c.$smst-primary-color,
-                        #fff
-                    );
-                }
-            }
+
             .items {
                 background-color: c.$smst-secondary-color;
                 border-radius: 20px;
-
+                overflow: hidden;
                 .img-box {
                     position: relative;
                     img {
@@ -480,6 +467,20 @@
                         color: c.$smst-black;
                     }
                 }
+            }
+        }
+        .btn-boxb {
+            margin-top: 40px;
+            .know_more {
+                @include know_more(
+                    c.$smst-ass-color,
+                    c.$smst-tertiary-color,
+                    10px,
+                    0px,
+                    #000,
+                    c.$smst-primary-color,
+                    #fff
+                );
             }
         }
     }
