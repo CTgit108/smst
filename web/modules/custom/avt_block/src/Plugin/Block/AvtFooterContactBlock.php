@@ -31,6 +31,16 @@ class AvtFooterContactBlock extends BlockBase {
   }
 
   /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function blockForm($form, FormStateInterface $form_state) {
@@ -40,6 +50,7 @@ class AvtFooterContactBlock extends BlockBase {
     $form['logo'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Footer Logo'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg gif svg',

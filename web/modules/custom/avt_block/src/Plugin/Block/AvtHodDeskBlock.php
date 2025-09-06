@@ -34,6 +34,16 @@ class AvtHodDeskBlock extends BlockBase {
   }
 
   /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function blockForm($form, FormStateInterface $form_state) {
@@ -49,6 +59,7 @@ class AvtHodDeskBlock extends BlockBase {
     $form['title_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Title Icon'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg gif svg',
@@ -83,6 +94,7 @@ class AvtHodDeskBlock extends BlockBase {
     $form['hod_image'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('HOD Image'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg gif',

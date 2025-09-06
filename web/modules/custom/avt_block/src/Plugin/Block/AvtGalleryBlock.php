@@ -30,6 +30,16 @@ class AvtGalleryBlock extends BlockBase {
   }
 
   /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function blockForm($form, FormStateInterface $form_state) {
@@ -73,6 +83,7 @@ class AvtGalleryBlock extends BlockBase {
       $form['gallery_section']["gallery_item_$i"]["gallery_image_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('Image'),
+        '#upload_location' => $this->getDateBasedUploadLocation(),
         '#upload_validators' => [
           'FileExtension' => [
             'extensions' => 'png jpg jpeg gif',

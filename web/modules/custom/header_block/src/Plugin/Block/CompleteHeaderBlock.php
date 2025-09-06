@@ -107,6 +107,16 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
   }
 
   /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function blockForm($form, FormStateInterface $form_state) {
@@ -124,6 +134,7 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     $form['logo_section']['logo_upload'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Upload Logo'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg gif svg',
@@ -366,6 +377,11 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
       if ($file) {
         $file->setPermanent();
         $file->save();
+        
+        // Track file usage for this block
+        $file_usage = \Drupal::service('file.usage');
+        $file_usage->add($file, 'header_block', 'block', $this->getPluginId());
+        
         $this->configuration['logo_fid'] = $file->id();
       }
     }
