@@ -111,6 +111,43 @@ function univ_theme_preprocess_page(array &$variables) {
   // Footer settings.
   $variables['theme_settings']['footer_logo'] = $config->get('footer_logo');
   $variables['theme_settings']['footer_copyright'] = $config->get('footer_copyright');
+  
+  // Dynamic Banner functionality
+  $route_match = \Drupal::routeMatch();
+  $node = $route_match->getParameter('node');
+  
+  // Get page title
+  $request = \Drupal::request();
+  $route = $route_match->getRouteObject();
+  $title = \Drupal::service('title_resolver')->getTitle($request, $route);
+  
+  if (is_object($title)) {
+    $title = $title->render();
+  }
+  
+  // Default page title
+  if (empty($title)) {
+    if ($node) {
+      $title = $node->getTitle();
+    } else {
+      $title = 'Welcome';
+    }
+  }
+  
+  $variables['page_title'] = $title;
+  $variables['current_node'] = $node;
+  $variables['banner_image'] = '';
+  
+  // Check if current node has a banner field
+  if ($node && $node->hasField('field_banner') && !$node->get('field_banner')->isEmpty()) {
+    $banner_field = $node->get('field_banner')->first();
+    if ($banner_field) {
+      $file = $banner_field->get('entity')->getTarget()->getValue();
+      if ($file && $file instanceof \Drupal\file\Entity\File) {
+        $variables['banner_image'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+      }
+    }
+  }
 }
 
 /**
