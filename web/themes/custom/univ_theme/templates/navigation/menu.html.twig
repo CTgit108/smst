@@ -11,24 +11,23 @@
   {% import _self as menus %}
   {% if items %}
     {% if menu_level == 0 %}
-      <ul{{ attributes.addClass('nav') }}>
+      <ul{{ attributes.addClass('nav-menu') }}>
     {% else %}
-      <ul class="nav">
+      <ul class="nav-dropdown">
     {% endif %}
     {% for item in items %}
       {%
         set classes = [
           'menu-item',
-          'nav-item',
           item.is_expanded ? 'menu-item--expanded',
           item.is_collapsed ? 'menu-item--collapsed',
           item.in_active_trail ? 'menu-item--active-trail',
+          item.below ? 'has-dropdown',
         ]
       %}
       <li{{ item.attributes.addClass(classes) }}>
         {%
           set link_classes = [
-            'nav-link',
             item.in_active_trail ? 'active',
           ]
         %}

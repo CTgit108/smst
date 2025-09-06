@@ -15,8 +15,10 @@
       {{ page.header }}
     {% endif %}
     {% if page.primary_menu %}
-      <nav>
-        {{ page.primary_menu }}
+      <nav id="navigation1" class="navigation">
+        <div class="nav-menus-wrapper">
+          {{ page.primary_menu }}
+        </div>
       </nav>
     {% endif %}
     <!--inside page-->
