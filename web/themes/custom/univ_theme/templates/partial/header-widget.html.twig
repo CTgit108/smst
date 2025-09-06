@@ -1,0 +1,36 @@
+{#
+/**
+ * @file
+ * Header Widget Template - Dynamic Banner Header
+ * 
+ * Available variables:
+ * - page_title: The current page title
+ * - banner_image: Banner image URL if available from current node
+ * - current_node: Current node object (if viewing a node)
+ */
+#}
+
+{% set banner_url = '' %}
+{% set page_title_display = page_title|default('Welcome') %}
+
+{# Use banner from node if available, otherwise use default from assets/images #}
+{% if banner_image %}
+  {% set banner_url = banner_image %}
+{% else %}
+  {# Default banner from assets/images directory #}
+  {% set banner_url = base_path ~ 'themes/custom/univ_theme/assets/images/about2.png' %}
+{% endif %}
+
+{# Dynamic Banner Section #}
+<section class="inner-banner-section">
+  <div class="banner-container">
+    <img src="{{ banner_url }}" alt="{{ page_title_display }}" class="img-fluid banner-image" />
+    <div class="banner-overlay"></div>
+    <div class="container-fluid">
+      <div class="inside-title">
+        {{ page_title_display }}
+        <hr />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,49 @@
+{#
+/**
+ * @file
+ * Page Layout Documentation
+ * 
+ * This template documents the available page layout options
+ * that can be set using the field_page_layout field.
+ */
+#}
+
+<!-- 
+  Page Layout Field Values and Their CSS Classes:
+  
+  1. full_width -> .full-width
+     - No container, edge-to-edge content
+     - Best for hero sections, full-width images, etc.
+     
+  2. container -> .container
+     - Bootstrap container with responsive breakpoints
+     - Fixed max-widths at different screen sizes
+     - Good for standard content pages
+     
+  3. container_fluid -> .container-fluid
+     - Full width with padding
+     - Maintains padding but uses full viewport width
+     - Good for wide content that needs some breathing room
+     
+  4. default_page (or no field) -> .default-page
+     - Custom container with max-width: 1200px
+     - Standard SMST website layout
+     - Default fallback when field is not set
+     
+  Usage in Content Types:
+  - Add field_page_layout (List text field) to any content type
+  - If field is not present, defaults to .default-page
+  - Field values should be: full_width, container, container_fluid, or default_page
+-->
+
+<div class="layout-documentation">
+  <h2>Page Layout System</h2>
+  <p>The page layout is dynamically determined by the <code>field_page_layout</code> field on each node.</p>
+  
+  <ul>
+    <li><strong>Full Width:</strong> Edge-to-edge content with no container</li>
+    <li><strong>Container:</strong> Bootstrap responsive container</li>
+    <li><strong>Container Fluid:</strong> Full width with padding</li>
+    <li><strong>Default Page:</strong> Standard SMST layout (1200px max-width)</li>
+  </ul>
+</div>

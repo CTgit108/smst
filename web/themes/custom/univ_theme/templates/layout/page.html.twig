@@ -19,6 +19,13 @@
         {{ page.primary_menu }}
       </nav>
     {% endif %}
+    <!--inside page-->
+    
+    {# Include dynamic banner header for non-front pages #}
+    {% if not is_front %}
+      {% include '@univ_theme/partial/header-widget.html.twig' %}
+    {% endif %}
+    
     {% if page.secondary_menu %}
       <nav class="secondary-menu">
         {{ page.secondary_menu }}
@@ -45,7 +52,9 @@
       {% endif %}
       <main>
         {% block content %}
-          <div class="content">{{ page.content }}</div>
+          <div class="content {{ page_layout_class|default('default-page') }}">
+            {{ page.content }}
+          </div>
         {% endblock %}
       </main>
       {% if page.sidebar_second %}
