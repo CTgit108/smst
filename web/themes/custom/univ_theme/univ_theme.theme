@@ -148,6 +148,28 @@ function univ_theme_preprocess_page(array &$variables) {
       }
     }
   }
+  
+  // Handle page layout field
+  $variables['page_layout_class'] = 'default-page';  // Default layout class
+  
+  if ($node && $node->hasField('field_page_layout') && !$node->get('field_page_layout')->isEmpty()) {
+    $page_layout = $node->get('field_page_layout')->value;
+    
+    switch ($page_layout) {
+      case 'full_width':
+        $variables['page_layout_class'] = 'full-width';
+        break;
+      case 'container':
+        $variables['page_layout_class'] = 'container';
+        break;
+      case 'container_fluid':
+        $variables['page_layout_class'] = 'container-fluid';
+        break;
+      default:
+        $variables['page_layout_class'] = 'default-page';
+        break;
+    }
+  }
 }
 
 /**

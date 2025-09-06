@@ -52,7 +52,9 @@
       {% endif %}
       <main>
         {% block content %}
-          <div class="content">{{ page.content }}</div>
+          <div class="content {{ page_layout_class|default('default-page') }}">
+            {{ page.content }}
+          </div>
         {% endblock %}
       </main>
       {% if page.sidebar_second %}
