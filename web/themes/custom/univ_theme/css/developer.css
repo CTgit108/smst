@@ -254,6 +254,13 @@ input[name="op"][value*="Revert"]:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
+  color: #000;
+}
+
+#layout-builder-modal * textarea,
+#layout-builder-modal *:not(div) textarea,
+  {
+  min-height: 300px;
 }
 
 /* Ensure buttons stay in one line when possible */
@@ -266,7 +273,7 @@ input[name="op"][value*="Revert"]:hover {
 }
 
 /* Remove extra margins from form elements */
-.js-form-wrapper.form-wrapper.mb-3 > * {
+.js-form-wrapper.form-wrapper.mb-3>* {
   margin-bottom: 0 !important;
 }
 
@@ -303,7 +310,7 @@ div[role="region"][aria-label*="Layout Builder tools"] {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   input[data-drupal-selector*="edit-submit"],
   input[data-drupal-selector*="edit-discard"],
   input[data-drupal-selector*="edit-revert"] {
@@ -487,7 +494,7 @@ div[role="region"][aria-label*="Layout Builder tools"] {
     flex-direction: column;
     align-items: stretch;
   }
-  
+
   .layout-builder__message .button,
   .layout-builder__message .form-submit,
   .layout-builder__message input[type="submit"] {
@@ -738,12 +745,12 @@ div[role="region"][aria-label*="Layout Builder tools"] {
     padding: 1rem;
     min-height: 100vh;
   }
-  
+
   .page-user-login .user-login-form {
     padding: 2rem 1.5rem;
     border-radius: 15px;
   }
-  
+
   .page-user-login .user-login-form::before {
     font-size: 1.5rem;
   }
@@ -824,8 +831,13 @@ div[role="region"][aria-label*="Layout Builder tools"] {
 }
 
 @keyframes dev-spin {
-  0% { transform: translate(-50%, -50%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
 }
 
 /* ========================================

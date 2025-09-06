@@ -31,6 +31,16 @@ class AvtAcademicProgramsBlock extends BlockBase {
   }
 
   /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function blockForm($form, FormStateInterface $form_state) {
@@ -46,6 +56,7 @@ class AvtAcademicProgramsBlock extends BlockBase {
     $form['title_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Title Icon'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg gif svg',
@@ -90,6 +101,7 @@ class AvtAcademicProgramsBlock extends BlockBase {
       $form['programs_section']["program_$i"]["program_icon_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('Program Icon'),
+        '#upload_location' => $this->getDateBasedUploadLocation(),
         '#upload_validators' => [
           'FileExtension' => [
             'extensions' => 'png jpg jpeg gif svg',

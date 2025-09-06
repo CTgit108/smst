@@ -130,6 +130,11 @@ body {
     }
 }
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 .container-fluid {
     max-width: 1920px;
 }
@@ -148,4 +153,37 @@ body {
     -webkit-box-align: center;
     -ms-flex-align: center;
     align-items: center;
+}
+
+.button {
+    @include know_more(
+        c.$smst-primary-color,
+        c.$smst-tertiary-color,
+        15px,
+        0px,
+        #ffffff,
+        c.$smst-ass-color,
+        c.$smst-primary-color
+    );
+}
+
+.p-left-right {
+    @include p-left-right();
+}
+
+.field--type-text-with-summary {
+    ul {
+        @include unorder-list();
+        li {
+            padding: 5px 0px;
+            gap: 5px;
+            display: flex;
+            &::before {
+                content: "\f231";
+                font-family: bootstrap-icons !important;
+                color: c.$smst-primary-color;
+                font-size: 1.2rem;
+            }
+        }
+    }
 }

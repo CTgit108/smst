@@ -35,6 +35,16 @@ class AvtStatsCounterBlock extends BlockBase {
   }
 
   /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function blockForm($form, FormStateInterface $form_state) {
@@ -87,6 +97,7 @@ class AvtStatsCounterBlock extends BlockBase {
     $form['about_section']['about_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('About Icon'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg gif svg',
@@ -113,6 +124,7 @@ class AvtStatsCounterBlock extends BlockBase {
       $form['about_section']["about_image_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('About Image @num', ['@num' => $i + 1]),
+        '#upload_location' => $this->getDateBasedUploadLocation(),
         '#upload_validators' => [
           'FileExtension' => [
             'extensions' => 'png jpg jpeg gif',

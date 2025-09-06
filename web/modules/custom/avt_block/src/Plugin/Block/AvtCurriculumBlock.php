@@ -54,6 +54,16 @@ class AvtCurriculumBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
+  /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
   public function blockForm($form, FormStateInterface $form_state) {
     $form = parent::blockForm($form, $form_state);
     $config = $this->getConfiguration();
@@ -103,6 +113,7 @@ class AvtCurriculumBlock extends BlockBase {
       $form['curriculum_section']["tab_$i"]["pdf_file_$i"] = [
         '#type' => 'managed_file',
         '#title' => $this->t('PDF File'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
         '#upload_validators' => [
           'FileExtension' => [
             'extensions' => 'pdf',

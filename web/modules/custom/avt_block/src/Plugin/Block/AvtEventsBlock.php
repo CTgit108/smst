@@ -37,6 +37,16 @@ class AvtEventsBlock extends BlockBase {
   /**
    * {@inheritdoc}
    */
+  /**
+   * Gets the date-based upload location.
+   *
+   * @return string
+   *   The upload location path.
+   */
+  private function getDateBasedUploadLocation() {
+    return 'public://' . date('Y-m') . '/';
+  }
+
   public function blockForm($form, FormStateInterface $form_state) {
     $form = parent::blockForm($form, $form_state);
     $config = $this->getConfiguration();
@@ -59,6 +69,7 @@ class AvtEventsBlock extends BlockBase {
     $form['section_config']['section_icon'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Section Icon'),
+      '#upload_location' => $this->getDateBasedUploadLocation(),
       '#upload_validators' => [
         'FileExtension' => [
           'extensions' => 'png jpg jpeg svg',
