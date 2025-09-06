@@ -1117,3 +1117,20 @@
         }
     }
 }
+
+.about-iitkgp-section {
+    h2 {
+        @include home-page-section-heading(c.$smst-primary-color, c.$smst-secondary-color, 20px);
+    }
+    .know_more {
+        @include know_more(
+            c.$smst-primary-color,
+            c.$smst-tertiary-color,
+            35px,
+            0px,
+            #ffffff,
+            c.$smst-ass-color,
+            c.$smst-primary-color
+        );
+    }
+}

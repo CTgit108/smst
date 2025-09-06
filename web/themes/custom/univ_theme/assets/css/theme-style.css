@@ -5377,6 +5377,104 @@ footer .footer-bottom a {
   border-radius: 15px;
 }
 
+.about-iitkgp-section h2 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  margin: 0px;
+  padding: 10px 0px 10px 10px;
+  color: #565dff;
+  border-color: #feee79 !important;
+  font-size: 2rem;
+  gap: 15px;
+  margin-bottom: 20px;
+  font-family: "roboto-Bold";
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (min-width: 768px) {
+  .about-iitkgp-section h2 {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+    -webkit-box-align: center;
+        -ms-flex-align: center;
+            align-items: center;
+  }
+}
+@media (min-width: 1279px) {
+  .about-iitkgp-section h2 {
+    font-size: 2.5rem;
+  }
+}
+@media (min-width: 1400px) {
+  .about-iitkgp-section h2 {
+    font-size: 3rem;
+  }
+}
+.about-iitkgp-section .know_more {
+  padding: 11px 20px;
+  background-color: #565dff;
+  display: -webkit-inline-box;
+  display: -ms-inline-flexbox;
+  display: inline-flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 10px;
+  margin-top: 35px;
+  margin-bottom: 0px;
+  border-radius: 50px;
+  color: #ffffff;
+  text-decoration: none;
+  position: relative;
+  -webkit-transition: background-color 0.4s ease-in-out;
+  transition: background-color 0.4s ease-in-out;
+}
+.about-iitkgp-section .know_more .text {
+  -webkit-transition: -webkit-transform 0.4s ease;
+  transition: -webkit-transform 0.4s ease;
+  transition: transform 0.4s ease;
+  transition: transform 0.4s ease, -webkit-transform 0.4s ease;
+}
+.about-iitkgp-section .know_more .arrow {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  background-color: #f6f6f6;
+  -webkit-transition: -webkit-transform 0.4s ease;
+  transition: -webkit-transform 0.4s ease;
+  transition: transform 0.4s ease;
+  transition: transform 0.4s ease, -webkit-transform 0.4s ease;
+}
+.about-iitkgp-section .know_more .arrow i {
+  color: #565dff;
+}
+.about-iitkgp-section .know_more:hover {
+  background-color: #ffe389;
+  color: #262626;
+}
+.about-iitkgp-section .know_more:hover .text {
+  -webkit-transform: translateX(38px);
+          transform: translateX(38px);
+}
+.about-iitkgp-section .know_more:hover .arrow {
+  -webkit-transform: translateX(-90px);
+          transform: translateX(-90px);
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
