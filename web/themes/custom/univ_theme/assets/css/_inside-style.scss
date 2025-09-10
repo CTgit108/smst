@@ -1153,5 +1153,11 @@
             color: #565dff;
             font-family: f.$roboto-SemiBold;
         }
+
+        .button {
+            background-color: c.$smst-primary-color;
+            color: #fff;
+            margin-bottom: 0px !important;
+        }
     }
 }
