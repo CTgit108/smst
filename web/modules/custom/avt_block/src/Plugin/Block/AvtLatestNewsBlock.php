@@ -44,7 +44,24 @@ class AvtLatestNewsBlock extends BlockBase {
    *   The upload location path.
    */
   private function getDateBasedUploadLocation() {
-    return 'public://' . date('Y-m') . '/';
+    // Use the same pattern as Drupal media: public://YYYY-MM/
+    $date = date('Y-m');
+    $upload_location = 'public://' . $date . '/';
+    
+    // Ensure the directory exists and is writable
+    $file_system = \Drupal::service('file_system');
+    $directory_exists = $file_system->prepareDirectory(
+      $upload_location, 
+      \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS
+    );
+    
+    if (!$directory_exists) {
+      // Log error and fallback to public root
+      \Drupal::logger('avt_block')->error('Could not create upload directory: @dir', ['@dir' => $upload_location]);
+      $upload_location = 'public://';
+    }
+    
+    return $upload_location;
   }
 
   public function blockForm($form, FormStateInterface $form_state) {
@@ -70,16 +87,13 @@ class AvtLatestNewsBlock extends BlockBase {
       '#type' => 'managed_file',
       '#title' => $this->t('Section Icon'),
       '#upload_location' => $this->getDateBasedUploadLocation(),
-      '#upload_validators' => [
-        'FileExtension' => [
-          'extensions' => 'png jpg jpeg svg',
-        ],
-        'FileSizeLimit' => [
-          'fileLimit' => 5242880, // 5MB limit
-        ],
+      '#upload_validators' => [],
+      '#constraints' => [
+        'FileExtension' => ['png', 'jpg', 'jpeg', 'svg'],
+        'FileSizeLimit' => ['maxSize' => '5MB'],
       ],
       '#default_value' => !empty($config['section_icon_fid']) ? [$config['section_icon_fid']] : [],
-      '#description' => $this->t('Upload an icon for the news section.'),
+      '#description' => $this->t('Upload an icon for the news section. Files will be automatically organized in year-month folders like Drupal media uploads.'),
     ];
 
     $form['section_config']['news_limit'] = [
@@ -108,6 +122,21 @@ class AvtLatestNewsBlock extends BlockBase {
     ];
 
     return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockValidate($form, FormStateInterface $form_state) {
+    parent::blockValidate($form, $form_state);
+    
+    // Ensure upload directory is accessible before file upload
+    $upload_location = $this->getDateBasedUploadLocation();
+    $file_system = \Drupal::service('file_system');
+    
+    if (!$file_system->prepareDirectory($upload_location, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS)) {
+      $form_state->setError($form, $this->t('Upload directory could not be created or is not accessible: @dir', ['@dir' => $upload_location]));
+    }
   }
 
   /**
