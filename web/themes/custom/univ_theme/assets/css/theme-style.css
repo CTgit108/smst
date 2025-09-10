@@ -37,6 +37,11 @@ img {
   max-width: 1920px;
 }
 
+.inside-page-padding-t-b {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
 .button {
   padding: 11px 20px;
   background-color: #565dff;
