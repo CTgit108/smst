@@ -1134,3 +1134,18 @@
         );
     }
 }
+
+.academic-programs {
+    .item-top-description {
+        font-size: 1.5rem;
+    }
+    .item {
+        background-color: #f3f3f3;
+        padding: 15px;
+
+        h2 {
+            color: #565dff;
+            font-family: f.$roboto-SemiBold;
+        }
+    }
+}

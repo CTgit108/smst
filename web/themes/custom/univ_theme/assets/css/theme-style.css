@@ -5480,6 +5480,18 @@ footer .footer-bottom a {
           transform: translateX(-90px);
 }
 
+.academic-programs .item-top-description {
+  font-size: 1.5rem;
+}
+.academic-programs .item {
+  background-color: #f3f3f3;
+  padding: 15px;
+}
+.academic-programs .item h2 {
+  color: #565dff;
+  font-family: "roboto-SemiBold";
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
