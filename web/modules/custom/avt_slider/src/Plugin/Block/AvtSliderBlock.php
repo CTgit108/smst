@@ -35,7 +35,22 @@ class AvtSliderBlock extends BlockBase {
   private function getDateBasedUploadLocation() {
     // Use the same pattern as Drupal media: public://YYYY-MM/
     $date = date('Y-m');
-    return 'public://' . $date . '/';
+    $upload_location = 'public://' . $date . '/';
+    
+    // Ensure the directory exists and is writable
+    $file_system = \Drupal::service('file_system');
+    $directory_exists = $file_system->prepareDirectory(
+      $upload_location, 
+      \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS
+    );
+    
+    if (!$directory_exists) {
+      // Log error and fallback to public root
+      \Drupal::logger('avt_slider')->error('Could not create upload directory: @dir', ['@dir' => $upload_location]);
+      $upload_location = 'public://';
+    }
+    
+    return $upload_location;
   }
 
   /**
@@ -61,16 +76,13 @@ class AvtSliderBlock extends BlockBase {
         '#type' => 'managed_file',
         '#title' => $this->t('Image'),
         '#upload_location' => $this->getDateBasedUploadLocation(),
-        '#upload_validators' => [
-          'FileExtension' => [
-            'extensions' => 'png jpg jpeg gif',
-          ],
-          'FileSizeLimit' => [
-            'fileLimit' => 20971520, // 20MB max
-          ],
+        '#upload_validators' => [],
+        '#constraints' => [
+          'FileExtension' => ['png', 'jpg', 'jpeg', 'gif'],
+          'FileSizeLimit' => ['maxSize' => '20MB'],
         ],
         '#default_value' => !empty($slide['image_fid']) ? [$slide['image_fid']] : [],
-        '#description' => $this->t('Upload slider image (PNG, JPG, JPEG, GIF). Maximum file size: 20MB.'),
+        '#description' => $this->t('Upload slider image (PNG, JPG, JPEG, GIF). Maximum file size: 20MB. Files will be automatically organized in year-month folders like Drupal media uploads.'),
       ];
       $form["slide_$i"]["subtitle_$i"] = [
         '#type' => 'textfield',
@@ -97,6 +109,21 @@ class AvtSliderBlock extends BlockBase {
       }
     }
     return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockValidate($form, FormStateInterface $form_state) {
+    parent::blockValidate($form, $form_state);
+    
+    // Ensure upload directory is accessible before file upload
+    $upload_location = $this->getDateBasedUploadLocation();
+    $file_system = \Drupal::service('file_system');
+    
+    if (!$file_system->prepareDirectory($upload_location, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS)) {
+      $form_state->setError($form, $this->t('Upload directory could not be created or is not accessible: @dir', ['@dir' => $upload_location]));
+    }
   }
 
   /**
