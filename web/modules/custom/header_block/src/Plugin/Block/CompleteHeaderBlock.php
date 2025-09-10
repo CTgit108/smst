@@ -107,13 +107,19 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
   }
 
   /**
-   * Gets the date-based upload location.
+   * Gets the date-based upload location like Drupal media.
    *
    * @return string
    *   The upload location path.
    */
-  private function getDateBasedUploadLocation() {
-    return 'public://' . date('Y-m') . '/';
+  private function getUploadLocation() {
+    // Use the same pattern as Drupal media: public://YYYY-MM/
+    $date = date('Y-m');
+    $upload_location = 'public://' . $date . '/';
+    
+    // This will be automatically created by Drupal's file system when needed
+    // No need to manually create directories - Drupal handles this
+    return $upload_location;
   }
 
   /**
@@ -134,17 +140,14 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     $form['logo_section']['logo_upload'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Upload Logo'),
-      '#upload_location' => $this->getDateBasedUploadLocation(),
+      '#field_name' => 'logo_upload',
+      '#upload_location' => $this->getUploadLocation(),
       '#upload_validators' => [
-        'FileExtension' => [
-          'extensions' => 'png jpg jpeg gif svg',
-        ],
-        'FileSizeLimit' => [
-          'fileLimit' => 2 * 1024 * 1024, // 2MB max
-        ],
+        'file_validate_extensions' => ['png jpg jpeg gif svg'],
+        'file_validate_size' => [2 * 1024 * 1024], // 2MB max
       ],
       '#default_value' => !empty($config['logo_fid']) ? [$config['logo_fid']] : [],
-      '#description' => $this->t('Upload a logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB. Files will be organized in date-based folders.'),
+      '#description' => $this->t('Upload a logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB. Files will be automatically organized in year-month folders like media uploads.'),
     ];
 
     $form['logo_section']['site_name'] = [
@@ -371,10 +374,19 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     parent::blockSubmit($form, $form_state);
     $values = $form_state->getValues();
 
-    // Handle logo upload
+    // Handle logo upload with proper error handling
     if (!empty($values['logo_section']['logo_upload'][0])) {
       $file = File::load($values['logo_section']['logo_upload'][0]);
       if ($file) {
+        // Remove old file usage if exists
+        if (!empty($this->configuration['logo_fid']) && $this->configuration['logo_fid'] != $file->id()) {
+          $old_file = File::load($this->configuration['logo_fid']);
+          if ($old_file) {
+            $file_usage = \Drupal::service('file.usage');
+            $file_usage->delete($old_file, 'header_block', 'block', $this->getPluginId());
+          }
+        }
+        
         $file->setPermanent();
         $file->save();
         
@@ -384,11 +396,20 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
         
         $this->configuration['logo_fid'] = $file->id();
       }
+    } elseif (empty($values['logo_section']['logo_upload']) && !empty($this->configuration['logo_fid'])) {
+      // Handle file removal
+      $old_file = File::load($this->configuration['logo_fid']);
+      if ($old_file) {
+        $file_usage = \Drupal::service('file.usage');
+        $file_usage->delete($old_file, 'header_block', 'block', $this->getPluginId());
+      }
+      $this->configuration['logo_fid'] = '';
     }
 
-    $this->configuration['site_name'] = $values['logo_section']['site_name'];
-    $this->configuration['menu_name'] = $values['menu_section']['menu_name'];
-    $this->configuration['search_enabled'] = $values['menu_section']['search_enabled'];
+    // Safely handle other configuration values
+    $this->configuration['site_name'] = $values['logo_section']['site_name'] ?? 'SMST';
+    $this->configuration['menu_name'] = $values['menu_section']['menu_name'] ?? 'main';
+    $this->configuration['search_enabled'] = !empty($values['menu_section']['search_enabled']);
 
     // Process social links with delete checkboxes
     $social_links = [];
@@ -443,36 +464,53 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
   public function build() {
     $config = $this->getConfiguration();
 
-    // Get logo URL
+    // Get logo URL with proper error handling
     $logo_url = '';
+    $logo_alt = $config['site_name'] ?? 'Logo';
     if (!empty($config['logo_fid'])) {
       $file = File::load($config['logo_fid']);
-      if ($file) {
-        $logo_url = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+      if ($file && $file->isPermanent()) {
+        try {
+          $logo_url = \Drupal::service('file_url_generator')->generateString($file->getFileUri());
+        } catch (\Exception $e) {
+          \Drupal::logger('header_block')->error('Error generating logo URL: @error', ['@error' => $e->getMessage()]);
+        }
       }
     }
 
-    // Get menu tree
+    // Get menu tree with error handling
     $menu_name = $config['menu_name'] ?? 'main';
-    $parameters = new MenuTreeParameters();
-    $parameters->setMaxDepth(2);
-    $tree = $this->menuTree->load($menu_name, $parameters);
-    $manipulators = [
-      ['callable' => 'menu.default_tree_manipulators:checkAccess'],
-      ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
-    ];
-    $tree = $this->menuTree->transform($tree, $manipulators);
-    $menu_build = $this->menuTree->build($tree);
+    $menu_build = [];
+    
+    try {
+      $parameters = new MenuTreeParameters();
+      $parameters->setMaxDepth(2);
+      $tree = $this->menuTree->load($menu_name, $parameters);
+      $manipulators = [
+        ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+        ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+      ];
+      $tree = $this->menuTree->transform($tree, $manipulators);
+      $menu_build = $this->menuTree->build($tree);
+    } catch (\Exception $e) {
+      \Drupal::logger('header_block')->error('Error building menu: @error', ['@error' => $e->getMessage()]);
+    }
+
+    // Ensure all values are properly set and not null
+    $social_links = $config['social_links'] ?? [];
+    $contact_links = $config['contact_links'] ?? [];
+    $site_name = $config['site_name'] ?? 'SMST';
+    $search_enabled = $config['search_enabled'] ?? TRUE;
 
     return [
       '#theme' => 'complete_header',
-      '#social_links' => $config['social_links'] ?? [],
-      '#contact_links' => $config['contact_links'] ?? [],
+      '#social_links' => $social_links,
+      '#contact_links' => $contact_links,
       '#logo_url' => $logo_url,
-      '#logo_alt' => $config['site_name'] ?? 'Logo',
-      '#site_name' => $config['site_name'] ?? 'SMST',
+      '#logo_alt' => $logo_alt,
+      '#site_name' => $site_name,
       '#main_menu' => $menu_build,
-      '#search_enabled' => $config['search_enabled'] ?? TRUE,
+      '#search_enabled' => $search_enabled,
       '#cache' => [
         'max-age' => 3600,
         'contexts' => ['url.path'],

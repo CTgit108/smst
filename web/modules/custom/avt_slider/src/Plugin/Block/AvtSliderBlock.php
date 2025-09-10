@@ -27,13 +27,15 @@ class AvtSliderBlock extends BlockBase {
   }
 
   /**
-   * Gets the date-based upload location.
+   * Gets the date-based upload location like Drupal media.
    *
    * @return string
    *   The upload location path.
    */
   private function getDateBasedUploadLocation() {
-    return 'public://' . date('Y-m') . '/';
+    // Use the same pattern as Drupal media: public://YYYY-MM/
+    $date = date('Y-m');
+    return 'public://' . $date . '/';
   }
 
   /**
