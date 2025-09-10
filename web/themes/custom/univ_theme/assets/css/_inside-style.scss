@@ -1140,8 +1140,13 @@
         font-size: 1.5rem;
     }
     .item {
-        background-color: #f3f3f3;
-        padding: 15px;
+        padding: 30px;
+        &:nth-child(odd) {
+            background-color: #f3f3f3;
+        }
+        &:nth-child(even) {
+            background-color: #f3f3f3;
+        }
 
         h2 {
             color: #565dff;

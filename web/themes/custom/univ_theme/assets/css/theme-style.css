@@ -5484,8 +5484,13 @@ footer .footer-bottom a {
   font-size: 1.5rem;
 }
 .academic-programs .item {
+  padding: 30px;
+}
+.academic-programs .item:nth-child(odd) {
   background-color: #f3f3f3;
-  padding: 15px;
+}
+.academic-programs .item:nth-child(even) {
+  background-color: #f3f3f3;
 }
 .academic-programs .item h2 {
   color: #565dff;
