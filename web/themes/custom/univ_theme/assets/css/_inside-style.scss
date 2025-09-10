@@ -1152,6 +1152,10 @@
         h2 {
             color: #565dff;
             font-family: f.$roboto-SemiBold;
+            &::before {
+                content: "\f6fe";
+                font-family: bootstrap-icons !important;
+            }
         }
 
         .button {

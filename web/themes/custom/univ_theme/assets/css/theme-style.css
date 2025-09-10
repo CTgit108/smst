@@ -5497,6 +5497,10 @@ footer .footer-bottom a {
   color: #565dff;
   font-family: "roboto-SemiBold";
 }
+.academic-programs-inside .item h2::before {
+  content: "\f6fe";
+  font-family: bootstrap-icons !important;
+}
 .academic-programs-inside .item .button {
   background-color: #565dff;
   color: #fff;
