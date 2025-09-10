@@ -107,14 +107,15 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
   }
 
   /**
-   * Gets the upload location for header logos.
+   * Gets the date-based upload location like Drupal media.
    *
    * @return string
    *   The upload location path.
    */
   private function getUploadLocation() {
-    // Use a simple dedicated directory for header logos
-    $upload_location = 'public://header-logos/';
+    // Use the same pattern as Drupal media: public://YYYY-MM/
+    $date = date('Y-m');
+    $upload_location = 'public://' . $date . '/';
     
     // Ensure the directory exists and is writable
     $file_system = \Drupal::service('file_system');
@@ -157,7 +158,7 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
         'FileSizeLimit' => ['maxSize' => '2MB'],
       ],
       '#default_value' => !empty($config['logo_fid']) ? [$config['logo_fid']] : [],
-      '#description' => $this->t('Upload a logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB. Files will be automatically organized in year-month folders like media uploads.'),
+      '#description' => $this->t('Upload a logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB. Files will be automatically organized in year-month folders like Drupal media uploads.'),
     ];
 
     $form['logo_section']['site_name'] = [
