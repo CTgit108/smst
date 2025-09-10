@@ -117,8 +117,19 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     $date = date('Y-m');
     $upload_location = 'public://' . $date . '/';
     
-    // This will be automatically created by Drupal's file system when needed
-    // No need to manually create directories - Drupal handles this
+    // Ensure the directory exists and is writable
+    $file_system = \Drupal::service('file_system');
+    $directory_exists = $file_system->prepareDirectory(
+      $upload_location, 
+      \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS
+    );
+    
+    if (!$directory_exists) {
+      // Log error and fallback to public root
+      \Drupal::logger('header_block')->error('Could not create upload directory: @dir', ['@dir' => $upload_location]);
+      $upload_location = 'public://';
+    }
+    
     return $upload_location;
   }
 
@@ -140,7 +151,6 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     $form['logo_section']['logo_upload'] = [
       '#type' => 'managed_file',
       '#title' => $this->t('Upload Logo'),
-      '#field_name' => 'logo_upload',
       '#upload_location' => $this->getUploadLocation(),
       '#upload_validators' => [
         'file_validate_extensions' => ['png jpg jpeg gif svg'],
@@ -251,6 +261,21 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     $form['contact_info']['contact_links'][$new_index] = $this->buildContactLinkRow([], $new_index, FALSE);
 
     return $form;
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function blockValidate($form, FormStateInterface $form_state) {
+    parent::blockValidate($form, $form_state);
+    
+    // Ensure upload directory is accessible before file upload
+    $upload_location = $this->getUploadLocation();
+    $file_system = \Drupal::service('file_system');
+    
+    if (!$file_system->prepareDirectory($upload_location, \Drupal\Core\File\FileSystemInterface::CREATE_DIRECTORY | \Drupal\Core\File\FileSystemInterface::MODIFY_PERMISSIONS)) {
+      $form_state->setErrorByName('logo_section][logo_upload', $this->t('Upload directory could not be created or is not accessible: @dir', ['@dir' => $upload_location]));
+    }
   }
 
   /**
