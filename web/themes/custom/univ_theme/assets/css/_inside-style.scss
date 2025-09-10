@@ -1134,3 +1134,34 @@
         );
     }
 }
+
+.academic-programs-inside {
+    .item-top-description {
+        font-size: 1.5rem;
+    }
+    .item {
+        background-color: #f3f3f3;
+        padding: 30px;
+        &:nth-child(odd) {
+            border-left: 5px solid #565dff;
+        }
+        &:nth-child(even) {
+            border-left: 5px solid #12144b;
+        }
+
+        h2 {
+            color: #565dff;
+            font-family: f.$roboto-SemiBold;
+            &::before {
+                content: "\f6fe";
+                font-family: bootstrap-icons !important;
+            }
+        }
+
+        .button {
+            background-color: c.$smst-primary-color;
+            color: #fff;
+            margin-bottom: 0px !important;
+        }
+    }
+}
