@@ -151,9 +151,10 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
       '#type' => 'managed_file',
       '#title' => $this->t('Upload Logo'),
       '#upload_location' => $this->getUploadLocation(),
-      '#upload_validators' => [
-        'file_validate_extensions' => ['png jpg jpeg gif svg'],
-        'file_validate_size' => [2 * 1024 * 1024], // 2MB max
+      '#upload_validators' => [],
+      '#constraints' => [
+        'FileExtension' => ['jpg', 'jpeg', 'png', 'gif', 'svg'],
+        'FileSizeLimit' => ['maxSize' => '2MB'],
       ],
       '#default_value' => !empty($config['logo_fid']) ? [$config['logo_fid']] : [],
       '#description' => $this->t('Upload a logo image (PNG, JPG, JPEG, GIF, SVG). Maximum file size: 2MB. Files will be automatically organized in year-month folders like media uploads.'),
@@ -448,10 +449,10 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
         // Only save if URL is provided (for new entries)
         if (!empty($link['url']) && !empty($link['platform'])) {
           $social_links[] = [
-            'platform' => $link['platform'],
-            'url' => $link['url'],
-            'icon' => $link['icon'] ?? '',
-            'label' => $link['label'] ?? '',
+            'platform' => (string) ($link['platform'] ?? ''),
+            'url' => (string) ($link['url'] ?? ''),
+            'icon' => (string) ($link['icon'] ?? ''),
+            'label' => (string) ($link['label'] ?? ''),
           ];
         }
       }
@@ -471,10 +472,10 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
         // Only save if value is provided (for new entries)
         if (!empty($link['value']) && !empty($link['type'])) {
           $contact_links[] = [
-            'type' => $link['type'],
-            'value' => $link['value'],
-            'icon' => $link['icon'] ?? '',
-            'label' => $link['label'] ?? '',
+            'type' => (string) ($link['type'] ?? ''),
+            'value' => (string) ($link['value'] ?? ''),
+            'icon' => (string) ($link['icon'] ?? ''),
+            'label' => (string) ($link['label'] ?? ''),
           ];
         }
       }
@@ -520,18 +521,18 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
       \Drupal::logger('header_block')->error('Error building menu: @error', ['@error' => $e->getMessage()]);
     }
 
-    // Ensure all values are properly set and not null
+    // Ensure all values are properly set and not null - cast to strings to prevent Html::escape errors
     $social_links = $config['social_links'] ?? [];
     $contact_links = $config['contact_links'] ?? [];
-    $site_name = $config['site_name'] ?? 'SMST';
+    $site_name = (string) ($config['site_name'] ?? 'SMST');
     $search_enabled = $config['search_enabled'] ?? TRUE;
 
     return [
       '#theme' => 'complete_header',
       '#social_links' => $social_links,
       '#contact_links' => $contact_links,
-      '#logo_url' => $logo_url,
-      '#logo_alt' => $logo_alt,
+      '#logo_url' => (string) $logo_url,
+      '#logo_alt' => (string) $logo_alt,
       '#site_name' => $site_name,
       '#main_menu' => $menu_build,
       '#search_enabled' => $search_enabled,
