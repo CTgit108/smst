@@ -201,3 +201,16 @@ function univ_theme_theme_suggestions_page_alter(array &$suggestions, array $var
     $suggestions[] = 'page__' . $content_type;
   }
 }
+
+/**
+ * Implements hook_preprocess_region().
+ */
+function univ_theme_preprocess_region(&$variables) {
+  // Remove row class from all regions.
+  if (isset($variables['attributes']['class'])) {
+    $classes = $variables['attributes']['class'];
+    $variables['attributes']['class'] = array_filter($classes, function($class) {
+      return $class !== 'row';
+    });
+  }
+}
