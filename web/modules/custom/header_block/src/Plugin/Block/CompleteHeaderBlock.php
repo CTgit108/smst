@@ -107,15 +107,14 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
   }
 
   /**
-   * Gets the date-based upload location like Drupal media.
+   * Gets the upload location for header logos.
    *
    * @return string
    *   The upload location path.
    */
   private function getUploadLocation() {
-    // Use the same pattern as Drupal media: public://YYYY-MM/
-    $date = date('Y-m');
-    $upload_location = 'public://' . $date . '/';
+    // Use a simple dedicated directory for header logos
+    $upload_location = 'public://header-logos/';
     
     // Ensure the directory exists and is writable
     $file_system = \Drupal::service('file_system');
