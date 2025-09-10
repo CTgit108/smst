@@ -41,6 +41,7 @@
         "drupal/metatag": "^2.1",
         "drupal/paragraphs": "^1.19",
         "drupal/pathauto": "^1.13",
+        "drupal/quick_node_clone": "^1.22",
         "drupal/search_api": "^1.38",
         "drush/drush": "^13.6"
     },
