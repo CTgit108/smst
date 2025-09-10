@@ -138,6 +138,9 @@ img {
 .container-fluid {
     max-width: 1920px;
 }
+.inside-page-padding-t-b {
+    @include inside-page-padding-t-b();
+}
 
 @mixin headline_icon($border-color) {
     width: 80px;
