@@ -5499,7 +5499,7 @@ footer .footer-bottom a {
 
 .inside-adminssion-section .layout__region--content {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   grid-gap: 40px;
 }
 .inside-adminssion-section .layout__region--content .item {
@@ -5509,6 +5509,24 @@ footer .footer-bottom a {
 .inside-adminssion-section .layout__region--content .item:nth-child(1) {
   grid-column: 1/-1;
   background-color: transparent;
+}
+.inside-adminssion-section .layout__region--content .item:nth-child(2) {
+  background-color: #cce8db;
+}
+.inside-adminssion-section .layout__region--content .item:nth-child(3) {
+  background-color: #c1d4e3;
+}
+.inside-adminssion-section .layout__region--content .item:nth-child(4) {
+  background-color: #beb4d6;
+}
+.inside-adminssion-section .layout__region--content .item:nth-child(5) {
+  background-color: #fadae2;
+}
+.inside-adminssion-section .layout__region--content .item:nth-child(6) {
+  background-color: #f8b3ca;
+}
+.inside-adminssion-section .layout__region--content .item:nth-child(7) {
+  background-color: #cc97c1;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
