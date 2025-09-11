@@ -818,16 +818,6 @@ img {
       -ms-flex-align: center;
           align-items: center;
   cursor: pointer;
-  position: absolute;
-  right: 58px;
-  bottom: 7px;
-}
-@media (min-width: 1280px) {
-  .search {
-    position: absolute;
-    right: -48px;
-    bottom: 26px;
-  }
 }
 .search i {
   border-radius: 50%;
