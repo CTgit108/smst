@@ -1177,8 +1177,11 @@
         grid-gap: 40px;
 
         .item {
+            background-color: #ccc;
+            padding: 20px;
             &:nth-child(1) {
                 grid-column: 1/-1;
+                background-color: transparent;
             }
         }
     }

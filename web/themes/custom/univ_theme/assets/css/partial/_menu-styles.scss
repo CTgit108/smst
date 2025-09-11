@@ -12,6 +12,11 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px;
+
+    @include mymedia(1280px) {
+        padding: 0;
+        @include p-left-right();
+    }
 }
 
 .navigation * {
@@ -570,6 +575,7 @@
 .nav-menu > li > a {
     color: c.$smst-black;
     text-transform: capitalize;
+    font-size: 20px;
 }
 
 .nav-dropdown > li > a {
