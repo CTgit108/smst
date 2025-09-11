@@ -165,47 +165,6 @@ img {
           align-items: center;
   padding: 12px;
 }
-@media (min-width: 1280px) {
-  .menu {
-    padding: 0;
-  }
-}
-@media (min-width: 1280px) and (min-width: 1280px) {
-  .menu {
-    padding-left: 50px;
-    padding-right: 50px;
-  }
-}
-@media (min-width: 1280px) and (min-width: 1400px) {
-  .menu {
-    padding-left: 80px;
-    padding-right: 80px;
-  }
-}
-@media (min-width: 1280px) and (min-width: 1600px) {
-  .menu {
-    padding-left: 140px;
-    padding-right: 140px;
-  }
-}
-.menu img {
-  height: 30px;
-}
-@media (min-width: 350px) {
-  .menu img {
-    height: 36px;
-  }
-}
-@media (min-width: 400px) {
-  .menu img {
-    height: 45px;
-  }
-}
-@media (min-width: 1100px) {
-  .menu img {
-    height: 75px;
-  }
-}
 
 .navigation * {
   -webkit-box-sizing: border-box;
@@ -773,7 +732,6 @@ img {
 .nav-menu > li > a {
   color: #262626;
   text-transform: capitalize;
-  font-size: 20px;
 }
 
 .nav-dropdown > li > a {
@@ -5496,15 +5454,32 @@ footer .footer-bottom a {
 .academic-programs-inside .item h2 {
   color: #565dff;
   font-family: "roboto-SemiBold";
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 5px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
 .academic-programs-inside .item h2::before {
   content: "\f6fe";
   font-family: bootstrap-icons !important;
+  font-size: 2rem;
 }
 .academic-programs-inside .item .button {
   background-color: #565dff;
   color: #fff;
   margin-bottom: 0px !important;
+}
+
+.inside-adminssion-section .layout__region--content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 40px;
+}
+.inside-adminssion-section .layout__region--content .item {
+  grid-column: 1/-1;
 }
 
 .sliderbanner .carousel .carousel-control-prev,

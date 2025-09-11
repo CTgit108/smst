@@ -1151,10 +1151,14 @@
 
         h2 {
             color: #565dff;
-            font-family: f.$roboto-SemiBold;
+            font-family: "roboto-SemiBold";
+            display: flex;
+            gap: 5px;
+            align-items: center;
             &::before {
                 content: "\f6fe";
                 font-family: bootstrap-icons !important;
+                font-size: 2rem;
             }
         }
 
@@ -1162,6 +1166,18 @@
             background-color: c.$smst-primary-color;
             color: #fff;
             margin-bottom: 0px !important;
+        }
+    }
+}
+
+.inside-adminssion-section {
+    .layout__region--content {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 40px;
+
+        .item {
+            grid-column: 1/-1;
         }
     }
 }
