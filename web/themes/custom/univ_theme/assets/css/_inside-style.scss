@@ -1281,3 +1281,15 @@
         }
     }
 }
+
+.why-smst-section {
+    .layout__region {
+        display: flex;
+        .item-img {
+            width: 400px;
+        }
+        .item-desc {
+            flex: 1;
+        }
+    }
+}
