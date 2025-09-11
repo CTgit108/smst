@@ -1227,6 +1227,10 @@
         }
         .item-desc {
             flex: 1;
+            h2 {
+                font-size: 2rem;
+                color: c.$smst-primary-color;
+            }
         }
     }
 }
