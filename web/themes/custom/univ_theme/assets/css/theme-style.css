@@ -732,7 +732,6 @@ img {
 .nav-menu > li > a {
   color: #262626;
   text-transform: capitalize;
-  font-size: 20px;
 }
 
 .nav-dropdown > li > a {
@@ -5472,6 +5471,15 @@ footer .footer-bottom a {
   background-color: #565dff;
   color: #fff;
   margin-bottom: 0px !important;
+}
+
+.inside-adminssion-section .layout__region--content {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 40px;
+}
+.inside-adminssion-section .layout__region--content .item {
+  grid-column: 1/-1;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
