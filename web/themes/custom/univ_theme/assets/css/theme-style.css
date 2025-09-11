@@ -5598,15 +5598,20 @@ footer .footer-bottom a {
 }
 .cultural-events-grid .layout__region .item {
   padding: 40px;
+  border-radius: 40px;
+}
+.cultural-events-grid .layout__region .item h2 {
+  font-size: 2rem;
+  font-family: "roboto-SemiBold";
 }
 .cultural-events-grid .layout__region .item:nth-child(1) {
-  background-color: red;
+  background-color: #8bc34a;
 }
 .cultural-events-grid .layout__region .item:nth-child(2) {
-  background-color: red;
+  background-color: #cddc39;
 }
 .cultural-events-grid .layout__region .item:nth-child(3) {
-  background-color: red;
+  background-color: #ff9800;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
