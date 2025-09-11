@@ -1240,6 +1240,12 @@
         background-color: c.$smst-secondary-color;
         padding: 40px;
         display: flex;
+        h4 {
+            font-family: f.$roboto-Medium;
+        }
+        h5 {
+            font-family: f.$roboto-Medium;
+        }
         .item-left {
             flex: 1;
         }
