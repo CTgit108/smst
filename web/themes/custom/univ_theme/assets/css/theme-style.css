@@ -5505,6 +5505,11 @@ footer .footer-bottom a {
 .inside-adminssion-section .layout__region--content .item {
   background-color: #ccc;
   padding: 20px;
+  margin-bottom: 0px;
+}
+.inside-adminssion-section .layout__region--content .item h2 {
+  font-size: 1.5rem;
+  font-family: "roboto-SemiBold";
 }
 .inside-adminssion-section .layout__region--content .item:nth-child(1) {
   grid-column: 1/-1;
