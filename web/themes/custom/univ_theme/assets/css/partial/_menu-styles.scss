@@ -12,23 +12,6 @@
     justify-content: space-between;
     align-items: center;
     padding: 12px;
-
-    @include mymedia(1280px) {
-        padding: 0;
-        @include p-left-right();
-    }
-    img {
-        height: 30px;
-        @include mymedia(350px) {
-            height: 36px;
-        }
-        @include mymedia(400px) {
-            height: 45px;
-        }
-        @include mymedia(1100px) {
-            height: 75px;
-        }
-    }
 }
 
 .navigation * {

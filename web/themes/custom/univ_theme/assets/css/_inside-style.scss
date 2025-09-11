@@ -1151,10 +1151,14 @@
 
         h2 {
             color: #565dff;
-            font-family: f.$roboto-SemiBold;
+            font-family: "roboto-SemiBold";
+            display: flex;
+            gap: 5px;
+            align-items: center;
             &::before {
                 content: "\f6fe";
                 font-family: bootstrap-icons !important;
+                font-size: 2rem;
             }
         }
 
