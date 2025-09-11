@@ -1236,6 +1236,9 @@
 }
 
 .placement-contact-section {
+    .block-layout-builder {
+        margin-bottom: 0px;
+    }
     .field--name-body {
         background-color: c.$smst-secondary-color;
         padding: 40px;
@@ -1251,6 +1254,25 @@
         }
         .item-right {
             flex: 1;
+        }
+    }
+}
+.cultural-events-grid {
+    .layout__region {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 40px;
+        .item {
+            padding: 40px;
+            &:nth-child(1) {
+                background-color: red;
+            }
+            &:nth-child(2) {
+                background-color: red;
+            }
+            &:nth-child(3) {
+                background-color: red;
+            }
         }
     }
 }
