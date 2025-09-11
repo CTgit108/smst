@@ -5571,6 +5571,12 @@ footer .footer-bottom a {
   display: -ms-flexbox;
   display: flex;
 }
+.placement-contact-section .field--name-body h4 {
+  font-family: "roboto-Medium";
+}
+.placement-contact-section .field--name-body h5 {
+  font-family: "roboto-Medium";
+}
 .placement-contact-section .field--name-body .item-left {
   -webkit-box-flex: 1;
       -ms-flex: 1;
