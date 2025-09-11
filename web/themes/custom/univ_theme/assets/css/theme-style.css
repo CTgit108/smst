@@ -5559,6 +5559,10 @@ footer .footer-bottom a {
       -ms-flex: 1;
           flex: 1;
 }
+.placement-desc-section .layout__region--content .item-desc h2 {
+  font-size: 2rem;
+  color: #565dff;
+}
 
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
