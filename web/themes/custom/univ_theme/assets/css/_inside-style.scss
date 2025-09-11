@@ -1283,9 +1283,10 @@
 }
 
 .why-smst-section {
-    .layout__region {
+    .col-12 {
         display: flex;
         gap: 40px;
+        align-items: center;
         .item-img {
             width: 400px;
             margin-bottom: 0px;

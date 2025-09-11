@@ -5614,23 +5614,26 @@ footer .footer-bottom a {
   background-color: #ff9800;
 }
 
-.why-smst-section .layout__region {
+.why-smst-section .col-12 {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 40px;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
 }
-.why-smst-section .layout__region .item-img {
+.why-smst-section .col-12 .item-img {
   width: 400px;
   margin-bottom: 0px;
 }
-.why-smst-section .layout__region .item-desc {
+.why-smst-section .col-12 .item-desc {
   -webkit-box-flex: 1;
       -ms-flex: 1;
           flex: 1;
   margin-bottom: 0px;
 }
-.why-smst-section .layout__region .item-desc h2 {
+.why-smst-section .col-12 .item-desc h2 {
   font-size: 1.7rem;
   font-family: "roboto-SemiBold";
 }
