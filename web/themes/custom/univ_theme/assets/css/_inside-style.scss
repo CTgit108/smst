@@ -1293,6 +1293,11 @@
         .item-desc {
             flex: 1;
             margin-bottom: 0px;
+
+            h2 {
+                font-size: 1.7rem;
+                font-family: f.$roboto-SemiBold;
+            }
         }
     }
 }
