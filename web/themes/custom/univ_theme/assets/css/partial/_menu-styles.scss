@@ -634,14 +634,6 @@
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    position: absolute;
-    right: 58px;
-    bottom: 7px;
-    @include mymedia(1280px) {
-        position: absolute;
-        right: -48px;
-        bottom: 26px;
-    }
 
     i {
         border-radius: 50%;
