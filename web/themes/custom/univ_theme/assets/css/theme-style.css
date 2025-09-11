@@ -5614,6 +5614,20 @@ footer .footer-bottom a {
   background-color: #ff9800;
 }
 
+.why-smst-section .layout__region {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.why-smst-section .layout__region .item-img {
+  width: 400px;
+}
+.why-smst-section .layout__region .item-desc {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
