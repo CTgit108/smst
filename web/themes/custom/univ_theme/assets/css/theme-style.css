@@ -5630,6 +5630,10 @@ footer .footer-bottom a {
           flex: 1;
   margin-bottom: 0px;
 }
+.why-smst-section .layout__region .item-desc h2 {
+  font-size: 1.7rem;
+  font-family: "roboto-SemiBold";
+}
 
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
