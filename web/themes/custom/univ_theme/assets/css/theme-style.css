@@ -5618,14 +5618,17 @@ footer .footer-bottom a {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  gap: 40px;
 }
 .why-smst-section .layout__region .item-img {
   width: 400px;
+  margin-bottom: 0px;
 }
 .why-smst-section .layout__region .item-desc {
   -webkit-box-flex: 1;
       -ms-flex: 1;
           flex: 1;
+  margin-bottom: 0px;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
