@@ -5478,7 +5478,7 @@ footer .footer-bottom a {
   grid-template-columns: repeat(2, 1fr);
   grid-gap: 40px;
 }
-.inside-adminssion-section .layout__region--content .item {
+.inside-adminssion-section .layout__region--content .item:nth-child(1) {
   grid-column: 1/-1;
 }
 

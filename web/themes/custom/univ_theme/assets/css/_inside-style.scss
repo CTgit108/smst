@@ -1177,7 +1177,9 @@
         grid-gap: 40px;
 
         .item {
-            grid-column: 1/-1;
+            &:nth-child(1) {
+                grid-column: 1/-1;
+            }
         }
     }
 }
