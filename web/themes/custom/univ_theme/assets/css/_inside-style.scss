@@ -1173,8 +1173,11 @@
 .inside-adminssion-section {
     .layout__region--content {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+
         grid-gap: 20px;
+        @include mymedia(1024px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
 
         .item {
             background-color: #ccc;
@@ -1189,7 +1192,7 @@
             &:nth-child(1) {
                 grid-column: 1/-1;
                 background-color: transparent;
-                box-shadow: none;
+                box-shadow: none !important;
                 text-align: center;
                 font-size: 1.2rem;
             }
@@ -1211,6 +1214,19 @@
             &:nth-child(7) {
                 background-color: #ffffcc;
             }
+        }
+    }
+}
+
+.placement-desc-section {
+    .layout__region--content {
+        display: flex;
+        gap: 40px;
+        .item-img {
+            width: 400px;
+        }
+        .item-desc {
+            flex: 1;
         }
     }
 }

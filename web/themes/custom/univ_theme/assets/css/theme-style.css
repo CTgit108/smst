@@ -5499,8 +5499,12 @@ footer .footer-bottom a {
 
 .inside-adminssion-section .layout__region--content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   grid-gap: 20px;
+}
+@media (min-width: 1024px) {
+  .inside-adminssion-section .layout__region--content {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .inside-adminssion-section .layout__region--content .item {
   background-color: #ccc;
@@ -5517,8 +5521,8 @@ footer .footer-bottom a {
 .inside-adminssion-section .layout__region--content .item:nth-child(1) {
   grid-column: 1/-1;
   background-color: transparent;
-  -webkit-box-shadow: none;
-          box-shadow: none;
+  -webkit-box-shadow: none !important;
+          box-shadow: none !important;
   text-align: center;
   font-size: 1.2rem;
 }
@@ -5539,6 +5543,21 @@ footer .footer-bottom a {
 }
 .inside-adminssion-section .layout__region--content .item:nth-child(7) {
   background-color: #ffffcc;
+}
+
+.placement-desc-section .layout__region--content {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 40px;
+}
+.placement-desc-section .layout__region--content .item-img {
+  width: 400px;
+}
+.placement-desc-section .layout__region--content .item-desc {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
