@@ -1151,10 +1151,14 @@
 
         h2 {
             color: #565dff;
-            font-family: f.$roboto-SemiBold;
+            font-family: "roboto-SemiBold";
+            display: flex;
+            gap: 5px;
+            align-items: center;
             &::before {
                 content: "\f6fe";
                 font-family: bootstrap-icons !important;
+                font-size: 2rem;
             }
         }
 
@@ -1162,6 +1166,139 @@
             background-color: c.$smst-primary-color;
             color: #fff;
             margin-bottom: 0px !important;
+        }
+    }
+}
+
+.inside-adminssion-section {
+    .layout__region--content {
+        display: grid;
+
+        grid-gap: 20px;
+        @include mymedia(1024px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .item {
+            background-color: #ccc;
+            padding: 30px;
+            margin-bottom: 0px;
+            border-radius: 40px;
+            box-shadow: var(--bs-box-shadow-sm) !important;
+            h2 {
+                font-size: 1.5rem;
+                font-family: f.$roboto-SemiBold;
+            }
+            &:nth-child(1) {
+                grid-column: 1/-1;
+                background-color: transparent;
+                box-shadow: none !important;
+                text-align: center;
+                font-size: 1.2rem;
+            }
+            &:nth-child(2) {
+                background-color: #fbb4ae;
+            }
+            &:nth-child(3) {
+                background-color: #b3cde3;
+            }
+            &:nth-child(4) {
+                background-color: #ccebc5;
+            }
+            &:nth-child(5) {
+                background-color: #decbe4;
+            }
+            &:nth-child(6) {
+                background-color: #fed9a6;
+            }
+            &:nth-child(7) {
+                background-color: #ffffcc;
+            }
+        }
+    }
+}
+
+.placement-desc-section {
+    .layout__region--content {
+        display: flex;
+        gap: 40px;
+        .item-img {
+            width: 400px;
+        }
+        .item-desc {
+            flex: 1;
+            h2 {
+                font-size: 2rem;
+                color: c.$smst-primary-color;
+            }
+        }
+    }
+}
+
+.placement-contact-section {
+    .block-layout-builder {
+        margin-bottom: 0px;
+    }
+    .field--name-body {
+        background-color: c.$smst-secondary-color;
+        padding: 40px;
+        display: flex;
+        h4 {
+            font-family: f.$roboto-Medium;
+        }
+        h5 {
+            font-family: f.$roboto-Medium;
+        }
+        .item-left {
+            flex: 1;
+        }
+        .item-right {
+            flex: 1;
+        }
+    }
+}
+.cultural-events-grid {
+    .layout__region {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 40px;
+        .item {
+            padding: 40px;
+            border-radius: 40px;
+            h2 {
+                font-size: 2rem;
+                font-family: f.$roboto-SemiBold;
+            }
+            &:nth-child(1) {
+                background-color: #8bc34a;
+            }
+            &:nth-child(2) {
+                background-color: #cddc39;
+            }
+            &:nth-child(3) {
+                background-color: #ff9800;
+            }
+        }
+    }
+}
+
+.why-smst-section {
+    .col-12 {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+        .item-img {
+            width: 400px;
+            margin-bottom: 0px;
+        }
+        .item-desc {
+            flex: 1;
+            margin-bottom: 0px;
+
+            h2 {
+                font-size: 1.7rem;
+                font-family: f.$roboto-SemiBold;
+            }
         }
     }
 }

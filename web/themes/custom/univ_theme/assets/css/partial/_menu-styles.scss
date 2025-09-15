@@ -17,18 +17,6 @@
         padding: 0;
         @include p-left-right();
     }
-    img {
-        height: 30px;
-        @include mymedia(350px) {
-            height: 36px;
-        }
-        @include mymedia(400px) {
-            height: 45px;
-        }
-        @include mymedia(1100px) {
-            height: 75px;
-        }
-    }
 }
 
 .navigation * {
@@ -646,14 +634,6 @@
     justify-content: center;
     align-items: center;
     cursor: pointer;
-    position: absolute;
-    right: 58px;
-    bottom: 7px;
-    @include mymedia(1280px) {
-        position: absolute;
-        right: -48px;
-        bottom: 26px;
-    }
 
     i {
         border-radius: 50%;
