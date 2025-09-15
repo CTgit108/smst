@@ -39,11 +39,18 @@
             <div class="nav-header">
                 <div class="nav-toggle"></div>
             </div>
-            <div class="nav-menus-wrapper" style="transition-property: none"> 
+            <div class="nav-menus-wrapper" style="transition-property: none">
+                <!-- <span class="nav-menus-wrapper-close-button">✕</span> -->
                 <ul class="nav-menu align-to-right">
                     <li><a href="index.html">Home</a></li>
                     <li class="">
                         <a href="#">About Us</a>
+                        <ul class="nav-dropdown">
+                            <li><a href="">Professor Rajendra Mishra</a></li>
+                            <li><a href="">Vision & Mission</a></li>
+                            <li><a href="">Our Patrons</a></li>
+                            <li><a href="">From the Head of School</a></li>
+                        </ul>
                     </li>
 
                     <li><a href="#">Academics</a></li>
@@ -65,10 +72,7 @@
             <div class="search-popup" id="searchPopup">
                 <div class="popup-content">
                     <span class="close-btn" onclick="closeSearchPopup()">&times;</span>
-                    <input
-                        type="text"
-                        placeholder="Search here..."
-                        class="form-control search_input" />
+                    <input type="text" placeholder="Search here..." class="form-control search_input" />
                     <div class="btn-boxb">
                         <a href="javascript:void(0);" class="know_more">
                             <span class="text">Search Now</span>

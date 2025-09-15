@@ -9,7 +9,8 @@
                 <div class="contact-list">
                     <ul>
                         <li class="address">
-                            School of Medical Science and Technology, Indian Institute of Technology Kharagpur - 721302, West Bengal
+                            School of Medical Science and Technology, Indian Institute of
+                            Technology Kharagpur - 721302, West Bengal
                         </li>
                         <li class="phone">+91-3222-282221</li>
                         <li class="fax">(03222) 255303, 282221</li>
