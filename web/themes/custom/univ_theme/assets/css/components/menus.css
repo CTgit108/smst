@@ -1,40 +1,229 @@
-/* Menu styling */
-/* .menu {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Navigation Menu Styling - Matching HTML navbar.php structure exactly */
+
+/* Main navigation container */
+.navigation {
+  width: 100%;
+  position: relative;
+  z-index: 1000;
   display: flex;
-} */
+  padding: 20px 0;
+  justify-content: flex-end;
+}
 
-.menu .menu-item {
+.navigation * {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Navigation header for mobile toggle */
+.nav-header {
+  float: left;
+}
+
+.nav-toggle {
+  width: 30px;
+  height: 30px;
+  padding: 6px 2px 0;
+  position: absolute;
+  top: 50%;
+  margin-top: -14px;
+  right: 15px;
+  display: none;
+  cursor: pointer;
+  border-radius: 5%;
+}
+
+.nav-toggle:before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: #262626;
+  border-radius: 10px;
+  box-shadow: 0 0.5em 0 0 #262626, 0 1em 0 0 #262626;
+}
+
+/* Menu wrapper */
+.nav-menus-wrapper {
+  display: block;
+}
+
+/* Main menu list */
+.nav-menu {
   margin: 0;
   padding: 0;
+  list-style: none;
+  line-height: normal;
+  font-size: 0;
+  display: flex;
+  align-items: center;
 }
 
-.menu .nav-link {
-  display: block;
-  padding: 0.5rem 1rem;
+.nav-menu.align-to-right {
+  justify-content: flex-end;
+}
+
+/* Menu items */
+.nav-menu > li {
+  display: inline-block;
+  float: left;
+  text-align: left;
+  position: relative;
+}
+
+.nav-menu > li > a {
+  padding: 18px 12px;
+  display: inline-block;
   text-decoration: none;
-  color: inherit;
+  font-size: 1rem;
+  color: #262626;
+  font-family: "roboto-Medium", sans-serif;
+  transition: color 0.3s, background 0.3s;
+  font-size: 0.8rem;
+  text-transform: capitalize;
 }
 
-.menu .nav-link:hover,
-.menu .nav-link.active {
-  background-color: rgba(0, 0, 0, 0.1);
+@media (min-width: 1470px) {
+  .nav-menu > li > a {
+    font-size: 0.9rem;
+  }
+}
+
+/* Hover effects for main menu items */
+.nav-menu > li:hover > a,
+.nav-menu > li.active > a,
+.nav-menu > li.focus > a {
+  color: #565dff;
 }
 
 /* Dropdown menus */
-.menu .menu {
+.nav-dropdown {
+  min-width: 270px;
+  margin: 0;
+  padding: 0;
+  display: none;
   position: absolute;
+  list-style: none;
+  z-index: 98;
+  white-space: nowrap;
+  background-color: #fdfdfd;
+  border-top: solid 1px #f0f0f0;
   top: 100%;
   left: 0;
-  background: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  flex-direction: column;
-  min-width: 200px;
-  display: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-.menu .menu-item:hover .menu {
-  display: flex;
+/* Multi-level dropdown positioning */
+.nav-dropdown .nav-dropdown {
+  top: 0;
+  left: 100%;
+  border-top: none;
+  border-left: solid 1px #f0f0f0;
+}
+
+/* Show dropdown on hover - This is the key rule for hover functionality */
+.nav-menu > li:hover > .nav-dropdown,
+.nav-menu > li.has-dropdown:hover > .nav-dropdown,
+.nav-dropdown > li:hover > .nav-dropdown,
+.nav-dropdown > li.has-dropdown:hover > .nav-dropdown {
+  display: block;
+}
+
+/* Dropdown items */
+.nav-dropdown > li {
+  width: 100%;
+  float: left;
+  clear: both;
+  position: relative;
+  text-align: left;
+}
+
+/* Multi-level dropdown items */
+.nav-dropdown > li.has-dropdown {
+  position: relative;
+}
+
+.nav-dropdown > li.has-dropdown:after {
+  content: "\203A";
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #999;
+}
+
+.nav-dropdown > li > a {
+  width: 100%;
+  padding: 16px 20px;
+  display: inline-block;
+  text-decoration: none;
+  float: left;
+  font-size: 1rem;
+  color: #000;
+  background-color: #fdfdfd;
+  border-bottom: 1px solid #f6f6f6;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.nav-dropdown > li:hover > a,
+.nav-dropdown > li.focus > a {
+  color: #565dff;
+  background-color: #f8f9ff;
+}
+
+/* Mobile responsive */
+@media (max-width: 1279px) {
+  .nav-toggle {
+    display: block;
+  }
+  
+  .navigation-portrait .nav-menus-wrapper {
+    width: 320px;
+    height: 100%;
+    top: 0;
+    left: -400px;
+    position: fixed;
+    background-color: #565dff;
+    z-index: 20000;
+    overflow-y: auto;
+    transition-duration: 1s;
+    transition-timing-function: ease;
+  }
+  
+  .navigation-portrait .nav-menus-wrapper.nav-menus-wrapper-open {
+    left: 0;
+  }
+  
+  .navigation-portrait .nav-menu > li > a {
+    width: 100%;
+    height: auto;
+    padding: 10px 10px 10px 30px;
+    color: #fff;
+  }
+  
+  .navigation-portrait .nav-dropdown {
+    position: static;
+    display: block;
+    background-color: rgba(255,255,255,0.1);
+    border: none;
+    box-shadow: none;
+  }
+  
+  .navigation-portrait .nav-dropdown > li > a {
+    padding: 12px 20px 12px 40px;
+    color: #fff;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  /* Nested dropdowns on mobile */
+  .navigation-portrait .nav-dropdown .nav-dropdown > li > a {
+    padding-left: 50px;
+  }
+  
+  .navigation-portrait .nav-dropdown .nav-dropdown .nav-dropdown > li > a {
+    padding-left: 60px;
+  }
 }

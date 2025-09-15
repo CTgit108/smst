@@ -2,8 +2,8 @@
 {% import _self as menus %}
 
 {#
-  We call a macro which calls itself to render the full tree.
-  @see https://twig.symfony.com/doc/1.x/tags/macro.html
+  Menu template matching HTML navbar structure exactly
+  Based on navbar.php structure for hover functionality
 #}
 {{ menus.menu_links(items, attributes, 0) }}
 
@@ -11,35 +11,21 @@
   {% import _self as menus %}
   {% if items %}
     {% if menu_level == 0 %}
-      <ul{{ attributes.addClass('nav-menu') }}>
+      <ul{{ attributes.addClass('nav-menu align-to-right') }}>
     {% else %}
       <ul class="nav-dropdown">
     {% endif %}
     {% for item in items %}
-      {%
-        set classes = [
-          'menu-item',
-          item.is_expanded ? 'menu-item--expanded',
-          item.is_collapsed ? 'menu-item--collapsed',
-          item.in_active_trail ? 'menu-item--active-trail',
-          item.below ? 'has-dropdown',
-        ]
-      %}
-      <li{{ item.attributes.addClass(classes) }}>
-        {%
-          set link_classes = [
-            item.in_active_trail ? 'active',
-          ]
-        %}
-        {% if item.url %}
-          {{ link(item.title, item.url, { 'class': link_classes }) }}
-        {% else %}
-          <span{{ item.attributes.addClass(link_classes) }}>{{ item.title }}</span>
-        {% endif %}
-        {% if item.below %}
+      {% if item.below %}
+        <li class="has-dropdown">
+          <a href="{{ item.url }}">{{ item.title }}</a>
           {{ menus.menu_links(item.below, attributes, menu_level + 1) }}
-        {% endif %}
-      </li>
+        </li>
+      {% else %}
+        <li>
+          <a href="{{ item.url }}">{{ item.title }}</a>
+        </li>
+      {% endif %}
     {% endfor %}
     </ul>
   {% endif %}

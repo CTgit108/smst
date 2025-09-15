@@ -510,7 +510,7 @@ class CompleteHeaderBlock extends BlockBase implements ContainerFactoryPluginInt
     
     try {
       $parameters = new MenuTreeParameters();
-      $parameters->setMaxDepth(2);
+      $parameters->setMaxDepth(max_depth: 4); // Increase depth to support more nested levels
       $tree = $this->menuTree->load($menu_name, $parameters);
       $manipulators = [
         ['callable' => 'menu.default_tree_manipulators:checkAccess'],
