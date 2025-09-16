@@ -1,0 +1,160 @@
+{#
+/**
+ * @file
+ * Default theme implementation to display a faculty node.
+ *
+ * Available variables:
+ * - node: The node entity with limited access to object properties and methods.
+ * - label: (optional) The title of the node.
+ * - content: All node items. Use {{ content }} to print them all,
+ *   or print a subset such as {{ content.field_example }}. Use
+ *   {{ content|without('field_example') }} to temporarily suppress the printing
+ *   of a given child element.
+ * - author_picture: The node author user entity, rendered using the "compact"
+ *   view mode.
+ * - metadata: Metadata for this node.
+ * - date: (optional) Themed creation date field.
+ * - author_name: (optional) Themed author name field.
+ * - url: Direct URL of the current node.
+ * - display_submitted: Whether submission information should be displayed.
+ * - attributes: HTML attributes for the containing element.
+ * - title_attributes: Same as attributes, except applied to the main title
+ *   tag that appears in the template.
+ * - content_attributes: Same as attributes, except applied to the main
+ *   content tag that appears in the template.
+ * - author_attributes: Same as attributes, except applied to the author of
+ *   the node tag that appears in the template.
+ * - title_prefix: Additional output populated by modules, intended to be
+ *   displayed in front of the main title tag that appears in the template.
+ * - title_suffix: Additional output populated by modules, intended to be
+ *   displayed after the main title tag that appears in the template.
+ * - view_mode: View mode; for example, "teaser" or "full".
+ * - teaser: Flag for the teaser state. Will be true if view_mode is 'teaser'.
+ * - page: Flag for the full page state. Will be true if view_mode is 'full'.
+ * - readmore: Flag for more state. Will be true if the teaser content of the
+ *   node cannot hold the main body content.
+ * - logged_in: Flag for authenticated user status. Will be true when the
+ *   current user is a logged-in member.
+ * - is_admin: Flag for admin user status. Will be true when the current user
+ *   is an administrator.
+ *
+ * @see template_preprocess_node()
+ */
+#}
+
+<section class="faculty-details-section">
+    <div class="container-fluid">
+        <div class="faculty-flex">
+            <div class="user-details">
+                <div class="img-box">
+                    {% if content.field_faculty_image %}
+                        {{ content.field_faculty_image }}
+                    {% else %}
+                        <img src="{{ base_path ~ directory }}/assets/images/noimage.jpg" alt="{{ label }}" class="img-fluid">
+                    {% endif %}
+                </div>
+                
+                <h3>{{ label }}</h3>
+                <hr>
+                
+                <ul>
+                    {% if content.field_designation %}
+                        <span><b>{{ content.field_designation }}</b></span>
+                    {% endif %}
+                    
+                    {% if content.field_email %}
+                        <li>
+                            <i class="bi bi-envelope"></i> 
+                            {{ content.field_email }}
+                        </li>
+                    {% endif %}
+                </ul>
+
+                {% if content.field_website %}
+                    <a href="{{ content.field_website }}" class="btn goolgle-scoller" target="_blank">Website</a>
+                {% else %}
+                    <a href="#" class="btn goolgle-scoller">Website</a>
+                {% endif %}
+            </div>
+
+            <div class="user-all-detals">
+                <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="pills-about-tab" data-bs-toggle="pill" data-bs-target="#pills-about" type="button" role="tab" aria-controls="pills-about" aria-selected="true">About</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-research-tab" data-bs-toggle="pill" data-bs-target="#pills-research" type="button" role="tab" aria-controls="pills-research" aria-selected="false">Research</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-teaching-tab" data-bs-toggle="pill" data-bs-target="#pills-teaching" type="button" role="tab" aria-controls="pills-teaching" aria-selected="false">Teaching</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-publications-tab" data-bs-toggle="pill" data-bs-target="#pills-publications" type="button" role="tab" aria-controls="pills-publications" aria-selected="false">Publications</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-projects-tab" data-bs-toggle="pill" data-bs-target="#pills-projects" type="button" role="tab" aria-controls="pills-projects" aria-selected="false">Projects</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-awards-tab" data-bs-toggle="pill" data-bs-target="#pills-awards" type="button" role="tab" aria-controls="pills-awards" aria-selected="false">Awards</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-patents-tab" data-bs-toggle="pill" data-bs-target="#pills-patents" type="button" role="tab" aria-controls="pills-patents" aria-selected="false">Patents</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="pills-group-tab" data-bs-toggle="pill" data-bs-target="#pills-group" type="button" role="tab" aria-controls="pills-group" aria-selected="false">Research Group</button>
+                    </li>
+                </ul>
+                <hr>
+
+                <div class="tab-content" id="pills-tabContent">
+                    {% if content.field_dynamic_tabs %}
+                        {{ content.field_dynamic_tabs }}
+                    {% else %}
+                        <div class="tab-pane fade show active" id="pills-about" role="tabpanel" aria-labelledby="pills-about-tab">
+                            {% if content.body %}
+                                {{ content.body }}
+                            {% else %}
+                                <p>Faculty information will be updated soon.</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-research" role="tabpanel" aria-labelledby="pills-research-tab">
+                            {% if content.field_research_area %}
+                                <h4>Research Areas:</h4>
+                                {{ content.field_research_area }}
+                            {% else %}
+                                <p>Research information will be updated soon.</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-teaching" role="tabpanel" aria-labelledby="pills-teaching-tab">
+                            <p>Teaching information will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
+                            <p>Publications will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
+                            <p>Projects will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">
+                            <p>Awards will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-patents" role="tabpanel" aria-labelledby="pills-patents-tab">
+                            <p>Patents will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-group" role="tabpanel" aria-labelledby="pills-group-tab">
+                            <p>Research group information will be updated soon.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
