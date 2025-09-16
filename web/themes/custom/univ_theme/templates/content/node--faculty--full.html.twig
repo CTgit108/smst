@@ -59,21 +59,21 @@
                 
                 <ul>
                     {% if content.field_designation %}
-                        <span><b>{{ content.field_designation|field_value }}</b></span>
+                        <span><b>{{ content.field_designation }}</b></span>
                     {% endif %}
                     
                     {% if content.field_email %}
                         <li>
                             <i class="bi bi-envelope"></i> 
-                            {{ content.field_email|field_value }}
+                            {{ content.field_email }}
                         </li>
                     {% endif %}
                 </ul>
 
-                {% if content.field_google_scholar_link %}
-                    <a href="{{ content.field_google_scholar_link|field_value }}" class="btn goolgle-scoller" target="_blank">Google Scholar</a>
+                {% if content.field_website %}
+                    <a href="{{ content.field_website }}" class="btn goolgle-scoller" target="_blank">Website</a>
                 {% else %}
-                    <a href="#" class="btn goolgle-scoller">Google Scholar</a>
+                    <a href="#" class="btn goolgle-scoller">Website</a>
                 {% endif %}
             </div>
 
@@ -107,86 +107,50 @@
                 <hr>
 
                 <div class="tab-content" id="pills-tabContent">
-                    <div class="tab-pane fade show active" id="pills-about" role="tabpanel" aria-labelledby="pills-about-tab">
-                        {% if content.field_about or content.body %}
-                            {{ content.field_about }}{{ content.body }}
-                        {% else %}
-                            We are new group focusing on different aspects of infectious intracellular protozoan pathogens using Leishmania, Toxoplasma and Plasmodium as model system. My research has always focused on different immunological and cellular aspects of parasite biology, that enables these intracellular pathogens to survive within the hostile host enviornment.
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-research" role="tabpanel" aria-labelledby="pills-research-tab">
-                        {% if content.field_research %}
-                            {{ content.field_research }}
-                        {% else %}
-                            We are new group focusing on different aspects of infectious intracellular protozoan pathogens using Leishmania, Toxoplasma and Plasmodium as model system. My research has always focused on different immunological and cellular aspects of parasite biology, that enables these intracellular pathogens to survive within the hostile host enviornment. <br><br>
-                            My research interest is interdisciplinary in nature, and our lab want to explore the possibility to establish a potent CRISPR-Cas9 based genome editing techniques in protozoan biology.
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-teaching" role="tabpanel" aria-labelledby="pills-teaching-tab">
-                        {% if content.field_teaching %}
-                            {{ content.field_teaching }}
-                        {% else %}
-                            <ul>
-                                <li>Course details will be updated soon.</li>
-                            </ul>
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
-                        {% if content.field_publications %}
-                            {{ content.field_publications }}
-                        {% else %}
-                            Publications will be updated soon.
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
-                        {% if content.field_projects %}
-                            {{ content.field_projects }}
-                        {% else %}
-                            <ul>
-                                <li>Project details will be updated soon.</li>
-                            </ul>
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">
-                        {% if content.field_awards %}
-                            {{ content.field_awards }}
-                        {% else %}
-                            No Data Found
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-patents" role="tabpanel" aria-labelledby="pills-patents-tab">
-                        {% if content.field_patents %}
-                            {{ content.field_patents }}
-                        {% else %}
-                            No Data Found
-                        {% endif %}
-                    </div>
-                    
-                    <div class="tab-pane fade" id="pills-group" role="tabpanel" aria-labelledby="pills-group-tab">
-                        {% if content.field_research_group %}
-                            {{ content.field_research_group }}
-                        {% else %}
-                            <div class="items-list">
-                                <div class="items shadow">
-                                    <div class="img-box">
-                                        <img src="{{ base_path ~ directory }}/assets/images/noimage.jpg" alt="" class="img-fluid">
-                                    </div>
-                                    <h3>Research Group Member</h3>
-                                    <ul>
-                                        <li>Ph.D</li>
-                                        <li>Research Scholars</li>
-                                        <li>Research Area</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        {% endif %}
-                    </div>
+                    {% if content.field_dynamic_tabs %}
+                        {{ content.field_dynamic_tabs }}
+                    {% else %}
+                        <div class="tab-pane fade show active" id="pills-about" role="tabpanel" aria-labelledby="pills-about-tab">
+                            {% if content.body %}
+                                {{ content.body }}
+                            {% else %}
+                                <p>Faculty information will be updated soon.</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-research" role="tabpanel" aria-labelledby="pills-research-tab">
+                            {% if content.field_research_area %}
+                                <h4>Research Areas:</h4>
+                                {{ content.field_research_area }}
+                            {% else %}
+                                <p>Research information will be updated soon.</p>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-teaching" role="tabpanel" aria-labelledby="pills-teaching-tab">
+                            <p>Teaching information will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
+                            <p>Publications will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
+                            <p>Projects will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">
+                            <p>Awards will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-patents" role="tabpanel" aria-labelledby="pills-patents-tab">
+                            <p>Patents will be updated soon.</p>
+                        </div>
+                        
+                        <div class="tab-pane fade" id="pills-group" role="tabpanel" aria-labelledby="pills-group-tab">
+                            <p>Research group information will be updated soon.</p>
+                        </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
