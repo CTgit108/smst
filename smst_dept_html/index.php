@@ -5,12 +5,10 @@
   <div
     id="carouselExampleFade"
     class="carousel slide carousel-fade"
-    data-bs-ride="carousel"
-  >
+    data-bs-ride="carousel">
     <div class="carousel-inner">
       <div class="carousel-item active">
         <div class="overlay"></div>
-
         <img src="assets/images/b2.jpg" class="d-block" alt="..." />
         <div class="carousel-caption">
           <h5>Welcome to SMST</h5>
@@ -64,8 +62,7 @@
       class="carousel-control-prev"
       type="button"
       data-bs-target="#carouselExampleFade"
-      data-bs-slide="prev"
-    >
+      data-bs-slide="prev">
       <span class="carousel-control-prev-icon" aria-hidden="true"></span>
       <span class="visually-hidden">Previous</span>
     </button>
@@ -73,8 +70,7 @@
       class="carousel-control-next"
       type="button"
       data-bs-target="#carouselExampleFade"
-      data-bs-slide="next"
-    >
+      data-bs-slide="next">
       <span class="carousel-control-next-icon" aria-hidden="true"></span>
       <span class="visually-hidden">Next</span>
     </button>
@@ -115,8 +111,7 @@
                 <img
                   src="assets/images/school_2602412 1.png"
                   alt=""
-                  class="img"
-                />
+                  class="img" />
               </div>
               About SMST
             </h3>
@@ -136,9 +131,7 @@
             <div class="btn-boxb">
               <a href="javascript:void(0);" class="know_more">
                 <span class="text">Know More</span>
-                <span class="arrow"
-                  ><i class="bi bi-chevron-double-right"></i
-                ></span>
+                <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
               </a>
             </div>
           </div>
@@ -168,8 +161,7 @@
           <img
             src="assets/images/r1.png"
             class="custom-slide custom-active"
-            alt="Slide 1"
-          />
+            alt="Slide 1" />
           <img src="assets/images/r2.png" class="custom-slide" alt="Slide 2" />
           <img src="assets/images/r3.png" class="custom-slide" alt="Slide 3" />
           <img src="assets/images/r4.png" class="custom-slide" alt="Slide 3" />
@@ -227,9 +219,7 @@
         <div class="btn-boxb">
           <a href="javascript:void(0);" class="know_more">
             <span class="text">Know More</span>
-            <span class="arrow"
-              ><i class="bi bi-chevron-double-right"></i
-            ></span>
+            <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
           </a>
         </div>
       </div>
@@ -267,8 +257,7 @@
             </div>
             <a href="#">
               Joint MSc-PhD Programs in Molecular Medical Microbiology:
-              MSc-PhD</a
-            >
+              MSc-PhD</a>
           </li>
           <li>
             <div class="icon">
@@ -301,9 +290,7 @@
           <div class="btn-boxb">
             <a href="javascript:void(0);" class="know_more">
               <span class="text">Know More</span>
-              <span class="arrow"
-                ><i class="bi bi-chevron-double-right"></i
-              ></span>
+              <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
             </a>
           </div>
         </ul>
@@ -326,8 +313,7 @@
           <img
             src="assets/images/person-with-books-digital-art-style-education-day 1.png"
             alt=""
-            class="img-fluid"
-          />
+            class="img-fluid" />
           <div class="icon">
             <img src="assets/images/trophy.png" alt="" />
           </div>
@@ -416,8 +402,7 @@
           <img
             src="assets/images/person-with-books-digital-art-style-education-day 1.png"
             alt=""
-            class="img-fluid"
-          />
+            class="img-fluid" />
           <div class="date">
             <i class="bi bi-calendar-week"></i>
             04/02/25
@@ -427,10 +412,8 @@
         <div class="news_content">
           <h6>Hospital Relocation Discussions:</h6>
           <div class="line"></div>
-          <a href="#"
-            >In December 2024, IIT<br />
-            Kharagpur authorities <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="#">In December 2024, IIT<br />
+            Kharagpur authorities <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="items">
@@ -445,10 +428,8 @@
         <div class="news_content">
           <h6>Advancements in Medical Technology:</h6>
           <div class="line"></div>
-          <a href="#"
-            >In December 2024, IIT<br />
-            Kharagpur authorities <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="#">In December 2024, IIT<br />
+            Kharagpur authorities <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="items">
@@ -463,10 +444,8 @@
         <div class="news_content">
           <h6>Focus on Interdisciplinary Programs:</h6>
           <div class="line"></div>
-          <a href="#"
-            >In December 2024, IIT<br />
-            Kharagpur authorities <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="#">In December 2024, IIT<br />
+            Kharagpur authorities <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="items">
@@ -481,10 +460,8 @@
         <div class="news_content">
           <h6>Proposed Shift of Healthcare Facilities:</h6>
           <div class="line"></div>
-          <a href="#"
-            >In December 2024, IIT<br />
-            Kharagpur authorities <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="#">In December 2024, IIT<br />
+            Kharagpur authorities <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -516,10 +493,8 @@
           </div>
         </div>
         <div class="event_content shadow">
-          <a href="$"
-            >'UpSkill: EnMed' Workshop: Incollaboration with
-            <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="$">'UpSkill: EnMed' Workshop: Incollaboration with
+            <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="event_items items">
@@ -531,10 +506,8 @@
           </div>
         </div>
         <div class="event_content shadow">
-          <a href="#"
-            >Hands-on Training on Real-Time PCR and DNA Sequencing
-            <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="#">Hands-on Training on Real-Time PCR and DNA Sequencing
+            <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="event_items items">
@@ -546,10 +519,8 @@
           </div>
         </div>
         <div class="event_content shadow">
-          <a href="#"
-            >SMST 2025 Admissions: The admissions process for the School of
-            <i class="bi bi-arrow-right"></i
-          ></a>
+          <a href="#">SMST 2025 Admissions: The admissions process for the School of
+            <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
       <div class="event_items items">
@@ -563,8 +534,7 @@
         <div class="event_content shadow">
           <a href="#">
             Zen Lounge Inauguration: On May 25, 2025, IIT Kharagpur inaugurated
-            <i class="bi bi-arrow-right"></i
-          ></a>
+            <i class="bi bi-arrow-right"></i></a>
         </div>
       </div>
     </div>
@@ -604,9 +574,7 @@
         <div class="btn-boxb">
           <a href="javascript:void(0);" class="know_more">
             <span class="text">Know More</span>
-            <span class="arrow"
-              ><i class="bi bi-chevron-double-right"></i
-            ></span>
+            <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
           </a>
         </div>
       </div>

@@ -1,0 +1,10 @@
+name: Formatter
+type: module
+description: 'Custom field formatters for taxonomy and document links'
+core_version_requirement: ^9 || ^10 || ^11
+package: Custom
+dependencies:
+  - drupal:taxonomy
+  - drupal:file
+  - drupal:media
+  - drupal:field

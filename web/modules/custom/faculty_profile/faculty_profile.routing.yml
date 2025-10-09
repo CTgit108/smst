@@ -1,0 +1,14 @@
+faculty_profile.dashboard:
+  path: '/faculty/dashboard'
+  defaults:
+    _controller: '\Drupal\faculty_profile\Controller\FacultyDashboardController::dashboard'
+    _title_callback: '\Drupal\faculty_profile\Controller\FacultyDashboardController::getTitle'
+  requirements:
+    _custom_access: '\Drupal\faculty_profile\Controller\FacultyDashboardController::access'
+
+faculty_profile.profile_redirect:
+  path: '/faculty/profile'
+  defaults:
+    _controller: '\Drupal\faculty_profile\Controller\FacultyDashboardController::dashboard'
+  requirements:
+    _custom_access: '\Drupal\faculty_profile\Controller\FacultyDashboardController::access'
