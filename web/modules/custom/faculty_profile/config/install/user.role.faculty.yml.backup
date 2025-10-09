@@ -1,0 +1,36 @@
+uuid: 
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - system
+    - toolbar
+    - file
+id: faculty
+label: Faculty
+weight: 4
+is_admin: null
+permissions:
+  # Basic access permissions
+  - 'access content'
+  - 'access toolbar'
+  - 'view own unpublished content'
+  
+  # Faculty content management - ONLY OWN content
+  - 'create faculty content'
+  - 'edit own faculty content'
+  - 'view own faculty content'
+  - 'delete own faculty content'
+  
+  # User account management
+  - 'access user profiles'
+  - 'change own username'
+  
+  # File management for profile images/documents
+  - 'create files'
+  
+  # Limited administration access
+  - 'access administration pages'
+  - 'view the administration theme'
+  - 'access content overview'

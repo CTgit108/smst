@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Contains formatter.module.
+ */
+
+use Drupal\Core\Routing\RouteMatchInterface;
+
+/**
+ * Implements hook_help().
+ */
+function formatter_help($route_name, RouteMatchInterface $route_match) {
+  switch ($route_name) {
+    // Main module help for the formatter module.
+    case 'help.page.formatter':
+      $output = '';
+      $output .= '<h3>' . t('About') . '</h3>';
+      $output .= '<p>' . t('Provides custom field formatters for taxonomy terms and document links.') . '</p>';
+      return $output;
+
+    default:
+  }
+}

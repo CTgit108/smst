@@ -1,0 +1,181 @@
+<?php
+
+/**
+ * @file
+ * Faculty profile management module for secure profile editing.
+ */
+
+use Drupal\Core\Access\AccessResult;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\node\NodeInterface;
+use Drupal\user\Entity\User;
+
+/**
+ * Implements hook_node_access().
+ */
+function faculty_profile_node_access(NodeInterface $node, $op, AccountInterface $account) {
+  // Only apply to faculty content type
+  if ($node->bundle() !== 'faculty') {
+    return AccessResult::neutral();
+  }
+  
+  // Allow admin full access
+  if ($account->hasPermission('administer nodes')) {
+    return AccessResult::neutral();
+  }
+  
+  // For faculty role users
+  $user = User::load($account->id());
+  if ($user && $user->hasRole('faculty')) {
+    // Get the user reference field value
+    if ($node->hasField('field_user') && !$node->get('field_user')->isEmpty()) {
+      $referenced_user_id = $node->get('field_user')->target_id;
+      
+      // Allow access only if the faculty node references the current user
+      if ($referenced_user_id == $account->id()) {
+        switch ($op) {
+          case 'view':
+            return AccessResult::allowedIfHasPermission($account, 'view own faculty content');
+          case 'update':
+            return AccessResult::allowedIfHasPermission($account, 'edit own faculty content');
+          case 'delete':
+            return AccessResult::allowedIfHasPermission($account, 'delete own faculty content');
+        }
+      }
+      else {
+        // Deny access to other faculty profiles
+        return AccessResult::forbidden('You can only access your own faculty profile.');
+      }
+    }
+    
+    // If no user reference, allow creation
+    if ($op === 'create') {
+      return AccessResult::allowedIfHasPermission($account, 'create faculty content');
+    }
+  }
+  
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function faculty_profile_form_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Apply to faculty node forms
+  if (in_array($form_id, ['node_faculty_form', 'node_faculty_edit_form'])) {
+    $current_user_id = \Drupal::currentUser()->id();
+    $current_user = User::load($current_user_id);
+    
+    // If user has faculty role, auto-populate and hide user reference field
+    if ($current_user && $current_user->hasRole('faculty')) {
+      if (isset($form['field_user'])) {
+        $form['field_user']['widget']['#default_value'] = [$current_user_id];
+        $form['field_user']['#access'] = FALSE; // Hide from faculty users
+      }
+      
+      // Hide publishing options from faculty
+      if (!$current_user->hasPermission('administer nodes')) {
+        if (isset($form['options'])) {
+          $form['options']['#access'] = FALSE;
+        }
+        if (isset($form['revision_information'])) {
+          $form['revision_information']['#access'] = FALSE;
+        }
+        if (isset($form['author'])) {
+          $form['author']['#access'] = FALSE;
+        }
+        
+        // Ensure content is published by default
+        if (isset($form['status'])) {
+          $form['status']['widget']['value']['#default_value'] = TRUE;
+        }
+      }
+      
+      // Add validation to ensure faculty can only reference themselves
+      $form['#validate'][] = 'faculty_profile_node_form_validate';
+    }
+  }
+}
+
+/**
+ * Custom validation for faculty node forms.
+ */
+function faculty_profile_node_form_validate($form, FormStateInterface $form_state) {
+  $current_user_id = \Drupal::currentUser()->id();
+  $current_user = User::load($current_user_id);
+  
+  if ($current_user && $current_user->hasRole('faculty')) {
+    $user_field_value = $form_state->getValue('field_user');
+    if (!empty($user_field_value[0]['target_id']) && 
+        $user_field_value[0]['target_id'] != $current_user_id) {
+      $form_state->setError($form['field_user'], 
+        \Drupal::translation()->translate('You can only create/edit your own faculty profile.'));
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_presave().
+ */
+function faculty_profile_entity_presave(EntityInterface $entity) {
+  // Auto-populate user reference for new faculty nodes
+  if ($entity->getEntityTypeId() === 'node' && 
+      $entity->bundle() === 'faculty' && 
+      $entity->isNew()) {
+    $current_user_id = \Drupal::currentUser()->id();
+    $current_user = User::load($current_user_id);
+    
+    // Cast entity to Node to access node-specific methods
+    if ($entity instanceof \Drupal\node\Entity\Node &&
+        $current_user && $current_user->hasRole('faculty') && 
+        $entity->hasField('field_user') &&
+        ($entity->get('field_user')->isEmpty() || !$entity->get('field_user')->target_id)) {
+      $entity->set('field_user', $current_user_id);
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_field_access().
+ */
+function faculty_profile_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, FieldItemListInterface $items = NULL) {
+  // Restrict sensitive fields for faculty users
+  if ($field_definition->getTargetEntityTypeId() === 'node' && 
+      $field_definition->getTargetBundle() === 'faculty') {
+    
+    $restricted_fields = ['field_user', 'status', 'promote', 'sticky'];
+    $user = User::load($account->id());
+    
+    if (in_array($field_definition->getName(), $restricted_fields) && 
+        $user && $user->hasRole('faculty') && 
+        !$account->hasPermission('administer nodes')) {
+      return AccessResult::forbidden('This field is restricted for faculty users.');
+    }
+  }
+  
+  return AccessResult::neutral();
+}
+
+/**
+ * Implements hook_menu_local_tasks_alter().
+ */
+function faculty_profile_menu_local_tasks_alter(&$data, $route_name) {
+  // Add Faculty Dashboard tab for faculty users
+  $current_user_id = \Drupal::currentUser()->id();
+  $current_user = User::load($current_user_id);
+  
+  if ($current_user && $current_user->hasRole('faculty')) {
+    $data['tabs'][0]['faculty_profile.dashboard'] = [
+      '#theme' => 'menu_local_task',
+      '#link' => [
+        'title' => \Drupal::translation()->translate('My Profile'),
+        'url' => \Drupal\Core\Url::fromRoute('faculty_profile.dashboard'),
+      ],
+      '#weight' => 0,
+    ];
+  }
+}

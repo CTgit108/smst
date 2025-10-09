@@ -1,0 +1,73 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the faculty_profile module.
+ */
+
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+
+/**
+ * Implements hook_install().
+ */
+function faculty_profile_install() {
+  // Create user reference field if it doesn't exist
+  $field_storage = FieldStorageConfig::loadByName('node', 'field_user');
+  
+  if (!$field_storage) {
+    $field_storage = FieldStorageConfig::create([
+      'field_name' => 'field_user',
+      'entity_type' => 'node',
+      'type' => 'entity_reference',
+      'settings' => [
+        'target_type' => 'user',
+      ],
+      'cardinality' => 1,
+    ]);
+    $field_storage->save();
+  }
+  
+  $field_config = FieldConfig::loadByName('node', 'faculty', 'field_user');
+  
+  if (!$field_config) {
+    $field_config = FieldConfig::create([
+      'field_storage' => $field_storage,
+      'bundle' => 'faculty',
+      'label' => 'Associated User',
+      'description' => 'The user account associated with this faculty profile.',
+      'required' => TRUE,
+      'settings' => [
+        'handler' => 'default:user',
+        'handler_settings' => [
+          'include_anonymous' => FALSE,
+          'filter' => [
+            'type' => 'role',
+            'role' => ['faculty' => 'faculty'],
+          ],
+        ],
+      ],
+    ]);
+    $field_config->save();
+  }
+  
+  // Update faculty role permissions
+  $role = \Drupal\user\Entity\Role::load('faculty');
+  if ($role) {
+    $permissions = [
+      'create faculty content',
+      'edit own faculty content', 
+      'view own faculty content',
+      'delete own faculty content',
+      'access user profiles',
+      'create files',
+    ];
+    
+    foreach ($permissions as $permission) {
+      $role->grantPermission($permission);
+    }
+    $role->save();
+  }
+  
+  \Drupal::messenger()->addMessage(\Drupal::translation()->translate('Faculty Profile Management module installed successfully. Faculty users can now manage their profiles at /faculty/dashboard'));
+}
