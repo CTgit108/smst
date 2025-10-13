@@ -212,7 +212,7 @@
     display: inline-block;
     text-decoration: none;
     font-size: 1rem;
-    color: c.$smst-white-color;
+    color: #000;
     font-family: f.$roboto-Medium;
     transition:
         color 0.3s,
@@ -233,8 +233,8 @@
 .nav-menu > li:hover > a,
 .nav-menu > li.active > a,
 .nav-menu > li.focus > a {
-    color: c.$smst-primary-color;
-    // background-color: c.$smst-primary-color;
+    color: #fff;
+    background-color: c.$smst-primary-color;
 }
 
 .nav-menu > li > a > i,
@@ -280,7 +280,7 @@
 
 .submenu-indicator {
     margin-left: 10px;
-    margin-top: 6px;
+    margin-top: 0px;
     float: right;
     transition: all 0.2s;
 }
@@ -451,6 +451,7 @@
     font-size: 1rem;
     color: #000000;
     background-color: #fdfdfd;
+    text-transform: capitalize;
 }
 
 .nav-dropdown > li:hover > a,
@@ -572,17 +573,10 @@
     transform: rotate(-180deg);
 }
 
-.nav-menu > li > a {
-    color: c.$smst-black;
-    text-transform: capitalize;
-    font-size: 20px;
-}
-
 .nav-dropdown > li > a {
     color: #343a40;
     padding: 10px 20px;
     border-bottom: 1px solid #f6f6f6;
-    text-transform: uppercase;
 }
 
 .nav-dropdown > li > a:hover,
