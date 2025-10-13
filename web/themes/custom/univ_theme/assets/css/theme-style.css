@@ -5919,6 +5919,56 @@ footer .footer-bottom a {
   color: #fff;
 }
 
+.inside-publication-list-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .inside-publication-list-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-publication-list-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-publication-list-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.inside-patents-list-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .inside-patents-list-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-patents-list-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-patents-list-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.inside-patents-view .view-content .views-row .card {
+  background-color: #f6f6f6;
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;

@@ -1509,3 +1509,22 @@
         }
     }
 }
+
+.inside-publication-list-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+
+.inside-patents-list-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+.inside-patents-view {
+    .view-content {
+        .views-row {
+            .card {
+                background-color: #f6f6f6;
+            }
+        }
+    }
+}
