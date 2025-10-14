@@ -1579,6 +1579,8 @@
             padding: 0px;
             background: #f9f9f9;
             border-radius: 10px;
+            border: 1px solid #cccccc4d;
+            position: relative;
             .faculty-card {
                 .profile-pic {
                     height: 150px;
@@ -1602,6 +1604,15 @@
                             color: c.$smst-primary-color;
                             text-decoration: none;
                         }
+                    }
+                }
+                .view-more {
+                    position: absolute;
+                    a {
+                        color: #fff;
+                        background-color: c.$smst-primary-color;
+                        padding: 5px 10px;
+                        text-decoration: none;
                     }
                 }
             }
