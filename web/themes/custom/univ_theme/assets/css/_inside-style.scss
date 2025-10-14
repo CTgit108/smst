@@ -1581,7 +1581,6 @@
             border-radius: 10px;
             border: 1px solid #cccccc4d;
             position: relative;
-            overflow: hidden;
             .faculty-card {
                 .profile-pic {
                     height: 150px;
@@ -1617,6 +1616,7 @@
                         background-color: #565dff;
                         padding: 2px 10px;
                         text-decoration: none;
+                        border-bottom-right-radius: 10px;
                     }
                 }
             }

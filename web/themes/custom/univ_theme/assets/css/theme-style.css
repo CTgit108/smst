@@ -6050,7 +6050,6 @@ footer .footer-bottom a {
   border-radius: 10px;
   border: 1px solid rgba(204, 204, 204, 0.3019607843);
   position: relative;
-  overflow: hidden;
 }
 .inside-faculty-list-view .view-content .views-row .faculty-card .profile-pic {
   height: 150px;
@@ -6087,6 +6086,7 @@ footer .footer-bottom a {
   background-color: #565dff;
   padding: 2px 10px;
   text-decoration: none;
+  border-bottom-right-radius: 10px;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
