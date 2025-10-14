@@ -390,7 +390,7 @@ img {
 }
 @media (min-width: 1470px) {
   .nav-menu > li > a {
-    font-size: 0.9rem;
+    font-size: 1rem;
   }
 }
 
@@ -403,8 +403,8 @@ img {
 .nav-menu > li:hover > a,
 .nav-menu > li.active > a,
 .nav-menu > li.focus > a {
-  color: #fff;
-  background-color: #565dff;
+  color: #565dff;
+  background-color: transparent;
 }
 
 .nav-menu > li > a > i,
@@ -3214,23 +3214,27 @@ footer .footer-grid h4 {
     font-size: 2rem;
   }
 }
+footer .footer-grid h2 {
+  font-size: 1.5rem;
+}
 footer .footer-grid h6 {
   font-family: "roboto-SemiBold";
 }
 footer .footer-grid .footer-links {
   margin-bottom: 25px;
 }
-footer .footer-grid .footer-links .nav {
+footer .footer-grid .footer-links ul {
   padding: 0px;
   margin: 0px;
   list-style-type: none;
+  padding-left: 17px;
 }
-footer .footer-grid .footer-links .nav li {
+footer .footer-grid .footer-links ul li {
   padding: 7px 0px;
   list-style-type: disc;
   font-family: "roboto-Regular";
 }
-footer .footer-grid .footer-links .nav li a {
+footer .footer-grid .footer-links ul li a {
   color: #fff;
   text-decoration: none;
 }
@@ -3343,18 +3347,6 @@ footer .footer-grid .contact-address .contact-list ul li.email::before {
   footer .footer-grid .quick-links {
     width: 30%;
   }
-}
-footer .footer-grid .quick-links ul {
-  padding-left: 15px;
-  list-style-type: disc;
-  -webkit-box-orient: vertical !important;
-  -webkit-box-direction: normal !important;
-      -ms-flex-direction: column !important;
-          flex-direction: column !important;
-}
-footer .footer-grid .quick-links ul li a {
-  color: #fff;
-  padding-left: 0px;
 }
 footer .footer-grid .important-links .visitor {
   font-size: 1.5rem;
