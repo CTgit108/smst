@@ -6210,6 +6210,7 @@ footer .footer-bottom a {
       -ms-flex-align: center;
           align-items: center;
   padding: 15px;
+  text-align: center;
 }
 .inside-staff-list-view .view-content .views-row .staff-card .thum {
   width: 150px;
