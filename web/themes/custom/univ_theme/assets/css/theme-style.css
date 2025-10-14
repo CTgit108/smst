@@ -6112,6 +6112,9 @@ footer .footer-bottom a {
   }
 }
 
+.research-scholar-list-view {
+  padding: 80px 0px;
+}
 .research-scholar-list-view .view-content {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
