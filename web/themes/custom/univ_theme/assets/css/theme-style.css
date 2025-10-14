@@ -6048,6 +6048,8 @@ footer .footer-bottom a {
   padding: 0px;
   background: #f9f9f9;
   border-radius: 10px;
+  border: 1px solid rgba(204, 204, 204, 0.3019607843);
+  position: relative;
 }
 .inside-faculty-list-view .view-content .views-row .faculty-card .profile-pic {
   height: 150px;
@@ -6069,6 +6071,15 @@ footer .footer-bottom a {
 }
 .inside-faculty-list-view .view-content .views-row .faculty-card .fac-body h5 a {
   color: #565dff;
+  text-decoration: none;
+}
+.inside-faculty-list-view .view-content .views-row .faculty-card .view-more {
+  position: absolute;
+}
+.inside-faculty-list-view .view-content .views-row .faculty-card .view-more a {
+  color: #fff;
+  background-color: #565dff;
+  padding: 5px 10px;
   text-decoration: none;
 }
 
