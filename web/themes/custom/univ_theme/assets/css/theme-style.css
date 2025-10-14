@@ -6209,14 +6209,12 @@ footer .footer-bottom a {
   -webkit-box-align: center;
       -ms-flex-align: center;
           align-items: center;
+  padding: 15px;
 }
 .inside-staff-list-view .view-content .views-row .staff-card .thum {
   width: 150px;
   height: 150px;
   border-radius: 100%;
-}
-.inside-staff-list-view .view-content .views-row .staff-card .staff-body {
-  padding: 15px;
 }
 
 .sliderbanner .carousel .carousel-control-prev,

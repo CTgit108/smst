@@ -1702,13 +1702,11 @@
                 display: flex;
                 flex-direction: column;
                 align-items: center;
+                padding: 15px;
                 .thum {
                     width: 150px;
                     height: 150px;
                     border-radius: 100%;
-                }
-                .staff-body {
-                    padding: 15px;
                 }
             }
         }
