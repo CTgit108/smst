@@ -6198,6 +6198,18 @@ footer .footer-bottom a {
   background-color: #f9f7f7;
   padding: 0px;
 }
+.inside-staff-list-view .view-content .views-row .staff-card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
 .inside-staff-list-view .view-content .views-row .staff-card .thum {
   width: 150px;
   height: 150px;
