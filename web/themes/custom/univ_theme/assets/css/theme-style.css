@@ -6012,6 +6012,34 @@ footer .footer-bottom a {
   color: #262626;
 }
 
+.inside-faculty-list-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .inside-faculty-list-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-faculty-list-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-faculty-list-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.inside-faculty-list-view .view-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 20px;
+}
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
