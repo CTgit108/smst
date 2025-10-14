@@ -1623,3 +1623,8 @@
         }
     }
 }
+
+.research-scholar-list-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
