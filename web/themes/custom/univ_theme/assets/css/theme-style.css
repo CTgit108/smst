@@ -6166,6 +6166,35 @@ footer .footer-bottom a {
   border-bottom-right-radius: 10px;
 }
 
+.inside-staff-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .inside-staff-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-staff-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-staff-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.inside-staff-list-view .view-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20px;
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;

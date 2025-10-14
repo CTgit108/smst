@@ -1684,3 +1684,16 @@
         }
     }
 }
+
+.inside-staff-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+
+.inside-staff-list-view {
+    .view-content {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 20px;
+    }
+}
