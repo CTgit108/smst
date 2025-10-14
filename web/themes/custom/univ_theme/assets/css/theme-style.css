@@ -6037,7 +6037,7 @@ footer .footer-bottom a {
 
 .inside-faculty-list-view .view-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   grid-gap: 20px;
 }
 .sliderbanner .carousel .carousel-control-prev,
