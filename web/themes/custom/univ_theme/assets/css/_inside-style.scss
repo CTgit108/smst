@@ -1562,3 +1562,18 @@
         }
     }
 }
+
+.inside-faculty-list-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+
+.inside-faculty-list-view {
+    .view-content {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 20px;
+        .views-row {
+        }
+    }
+}
