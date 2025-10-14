@@ -6046,7 +6046,13 @@ footer .footer-bottom a {
   padding: 0px;
 }
 .inside-faculty-list-view .view-content .views-row .faculty-card .profile-pic {
-  height: 457px;
+  height: 150px;
+  width: 150px;
+  border-radius: 100%;
+  overflow: hidden;
+  border: 4px solid #565dff;
+  margin: 0px auto;
+  margin-top: -70px;
 }
 .inside-faculty-list-view .view-content .views-row .faculty-card .profile-pic img {
   width: 100%;
