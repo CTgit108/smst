@@ -6194,6 +6194,11 @@ footer .footer-bottom a {
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 20px;
 }
+.inside-staff-list-view .view-content .view-more .staff-card .thum {
+  width: 150px;
+  height: 150px;
+  border-radius: 100%;
+}
 
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {

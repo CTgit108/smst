@@ -1695,5 +1695,14 @@
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         grid-gap: 20px;
+        .view-more {
+            .staff-card {
+                .thum {
+                    width: 150px;
+                    height: 150px;
+                    border-radius: 100%;
+                }
+            }
+        }
     }
 }
