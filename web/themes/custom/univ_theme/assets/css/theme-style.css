@@ -6035,10 +6035,14 @@ footer .footer-bottom a {
   }
 }
 
+.inside-faculty-list-view {
+  padding: 80px 0px;
+}
 .inside-faculty-list-view .view-content {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 20px;
+  row-gap: 110px;
 }
 .inside-faculty-list-view .view-content .views-row {
   -webkit-box-shadow: var(--bs-box-shadow) !important;

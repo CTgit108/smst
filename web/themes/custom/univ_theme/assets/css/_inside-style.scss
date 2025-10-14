@@ -1569,10 +1569,12 @@
 }
 
 .inside-faculty-list-view {
+    padding: 80px 0px;
     .view-content {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         grid-gap: 20px;
+        row-gap: 110px;
         .views-row {
             box-shadow: var(--bs-box-shadow) !important;
             padding: 0px;
