@@ -6040,6 +6040,15 @@ footer .footer-bottom a {
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 20px;
 }
+.inside-faculty-list-view .view-content .views-row {
+  -webkit-box-shadow: var(--bs-box-shadow) !important;
+          box-shadow: var(--bs-box-shadow) !important;
+  padding: 0px;
+}
+.inside-faculty-list-view .view-content .views-row .fac-body {
+  padding: 15px;
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;

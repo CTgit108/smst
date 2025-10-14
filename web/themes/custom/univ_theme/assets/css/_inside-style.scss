@@ -1574,6 +1574,11 @@
         grid-template-columns: repeat(4, 1fr);
         grid-gap: 20px;
         .views-row {
+            box-shadow: var(--bs-box-shadow) !important;
+            padding: 0px;
+            .fac-body {
+                padding: 15px;
+            }
         }
     }
 }
