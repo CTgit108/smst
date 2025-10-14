@@ -6045,9 +6045,9 @@ footer .footer-bottom a {
   row-gap: 110px;
 }
 .inside-faculty-list-view .view-content .views-row {
-  -webkit-box-shadow: var(--bs-box-shadow) !important;
-          box-shadow: var(--bs-box-shadow) !important;
   padding: 0px;
+  background: #f9f9f9;
+  border-radius: 10px;
 }
 .inside-faculty-list-view .view-content .views-row .faculty-card .profile-pic {
   height: 150px;

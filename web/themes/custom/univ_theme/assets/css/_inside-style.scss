@@ -1576,8 +1576,9 @@
         grid-gap: 20px;
         row-gap: 110px;
         .views-row {
-            box-shadow: var(--bs-box-shadow) !important;
             padding: 0px;
+            background: #f9f9f9;
+            border-radius: 10px;
             .faculty-card {
                 .profile-pic {
                     height: 150px;
