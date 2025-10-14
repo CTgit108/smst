@@ -6194,6 +6194,9 @@ footer .footer-bottom a {
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 20px;
 }
+.inside-staff-list-view .view-content .views-row {
+  background-color: #f9f7f7;
+}
 .inside-staff-list-view .view-content .views-row .staff-card .thum {
   width: 150px;
   height: 150px;
