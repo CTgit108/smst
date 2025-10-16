@@ -1460,6 +1460,7 @@
                 overflow: hidden;
                 .img-box {
                     overflow: hidden;
+                    height: 300px;
                     img {
                         width: 100%;
                         height: 100%;
@@ -1712,4 +1713,74 @@
             }
         }
     }
+}
+
+.module-content-display-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+
+.laboratories-details-view {
+    .details {
+        h2 {
+            color: c.$smst-primary-color;
+            font-size: 2rem;
+        }
+    }
+}
+
+.curriculum-section {
+    .col-12 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-gap: 20px;
+        .item {
+            position: relative;
+            background-color: #edebeb;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-radius: 12px;
+            &::before {
+                content: "\f640";
+                font-family: bootstrap-icons !important;
+                font-size: 2.5rem;
+                background: red;
+                width: 80px;
+                height: 80px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 100%;
+                color: #fff;
+                border: 2px solid;
+            }
+            .field--name-body {
+                margin-top: 15px;
+                p {
+                    margin: 0px;
+                    a {
+                        text-decoration: none;
+                        font-size: 1.3rem;
+                        color: c.$smst-primary-color;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.publication-list-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+.inside-event-details {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
+
+.chairman-school-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
 }

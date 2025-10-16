@@ -140,6 +140,19 @@ img {
   font-size: 1.2rem;
 }
 
+table thead tr {
+  border-bottom: 0px;
+}
+table thead tr th {
+  font-family: "roboto-SemiBold";
+  color: #fff !important;
+  background-color: #565dff !important;
+}
+table tr td,
+table tr th {
+  border: 1px solid #e8e8e8;
+}
+
 .navigation {
   width: 100%;
   position: relative;
@@ -5861,6 +5874,7 @@ footer .footer-bottom a {
 }
 .inside-laboratories-view .view-content .views-row .laboratories-items .img-box {
   overflow: hidden;
+  height: 300px;
 }
 .inside-laboratories-view .view-content .views-row .laboratories-items .img-box img {
   width: 100%;
@@ -6216,6 +6230,156 @@ footer .footer-bottom a {
   width: 150px;
   height: 150px;
   border-radius: 100%;
+}
+
+.module-content-display-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .module-content-display-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .module-content-display-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .module-content-display-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.laboratories-details-view .details h2 {
+  color: #565dff;
+  font-size: 2rem;
+}
+
+.curriculum-section .col-12 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 20px;
+}
+.curriculum-section .col-12 .item {
+  position: relative;
+  background-color: #edebeb;
+  padding: 20px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 12px;
+}
+.curriculum-section .col-12 .item::before {
+  content: "\f640";
+  font-family: bootstrap-icons !important;
+  font-size: 2.5rem;
+  background: red;
+  width: 80px;
+  height: 80px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  border-radius: 100%;
+  color: #fff;
+  border: 2px solid;
+}
+.curriculum-section .col-12 .item .field--name-body {
+  margin-top: 15px;
+}
+.curriculum-section .col-12 .item .field--name-body p {
+  margin: 0px;
+}
+.curriculum-section .col-12 .item .field--name-body p a {
+  text-decoration: none;
+  font-size: 1.3rem;
+  color: #565dff;
+}
+
+.publication-list-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .publication-list-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .publication-list-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .publication-list-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.inside-event-details {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .inside-event-details {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-event-details {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-event-details {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
+.chairman-school-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .chairman-school-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .chairman-school-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .chairman-school-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
 }
 
 .sliderbanner .carousel .carousel-control-prev,
