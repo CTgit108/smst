@@ -30,14 +30,17 @@ footer {
                 font-size: 2rem;
             }
         }
+        h2 {
+            font-size: 1.5rem;
+        }
         h6 {
             font-family: f.$roboto-SemiBold;
         }
         .footer-links {
             margin-bottom: 25px;
-            .nav {
+            ul {
                 @include unorder-list();
-
+                padding-left: 17px;
                 li {
                     padding: 7px 0px;
                     list-style-type: disc;
@@ -134,18 +137,6 @@ footer {
         .quick-links {
             @include mymedia(1024px) {
                 width: 30%;
-            }
-
-            ul {
-                padding-left: 15px;
-                list-style-type: disc;
-                flex-direction: column !important;
-                li {
-                    a {
-                        color: #fff;
-                        padding-left: 0px;
-                    }
-                }
             }
 
             // .social-link {
