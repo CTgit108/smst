@@ -1790,3 +1790,8 @@
     @include p-left-right();
     @include inside-page-padding-t-b();
 }
+
+.central-research-facilities-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
