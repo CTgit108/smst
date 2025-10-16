@@ -6379,6 +6379,29 @@ footer .footer-bottom a {
   }
 }
 
+.research-highlight-details-section {
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+@media (min-width: 1280px) {
+  .research-highlight-details-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .research-highlight-details-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .research-highlight-details-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
