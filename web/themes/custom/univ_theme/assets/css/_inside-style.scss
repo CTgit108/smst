@@ -1785,3 +1785,8 @@
     @include p-left-right();
     @include inside-page-padding-t-b();
 }
+
+.inside-achivement-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
+}
