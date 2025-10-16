@@ -6448,6 +6448,14 @@ footer .footer-bottom a {
   }
 }
 
+.central-research-facilities-list-view .view-content .facility-card {
+  background: #f2f2f2;
+}
+.central-research-facilities-list-view .view-content .facility-card .card-body .card-title a {
+  color: #565dff;
+  text-decoration: none;
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;

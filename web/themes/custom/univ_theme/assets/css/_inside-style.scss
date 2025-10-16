@@ -1795,3 +1795,20 @@
     @include p-left-right();
     @include inside-page-padding-t-b();
 }
+
+.central-research-facilities-list-view {
+    .view-content {
+        .facility-card {
+            background: #f2f2f2;
+
+            .card-body {
+                .card-title {
+                    a {
+                        color: c.$smst-primary-color;
+                        text-decoration: none;
+                    }
+                }
+            }
+        }
+    }
+}
