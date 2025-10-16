@@ -190,3 +190,20 @@ img {
         }
     }
 }
+
+table {
+    thead {
+        tr {
+            border-bottom: 0px;
+            th {
+                font-family: f.$roboto-SemiBold;
+                color: #fff !important;
+                background-color: c.$smst-primary-color !important;
+            }
+        }
+    }
+    tr td,
+    tr th {
+        border: 1px solid #e8e8e8;
+    }
+}
