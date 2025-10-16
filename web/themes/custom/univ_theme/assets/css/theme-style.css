@@ -5805,10 +5805,7 @@ footer .footer-bottom a {
   background: #ffffff;
   background: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0)), to(rgba(0, 0, 0, 0.7)));
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
-}
-.inside-research-area-view .view-content .views-row .research-area-card .overlay a {
   color: #fff;
-  text-decoration: none;
   font-size: 1.5rem;
 }
 .inside-research-area-view .view-content .views-row .research-area-card:hover .thum img {
