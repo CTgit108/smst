@@ -1393,45 +1393,13 @@
         grid-gap: 25px;
 
         .views-row {
-            box-shadow: var(--bs-box-shadow) !important;
-            padding: 0px;
+            padding: 40px;
             position: relative;
             border-radius: 10px;
             overflow: hidden;
-            .research-area-card {
-                .thum {
-                    height: 300px;
-                    overflow: hidden;
-                    img {
-                        width: 100%;
-                        height: 100%;
-                        object-fit: cover;
-                        transition: all 0.5s;
-                    }
-                }
-                .overlay {
-                    position: absolute;
-                    bottom: 0;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    display: flex;
-                    align-items: flex-end;
-                    padding: 20px;
-                    background: #ffffff;
-                    background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.7) 100%);
-
-                    color: #fff;
-                    font-size: 1.5rem;
-                }
-                &:hover {
-                    .thum {
-                        img {
-                            transform: scale(1.2);
-                        }
-                    }
-                }
-            }
+            background: #e9e9e9;
+            font-size: 1.2rem;
+            text-align: center;
         }
     }
 }
@@ -1811,4 +1779,9 @@
             }
         }
     }
+}
+
+.inside-programs-details-section {
+    @include p-left-right();
+    @include inside-page-padding-t-b();
 }
