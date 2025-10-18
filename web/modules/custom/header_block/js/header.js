@@ -4,20 +4,25 @@
   // Search popup functionality
   window.openSearchPopup = function () {
     $("#searchPopup").addClass("active");
-    $(".search_input").focus();
+    $("#searchInput").focus();
+    $("body").addClass("search-popup-open");
   };
 
   window.closeSearchPopup = function () {
     $("#searchPopup").removeClass("active");
+    $("body").removeClass("search-popup-open");
+  };
+
+  window.clearSearch = function () {
+    $("#searchInput").val("").focus();
+    $("#searchSuggestions").hide();
   };
 
   Drupal.behaviors.headerBlock = {
     attach: function (context, settings) {
       // Close search popup when clicking outside
-      $(document).on("click", ".search-popup", function (e) {
-        if (e.target === this) {
-          closeSearchPopup();
-        }
+      $(document).on("click", ".popup-overlay", function (e) {
+        closeSearchPopup();
       });
 
       // Close search popup with Escape key
@@ -27,28 +32,59 @@
         }
       });
 
-      // Handle search form submission
-      $(".search_input", context).on("keypress", function (e) {
-        if (e.which === 13) {
-          // Enter key
-          var searchTerm = $(this).val();
-          if (searchTerm.trim()) {
-            // Redirect to search page (adjust URL as needed)
-            window.location.href =
-              "/search?query=" + encodeURIComponent(searchTerm);
-          }
+      // Enhanced search input handling
+      $("#searchInput", context).on("input", function () {
+        var searchTerm = $(this).val();
+        if (searchTerm.length >= 2) {
+          // Show suggestions (placeholder for future AJAX implementation)
+          $("#searchSuggestions").show();
+        } else {
+          $("#searchSuggestions").hide();
         }
       });
 
-      // Handle search button click
-      $(".know_more", context).on("click", function (e) {
-        e.preventDefault();
-        var searchTerm = $(".search_input").val();
-        if (searchTerm.trim()) {
-          // Redirect to search page (adjust URL as needed)
-          window.location.href =
-            "/search?query=" + encodeURIComponent(searchTerm);
+      // Handle search form submission
+      $("#searchForm", context).on("submit", function (e) {
+        var searchTerm = $("#searchInput").val().trim();
+        if (searchTerm) {
+          // Close the popup before submitting
+          closeSearchPopup();
+          // Let the form submit naturally to /search/node with keys parameter
+          return true;
+        } else {
+          e.preventDefault();
+          $("#searchInput").focus();
+          return false;
         }
+      });
+
+      // Handle inline search form on search results page
+      $(".search-form-inline", context).on("submit", function (e) {
+        var searchTerm = $(".search-input-inline").val().trim();
+        if (!searchTerm) {
+          e.preventDefault();
+          $(".search-input-inline").focus();
+        }
+      });
+
+      // Search input focus effects
+      $(".search_input, .search-input-inline", context)
+        .on("focus", function () {
+          $(this)
+            .closest(".search-input-wrapper, .search-input-group")
+            .addClass("focused");
+        })
+        .on("blur", function () {
+          $(this)
+            .closest(".search-input-wrapper, .search-input-group")
+            .removeClass("focused");
+        });
+
+      // Search suggestions interaction
+      $(document).on("click", ".suggestion-item", function () {
+        var suggestionText = $(this).find("span").text();
+        $("#searchInput").val(suggestionText);
+        $("#searchForm").submit();
       });
 
       // Mobile menu toggle (if needed)
