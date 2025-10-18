@@ -1,0 +1,225 @@
+{{ attach_library('header_block/header') }}
+
+<div class="search-results-page">
+  <div class="search-header-section">
+    <div class="container">
+      <div class="search-info">
+        <h1 class="search-title">
+          {% if search_query %}
+            Search Results for "{{ search_query }}"
+          {% else %}
+            Search Results
+          {% endif %}
+        </h1>
+        
+        {% if total_results > 0 %}
+          <div class="search-meta">
+            <span class="results-count">
+              About {{ total_results }} result{{ total_results != 1 ? 's' : '' }}
+            </span>
+            {% if search_time %}
+              <span class="search-time">({{ search_time }} seconds)</span>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+      
+      {# Enhanced search box for search page #}
+      <div class="search-box-wrapper">
+        <form class="search-form-inline" action="/custom-search" method="GET">
+          <div class="search-input-group">
+            <input
+              type="text"
+              name="keys"
+              value="{{ search_query }}"
+              placeholder="Search again..."
+              class="search-input-inline"
+              autocomplete="off" />
+            <button type="submit" class="search-btn-inline">
+              <i class="bi bi-search"></i>
+              <span class="sr-only">Search</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-content">
+    <div class="container">
+      <div class="search-layout">
+        {# Search Results #}
+        <main class="search-main">
+          {% if search_results and total_results > 0 %}
+            <div class="search-results-list">
+              {% for result in search_results %}
+                <article class="search-result-item">
+                  <div class="result-content">
+                    <h3 class="result-title">
+                      {% if result.url %}
+                        <a href="{{ result.url }}">{{ result.title }}</a>
+                      {% else %}
+                        {{ result.title }}
+                      {% endif %}
+                    </h3>
+                    
+                    {% if result.url %}
+                      <div class="result-url">
+                        <i class="bi bi-link-45deg"></i>
+                        <span>{{ result.url }}</span>
+                      </div>
+                    {% endif %}
+                    
+                    {% if result.excerpt %}
+                      <div class="result-excerpt">
+                        {{ result.excerpt|raw }}
+                      </div>
+                    {% endif %}
+                    
+                    {% if result.content_type %}
+                      <div class="result-meta">
+                        <span class="content-type">
+                          <i class="bi bi-tag"></i>
+                          {{ result.content_type }}
+                        </span>
+                        {% if result.date %}
+                          <span class="result-date">
+                            <i class="bi bi-calendar3"></i>
+                            {{ result.date|date('F j, Y') }}
+                          </span>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                  
+                  {% if result.image %}
+                    <div class="result-image">
+                      <img src="{{ result.image }}" alt="{{ result.title }}" loading="lazy" />
+                    </div>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+            
+            {# Pagination #}
+            {% if total_pages > 1 %}
+              <nav class="search-pagination" aria-label="Search results pagination">
+                <ul class="pagination-list">
+                  {% if current_page > 0 %}
+                    <li class="pagination-item">
+                      <a href="/custom-search?keys={{ search_query|url_encode }}&page={{ current_page - 1 }}" 
+                         class="pagination-link pagination-prev">
+                        <i class="bi bi-chevron-left"></i>
+                        Previous
+                      </a>
+                    </li>
+                  {% endif %}
+                  
+                  {% for page in 0..total_pages - 1 %}
+                    {% if page == current_page %}
+                      <li class="pagination-item active">
+                        <span class="pagination-link">{{ page + 1 }}</span>
+                      </li>
+                    {% elseif page == 0 or page == total_pages - 1 or (page >= current_page - 2 and page <= current_page + 2) %}
+                      <li class="pagination-item">
+                        <a href="/custom-search?keys={{ search_query|url_encode }}&page={{ page }}" 
+                           class="pagination-link">{{ page + 1 }}</a>
+                      </li>
+                    {% elseif page == current_page - 3 or page == current_page + 3 %}
+                      <li class="pagination-item">
+                        <span class="pagination-ellipsis">...</span>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                  
+                  {% if current_page < total_pages - 1 %}
+                    <li class="pagination-item">
+                      <a href="/custom-search?keys={{ search_query|url_encode }}&page={{ current_page + 1 }}" 
+                         class="pagination-link pagination-next">
+                        Next
+                        <i class="bi bi-chevron-right"></i>
+                      </a>
+                    </li>
+                  {% endif %}
+                </ul>
+              </nav>
+            {% endif %}
+            
+          {% else %}
+            {# No Results #}
+            <div class="no-results">
+              <div class="no-results-icon">
+                <i class="bi bi-search"></i>
+              </div>
+              
+              <h2 class="no-results-title">
+                {% if search_query %}
+                  No results found for "{{ search_query }}"
+                {% else %}
+                  No search query provided
+                {% endif %}
+              </h2>
+              
+              <div class="no-results-message">
+                {% if no_results_message %}
+                  {{ no_results_message|raw }}
+                {% else %}
+                  <p>Try adjusting your search terms or browse our popular content below.</p>
+                {% endif %}
+              </div>
+              
+              <div class="search-suggestions-section">
+                <h3>Search Suggestions</h3>
+                <ul class="suggestions-list">
+                  <li>Check your spelling and try again</li>
+                  <li>Use more general terms</li>
+                  <li>Try different keywords</li>
+                  <li>Use fewer keywords</li>
+                </ul>
+              </div>
+            </div>
+          {% endif %}
+        </main>
+        
+        {# Search Sidebar #}
+        <aside class="search-sidebar">
+          {% if suggested_searches %}
+            <div class="sidebar-section">
+              <h3 class="sidebar-title">Related Searches</h3>
+              <div class="related-searches">
+                {% for suggestion in suggested_searches %}
+                  <a href="/custom-search?keys={{ suggestion|url_encode }}" class="related-search-link">
+                    <i class="bi bi-arrow-right"></i>
+                    {{ suggestion }}
+                  </a>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+          
+          <div class="sidebar-section">
+            <h3 class="sidebar-title">Quick Access</h3>
+            <div class="quick-access-links">
+              <a href="/faculty" class="quick-access-link">
+                <i class="bi bi-person-badge"></i>
+                Faculty Directory
+              </a>
+              <a href="/programs" class="quick-access-link">
+                <i class="bi bi-book"></i>
+                Academic Programs
+              </a>
+              <a href="/research" class="quick-access-link">
+                <i class="bi bi-lightbulb"></i>
+                Research Areas
+              </a>
+              <a href="/admission" class="quick-access-link">
+                <i class="bi bi-door-open"></i>
+                Admission Info
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>

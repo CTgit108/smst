@@ -22,5 +22,19 @@ function header_block_theme() {
       ],
       'template' => 'complete-header',
     ],
+    'search_results_page' => [
+      'variables' => [
+        'search_query' => '',
+        'search_results' => [],
+        'total_results' => 0,
+        'current_page' => 0,
+        'total_pages' => 0,
+        'results_per_page' => 10,
+        'search_time' => 0,
+        'no_results_message' => '',
+        'suggested_searches' => [],
+      ],
+      'template' => 'search-results-page',
+    ],
   ];
 }

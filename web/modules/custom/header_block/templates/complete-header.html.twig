@@ -85,18 +85,48 @@
         </div>
 
         <div class="search-popup" id="searchPopup">
+          <div class="popup-overlay" onclick="closeSearchPopup()"></div>
           <div class="popup-content">
-            <span class="close-btn" onclick="closeSearchPopup()">&times;</span>
-            <input
-              type="text"
-              placeholder="Search here..."
-              class="form-control search_input" />
-            <div class="btn-boxb">
-              <a href="javascript:void(0);" class="know_more">
-                <span class="text">Search Now</span>
-                <span class="arrow"><i class="bi bi-chevron-double-right"></i></span>
-              </a>
+            <div class="search-header">
+              <h3 class="search-title">Search</h3>
+              <span class="close-btn" onclick="closeSearchPopup()" title="Close Search">
+                <i class="bi bi-x-lg"></i>
+              </span>
             </div>
+            
+            <form class="search-form" action="/custom-search" method="GET" id="searchForm">
+              <div class="search-input-wrapper">
+                <input
+                  type="text"
+                  name="keys"
+                  id="searchInput"
+                  placeholder="What are you looking for?"
+                  class="search_input"
+                  autocomplete="off"
+                  required />
+                <button type="submit" class="search-submit-btn" title="Search">
+                  <i class="bi bi-search"></i>
+                </button>
+              </div>
+              
+              <div class="search-suggestions" id="searchSuggestions">
+                <div class="suggestion-item">
+                  <i class="bi bi-clock-history"></i>
+                  <span>Recent searches will appear here</span>
+                </div>
+              </div>
+              
+              <div class="search-actions">
+                <button type="submit" class="btn btn-primary search-btn">
+                  <i class="bi bi-search"></i>
+                  <span class="text">Search</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="clearSearch()">
+                  <i class="bi bi-arrow-clockwise"></i>
+                  <span class="text">Clear</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       {% endif %}

@@ -1,0 +1,8 @@
+header_block.search:
+  path: '/custom-search'
+  defaults:
+    _controller: '\Drupal\header_block\Controller\SearchController::searchPage'
+    _title: 'Search Results'
+  requirements:
+    _permission: 'access content'
+  methods: [GET]
