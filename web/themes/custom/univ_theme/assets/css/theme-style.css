@@ -161,9 +161,13 @@ table tr th {
   display: -ms-flexbox;
   display: flex;
   padding: 20px 0;
-  -webkit-box-pack: end;
-      -ms-flex-pack: end;
-          justify-content: flex-end;
+}
+@media (min-width: 1300px) {
+  .navigation {
+    -webkit-box-pack: end;
+        -ms-flex-pack: end;
+            justify-content: flex-end;
+  }
 }
 
 .menu {
