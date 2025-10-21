@@ -1701,9 +1701,11 @@
         display: grid;
         grid-template-columns: repeat(1, 1fr);
         grid-gap: 20px;
+        margin: 0px;
         @include mymedia(768px) {
             grid-template-columns: repeat(4, 1fr);
         }
+
         .views-row {
             background-color: #f9f7f7;
             padding: 0px;
