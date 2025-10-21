@@ -5787,8 +5787,13 @@ footer .footer-bottom a {
 
 .inside-research-area-view .view-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   grid-gap: 25px;
+}
+@media (min-width: 768px) {
+  .inside-research-area-view .view-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .inside-research-area-view .view-content .views-row {
   padding: 40px;
