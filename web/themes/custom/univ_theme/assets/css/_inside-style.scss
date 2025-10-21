@@ -1226,8 +1226,14 @@
     .col-12 {
         display: flex;
         gap: 40px;
+        flex-direction: column;
+        @include mymedia(768px) {
+            flex-direction: row;
+        }
         .item-img {
-            width: 400px;
+            @include mymedia(768px) {
+                width: 400px;
+            }
         }
         .item-desc {
             flex: 1;
