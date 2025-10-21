@@ -5551,21 +5551,21 @@ footer .footer-bottom a {
   background-color: #ffffcc;
 }
 
-.placement-desc-section .layout__region--content {
+.placement-desc-section .col-12 {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
   gap: 40px;
 }
-.placement-desc-section .layout__region--content .item-img {
+.placement-desc-section .col-12 .item-img {
   width: 400px;
 }
-.placement-desc-section .layout__region--content .item-desc {
+.placement-desc-section .col-12 .item-desc {
   -webkit-box-flex: 1;
       -ms-flex: 1;
           flex: 1;
 }
-.placement-desc-section .layout__region--content .item-desc h2 {
+.placement-desc-section .col-12 .item-desc h2 {
   font-size: 2rem;
   color: #565dff;
 }
