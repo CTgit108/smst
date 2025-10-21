@@ -3,9 +3,9 @@
     position: relative;
     z-index: 1000;
     padding: 20px 0;
-
+    justify-content: flex-start;
+    display: flex;
     @include mymedia(1300px) {
-        display: flex;
         justify-content: flex-end !important;
     }
 }
