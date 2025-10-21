@@ -56,6 +56,10 @@
     .col-12 {
         display: flex;
         gap: 35px;
+        flex-direction: column;
+        @include mymedia(1024px) {
+            flex-direction: row;
+        }
 
         .items {
             flex: 2;
