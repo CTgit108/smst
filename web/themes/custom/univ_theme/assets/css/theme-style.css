@@ -6110,9 +6110,14 @@ footer .footer-bottom a {
 }
 .inside-faculty-list-view .view-content {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   grid-gap: 20px;
   row-gap: 110px;
+}
+@media (min-width: 1024px) {
+  .inside-faculty-list-view .view-content {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 .inside-faculty-list-view .view-content .views-row {
   padding: 0px;

@@ -1575,9 +1575,12 @@
     padding: 80px 0px;
     .view-content {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(1, 1fr);
         grid-gap: 20px;
         row-gap: 110px;
+        @include mymedia(1024px) {
+            grid-template-columns: repeat(4, 1fr);
+        }
         .views-row {
             padding: 0px;
             background: #f9f9f9;
