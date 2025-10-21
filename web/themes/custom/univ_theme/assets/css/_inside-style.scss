@@ -1534,6 +1534,10 @@
             .achivement-card {
                 display: flex;
                 gap: 30px;
+                flex-direction: column;
+                @include mymedia(768px) {
+                    flex-direction: row;
+                }
                 .thumb {
                     width: 380px;
                 }
