@@ -1304,9 +1304,15 @@
         display: flex;
         gap: 40px;
         align-items: center;
+        flex-direction: column;
+        @include mymedia(1024px) {
+            flex-direction: row;
+        }
         .item-img {
-            width: 400px;
             margin-bottom: 0px;
+            @include mymedia(768px) {
+                width: 400px;
+            }
         }
         .item-desc {
             flex: 1;
