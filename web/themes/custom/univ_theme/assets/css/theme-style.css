@@ -6241,8 +6241,13 @@ footer .footer-bottom a {
 
 .curriculum-section .col-12 {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   grid-gap: 20px;
+}
+@media (min-width: 768px) {
+  .curriculum-section .col-12 {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .curriculum-section .col-12 .item {
   position: relative;
