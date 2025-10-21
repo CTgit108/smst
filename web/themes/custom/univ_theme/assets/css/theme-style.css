@@ -5843,8 +5843,13 @@ footer .footer-bottom a {
 
 .inside-laboratories-view .view-content {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   row-gap: 20px;
+}
+@media (min-width: 768px) {
+  .inside-laboratories-view .view-content {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 .inside-laboratories-view .view-content .views-row .laboratories-items {
   position: relative;
