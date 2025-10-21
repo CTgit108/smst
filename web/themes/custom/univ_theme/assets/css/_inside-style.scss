@@ -1253,6 +1253,10 @@
         background-color: c.$smst-secondary-color;
         padding: 40px;
         display: flex;
+        flex-direction: column;
+        @include mymedia(768px) {
+            flex-direction: row;
+        }
         h4 {
             font-family: f.$roboto-Medium;
         }
