@@ -5556,9 +5556,23 @@ footer .footer-bottom a {
   display: -ms-flexbox;
   display: flex;
   gap: 40px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
 }
-.placement-desc-section .col-12 .item-img {
-  width: 400px;
+@media (min-width: 768px) {
+  .placement-desc-section .col-12 {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
+}
+@media (min-width: 768px) {
+  .placement-desc-section .col-12 .item-img {
+    width: 400px;
+  }
 }
 .placement-desc-section .col-12 .item-desc {
   -webkit-box-flex: 1;
