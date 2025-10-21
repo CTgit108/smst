@@ -5503,16 +5503,16 @@ footer .footer-bottom a {
   margin-bottom: 0px !important;
 }
 
-.inside-adminssion-section .layout__region--content {
+.inside-adminssion-section .col-12 {
   display: grid;
   grid-gap: 20px;
 }
 @media (min-width: 1024px) {
-  .inside-adminssion-section .layout__region--content {
+  .inside-adminssion-section .col-12 {
     grid-template-columns: repeat(3, 1fr);
   }
 }
-.inside-adminssion-section .layout__region--content .item {
+.inside-adminssion-section .col-12 .item {
   background-color: #ccc;
   padding: 30px;
   margin-bottom: 0px;
@@ -5520,11 +5520,11 @@ footer .footer-bottom a {
   -webkit-box-shadow: var(--bs-box-shadow-sm) !important;
           box-shadow: var(--bs-box-shadow-sm) !important;
 }
-.inside-adminssion-section .layout__region--content .item h2 {
+.inside-adminssion-section .col-12 .item h2 {
   font-size: 1.5rem;
   font-family: "roboto-SemiBold";
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(1) {
+.inside-adminssion-section .col-12 .item:nth-child(1) {
   grid-column: 1/-1;
   background-color: transparent;
   -webkit-box-shadow: none !important;
@@ -5532,22 +5532,22 @@ footer .footer-bottom a {
   text-align: center;
   font-size: 1.2rem;
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(2) {
+.inside-adminssion-section .col-12 .item:nth-child(2) {
   background-color: #fbb4ae;
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(3) {
+.inside-adminssion-section .col-12 .item:nth-child(3) {
   background-color: #b3cde3;
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(4) {
+.inside-adminssion-section .col-12 .item:nth-child(4) {
   background-color: #ccebc5;
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(5) {
+.inside-adminssion-section .col-12 .item:nth-child(5) {
   background-color: #decbe4;
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(6) {
+.inside-adminssion-section .col-12 .item:nth-child(6) {
   background-color: #fed9a6;
 }
-.inside-adminssion-section .layout__region--content .item:nth-child(7) {
+.inside-adminssion-section .col-12 .item:nth-child(7) {
   background-color: #ffffcc;
 }
 
