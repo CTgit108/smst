@@ -6266,8 +6266,13 @@ footer .footer-bottom a {
 
 .inside-staff-list-view .view-content {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   grid-gap: 20px;
+}
+@media (min-width: 768px) {
+  .inside-staff-list-view .view-content {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 .inside-staff-list-view .view-content .views-row {
   background-color: #f9f7f7;
