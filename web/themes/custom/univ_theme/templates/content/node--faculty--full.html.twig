@@ -42,13 +42,16 @@
  */
 #}
 
-<section class="faculty-details-section">
+{# Hide all unwanted elements #}
+{% set content = content|without('uid', 'created', 'changed', 'promote', 'sticky', 'revision_timestamp', 'revision_uid') %}
+
+<section class="faculty-details-section">{# Hide metadata and submission info #}
     <div class="container-fluid">
         <div class="faculty-flex">
             <div class="user-details">
                 <div class="img-box">
-                    {% if content.field_faculty_image %}
-                        {{ content.field_faculty_image }}
+                    {% if content.field_thumbnail %}
+                        {{ content.field_thumbnail }}
                     {% else %}
                         <img src="/{{ base_path ~ directory }}/assets/images/noimage.jpg" alt="faculty image" class="img-fluid">
                     {% endif %}
@@ -68,13 +71,30 @@
                             {{ content.field_email }}
                         </li>
                     {% endif %}
+                    
+                    {% if content.field_phone and content.field_phone.0.value %}
+                        <li>
+                            <i class="bi bi-telephone"></i> 
+                            {{ content.field_phone }}
+                        </li>
+                    {% endif %}
                 </ul>
-
                 {% if content.field_website %}
-                    <a href="{{ content.field_website }}" class="btn goolgle-scoller" target="_blank">Website</a>
-                {% else %}
-                    <a href="#" class="btn goolgle-scoller">Website</a>
+                    <div class="btn_website">
+                        {% for website in node.field_website %}
+                            {% if website.uri and website.title %}
+                                <a href="{{ website.uri }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm me-2 mb-2">
+                                    {{ website.title }}
+                                </a>
+                            {% elseif website.uri %}
+                                <a href="{{ website.uri }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm me-2 mb-2">
+                                    {{ website.uri }}
+                                </a>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
                 {% endif %}
+                
             </div>
 
             <div class="user-all-detals">
@@ -107,50 +127,134 @@
                 <hr>
 
                 <div class="tab-content" id="pills-tabContent">
-                    {% if content.field_dynamic_tabs %}
-                        {{ content.field_dynamic_tabs }}
-                    {% else %}
-                        <div class="tab-pane fade show active" id="pills-about" role="tabpanel" aria-labelledby="pills-about-tab">
-                            {% if content.body %}
-                                {{ content.body }}
-                            {% else %}
-                                <p>Faculty information will be updated soon.</p>
-                            {% endif %}
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-research" role="tabpanel" aria-labelledby="pills-research-tab">
-                            {% if content.field_research_area %}
-                                <h4>Research Areas:</h4>
-                                {{ content.field_research_area }}
-                            {% else %}
-                                <p>Research information will be updated soon.</p>
-                            {% endif %}
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-teaching" role="tabpanel" aria-labelledby="pills-teaching-tab">
+                    <div class="tab-pane fade show active" id="pills-about" role="tabpanel" aria-labelledby="pills-about-tab">
+                        {% if content.field_about %}
+                            {{ content.field_about }}
+                        {% else %}
+                            <p>Faculty information will be updated soon.</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-research" role="tabpanel" aria-labelledby="pills-research-tab">
+                        {% if content.field_research_area %}
+                            <h4>Research Areas:</h4>
+                            {{ content.field_research_area }}
+                        {% else %}
+                            <p>Research information will be updated soon.</p>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-teaching" role="tabpanel" aria-labelledby="pills-teaching-tab">
+                        {% if content.field_teaching %}
+                            {{ content.field_teaching }}
+                        {% else %}
                             <p>Teaching information will be updated soon.</p>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
+                        {% if related_publications %}
+                            <ul class="publication-list">
+                                {% for publication in related_publications %}
+                                    <li class="publication-item">
+                                        <span class="publication-check">✓</span>
+                                        {{ publication.title.value ?: publication.getTitle() }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
                             <p>Publications will be updated soon.</p>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
+                        {% if related_projects %}
+                            <ul class="publication-list">
+                                {% for project in related_projects %}
+                                    <li class="publication-item">
+                                        <span class="publication-check">✓</span>
+                                        {{ project.title.value ?: project.getTitle() }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
                             <p>Projects will be updated soon.</p>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">
+                        {% if related_awards %}
+                            <ul class="publication-list">
+                                {% for award in related_awards %}
+                                    <li class="publication-item">
+                                        <span class="publication-check">✓</span>
+                                        {{ award.title.value ?: award.getTitle() }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% else %}
                             <p>Awards will be updated soon.</p>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-patents" role="tabpanel" aria-labelledby="pills-patents-tab">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-patents" role="tabpanel" aria-labelledby="pills-patents-tab">
+                        {% if related_patents is not empty %}
+                            <ul class="publications-list">
+                                {% for patent in related_patents %}
+                                    <li>
+                                        {{ patent.title.value ?: patent.getTitle() }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                            <small class="text-muted">Total patents: {{ related_patents|length }}</small>
+                        {% else %}
                             <p>Patents will be updated soon.</p>
-                        </div>
-                        
-                        <div class="tab-pane fade" id="pills-group" role="tabpanel" aria-labelledby="pills-group-tab">
+                        {% endif %}
+                    </div>
+                    
+                    <div class="tab-pane fade" id="pills-group" role="tabpanel" aria-labelledby="pills-group-tab">
+                        {% if research_group_cards is not empty %}
+                            <div class="row">
+                                {% for card in research_group_cards %}
+                                    <div class="col-md-6 col-lg-4 mb-4">
+                                        <div class="card h-100 research-scholar-card">
+                                            {% if card.thumbnail_url %}
+                                                <div class="card-img-top-wrapper">
+                                                    <img src="{{ card.thumbnail_url }}" 
+                                                         class="card-img-top" 
+                                                         alt="{{ card.name|default('Research Scholar') }}">
+                                                </div>
+                                            {% endif %}
+                                            <div class="card-body">
+                                                <h5 class="card-title mb-2">
+                                                    {{ card.name|default('Name not available') }}
+                                                </h5>
+                                                {% if card.designation %}
+                                                    <p class="card-text designation mb-1">
+                                                        <strong>{{ card.designation }}</strong>
+                                                    </p>
+                                                {% endif %}
+                                                {% if card.degree %}
+                                                    <p class="card-text degree mb-2">
+                                                        <small class="text-muted">{{ card.degree }}</small>
+                                                    </p>
+                                                {% endif %}
+                                                {% if card.topic %}
+                                                    <p class="card-text topic">
+                                                        <em>{{ card.topic }}</em>
+                                                    </p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% elseif content.field_research %}
+                            {{ content.field_research }}
+                        {% else %}
                             <p>Research group information will be updated soon.</p>
-                        </div>
-                    {% endif %}
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </div>

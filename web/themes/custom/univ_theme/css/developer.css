@@ -258,7 +258,7 @@ input[name="op"][value*="Revert"]:hover {
 }
 
 #layout-builder-modal * textarea,
-#layout-builder-modal *:not(div) textarea,
+#layout-builder-modal *:not(div) textarea
   {
   min-height: 300px;
 }
@@ -838,6 +838,61 @@ div[role="region"][aria-label*="Layout Builder tools"] {
   100% {
     transform: translate(-50%, -50%) rotate(360deg);
   }
+}
+
+/* Research Scholar Card Image Fixes */
+.research-scholar-card .card-img-top-wrapper .field--name-field-thumbnail {
+    margin: 0;
+}
+
+.research-scholar-card .card-img-top-wrapper .field--name-field-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+}
+
+/* ========================================
+   PUBLICATIONS LIST WITH TICK MARKS
+   ======================================== */
+
+/* Publication list styling */
+.publications-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.publications-list li {
+    margin-bottom: 15px;
+    padding-left: 25px;
+    position: relative;
+}
+
+.publications-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #28a745;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Hide display_submitted for clean content */
+.node--type-publications .node__meta {
+    display: none !important;
+}
+
+.node--type-projects .node__meta {
+    display: none !important;
+}
+
+.node--type-awards .node__meta {
+    display: none !important;
+}
+
+.node--type-patents .node__meta {
+    display: none !important;
 }
 
 /* ========================================
