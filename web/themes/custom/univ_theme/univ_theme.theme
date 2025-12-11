@@ -214,3 +214,86 @@ function univ_theme_preprocess_region(&$variables) {
     });
   }
 }
+
+/**
+ * Implements hook_preprocess_node().
+ */
+function univ_theme_preprocess_node(&$variables) {
+  $node = $variables['node'];
+  
+  // Only process faculty content type in full view mode
+  if ($node->bundle() == 'faculty') {
+    // Hide submitted information (author, date, etc.)
+    $variables['display_submitted'] = FALSE;
+    
+    if ($variables['view_mode'] == 'full') {
+      $faculty_id = $node->id();
+      
+      // Load related content
+      $variables['related_publications'] = _univ_theme_load_related_content('publications', $faculty_id);
+      $variables['related_projects'] = _univ_theme_load_related_content('projects', $faculty_id);
+      $variables['related_awards'] = _univ_theme_load_related_content('awards', $faculty_id);
+      $variables['related_patents'] = _univ_theme_load_related_content('patents', $faculty_id);
+      
+      // Process research group paragraphs
+      $variables['research_group_cards'] = [];
+      if ($node->hasField('field_research_group') && !$node->get('field_research_group')->isEmpty()) {
+        foreach ($node->get('field_research_group')->referencedEntities() as $paragraph) {
+          $card_data = [];
+          
+          // Get text fields
+          if ($paragraph->hasField('field_name') && !$paragraph->get('field_name')->isEmpty()) {
+            $card_data['name'] = $paragraph->get('field_name')->value;
+          }
+          if ($paragraph->hasField('field_designation') && !$paragraph->get('field_designation')->isEmpty()) {
+            $card_data['designation'] = $paragraph->get('field_designation')->value;
+          }
+          if ($paragraph->hasField('field_degree') && !$paragraph->get('field_degree')->isEmpty()) {
+            $card_data['degree'] = $paragraph->get('field_degree')->value;
+          }
+          if ($paragraph->hasField('field_topic') && !$paragraph->get('field_topic')->isEmpty()) {
+            $card_data['topic'] = $paragraph->get('field_topic')->value;
+          }
+          
+          // Get thumbnail image
+          if ($paragraph->hasField('field_thumbnail') && !$paragraph->get('field_thumbnail')->isEmpty()) {
+            $media = $paragraph->get('field_thumbnail')->entity;
+            if ($media && $media->hasField('field_media_image')) {
+              $file = $media->get('field_media_image')->entity;
+              if ($file) {
+                $card_data['thumbnail_url'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+              }
+            }
+          }
+          
+          $variables['research_group_cards'][] = $card_data;
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Helper function to load related content for faculty.
+ */
+function _univ_theme_load_related_content($content_type, $faculty_id) {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  
+  // Query for content related to this faculty member
+  $query = $storage->getQuery()
+    ->condition('type', $content_type)
+    ->condition('status', 1) // Published only
+    ->condition('field_faculty', $faculty_id) // All related content types use field_faculty
+    ->accessCheck(TRUE)
+    ->sort('created', 'DESC'); // Show newest first
+    
+  $nids = $query->execute();
+  
+  if (empty($nids)) {
+    return [];
+  }
+  
+  $nodes = $storage->loadMultiple($nids);
+  
+  return $nodes;
+}
