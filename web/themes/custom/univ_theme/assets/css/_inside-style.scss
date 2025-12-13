@@ -1019,10 +1019,11 @@
             padding: 25px;
             color: #fff;
             .field--name-thumbnail {
-                height: 148px;
-                width: 148px;
+                height: 200px;
+                width: 200px;
                 border-radius: 50%;
                 margin-bottom: 15px;
+                overflow: hidden;
                 img {
                     object-fit: cover;
                     width: 100%;

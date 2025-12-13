@@ -5347,10 +5347,11 @@ footer .footer-bottom a {
   color: #fff;
 }
 .faculty-details-section .faculty-flex .user-details .field--name-thumbnail {
-  height: 148px;
-  width: 148px;
+  height: 200px;
+  width: 200px;
   border-radius: 50%;
   margin-bottom: 15px;
+  overflow: hidden;
 }
 .faculty-details-section .faculty-flex .user-details .field--name-thumbnail img {
   -o-object-fit: cover;
