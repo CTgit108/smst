@@ -1004,7 +1004,7 @@
         justify-content: center;
         flex-direction: column;
         gap: 35px;
-
+        align-items: flex-start;
         @include mymedia(1000px) {
             display: flex;
             justify-content: center;
@@ -1024,6 +1024,7 @@
                 border-radius: 50%;
                 margin-bottom: 15px;
                 overflow: hidden;
+                border: 5px solid #fff;
                 img {
                     object-fit: cover;
                     width: 100%;
@@ -1074,8 +1075,6 @@
             }
             .tab-content {
                 .tab-pane {
-                    height: 350px;
-                    overflow-x: auto;
                     ul {
                         @include unorder-list();
                         li {
@@ -1894,5 +1893,24 @@
         .img-block {
             flex: 1;
         }
+    }
+}
+
+.node--type-laboratories {
+    @include p-left-right();
+    @include p-top-bottom();
+}
+
+.laboratories-detail-block {
+    .img-box {
+        img {
+            width: 100%;
+        }
+    }
+}
+
+.chairman-img-box {
+    img {
+        width: 100%;
     }
 }
