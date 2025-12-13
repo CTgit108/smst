@@ -87,6 +87,45 @@
         }
     }
 }
+.about-section2 {
+    @include p-left-right();
+    @include p-top-bottom();
+    background-color: #f3f3f3;
+    .col-12 {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+        flex-direction: column;
+        @include mymedia(1024px) {
+            flex-direction: row;
+        }
+        .img-block {
+            flex: 1;
+        }
+        .content-block {
+            flex: 2;
+        }
+    }
+}
+.about-section3 {
+    @include p-left-right();
+    @include p-top-bottom();
+    .col-12 {
+        display: flex;
+        gap: 40px;
+        align-items: center;
+        flex-direction: column;
+        @include mymedia(1024px) {
+            flex-direction: row;
+        }
+        .img-block {
+            flex: 1;
+        }
+        .content-block {
+            flex: 2;
+        }
+    }
+}
 
 .addmission-section {
     @include p-left-right();
