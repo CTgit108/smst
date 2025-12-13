@@ -1872,3 +1872,16 @@
     @include p-left-right();
     @include inside-page-padding-t-b();
 }
+
+.future-perfect-section {
+    @include p-left-right();
+    .col-12 {
+        display: flex;
+        .content-block {
+            flex: 2;
+        }
+        .img-block {
+            flex: 1;
+        }
+    }
+}
