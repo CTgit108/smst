@@ -6702,6 +6702,28 @@ footer .footer-bottom a {
   }
 }
 
+.future-perfect-section {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+@media (min-width: 1280px) {
+  .future-perfect-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+@media (min-width: 1400px) {
+  .future-perfect-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}
+@media (min-width: 1600px) {
+  .future-perfect-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+}
 @media (min-width: 1280px) {
   .future-perfect-section {
     padding-left: 50px;
