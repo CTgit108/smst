@@ -5346,10 +5346,17 @@ footer .footer-bottom a {
   padding: 25px;
   color: #fff;
 }
-.faculty-details-section .faculty-flex .user-details .img-box img {
+.faculty-details-section .faculty-flex .user-details .field--name-thumbnail {
   height: 148px;
+  width: 148px;
   border-radius: 50%;
   margin-bottom: 15px;
+}
+.faculty-details-section .faculty-flex .user-details .field--name-thumbnail img {
+  -o-object-fit: cover;
+     object-fit: cover;
+  width: 100%;
+  height: 100%;
 }
 .faculty-details-section .faculty-flex .user-details ul {
   padding: 0px;

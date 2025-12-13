@@ -1018,11 +1018,15 @@
             border-radius: 5px;
             padding: 25px;
             color: #fff;
-            .img-box {
+            .field--name-thumbnail {
+                height: 148px;
+                width: 148px;
+                border-radius: 50%;
+                margin-bottom: 15px;
                 img {
-                    height: 148px;
-                    border-radius: 50%;
-                    margin-bottom: 15px;
+                    object-fit: cover;
+                    width: 100%;
+                    height: 100%;
                 }
             }
             ul {
