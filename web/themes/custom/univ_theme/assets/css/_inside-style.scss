@@ -1878,6 +1878,11 @@
     @include p-left-right();
     .col-12 {
         display: flex;
+        gap: 50px;
+        flex-direction: column;
+        @include mymedia(1024px) {
+            flex-direction: row;
+        }
         .content-block {
             flex: 2;
         }

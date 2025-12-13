@@ -153,6 +153,11 @@ table tr th {
   border: 1px solid #e8e8e8;
 }
 
+#layout-builder-modal form {
+  color: #000000 !important;
+  font-family: inherit;
+}
+
 .navigation {
   width: 100%;
   position: relative;
@@ -6746,6 +6751,19 @@ footer .footer-bottom a {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  gap: 50px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+}
+@media (min-width: 1024px) {
+  .future-perfect-section .col-12 {
+    -webkit-box-orient: horizontal;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: row;
+            flex-direction: row;
+  }
 }
 .future-perfect-section .col-12 .content-block {
   -webkit-box-flex: 2;
