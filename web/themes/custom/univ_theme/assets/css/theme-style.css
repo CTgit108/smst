@@ -2978,6 +2978,10 @@ header .logo-and-button-section .button-box .user-info {
   -webkit-transform: translateX(-90px);
           transform: translateX(-90px);
 }
+.hods-desk .container-fluid .hods-box .items:nth-child(2) {
+  border-radius: 15px;
+  overflow: hidden;
+}
 
 .gallery-section {
   padding-top: 20px;
