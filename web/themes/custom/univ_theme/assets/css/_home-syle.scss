@@ -794,6 +794,10 @@
                         );
                     }
                 }
+                &:nth-child(2) {
+                    border-radius: 15px;
+                    overflow: hidden;
+                }
             }
         }
     }
