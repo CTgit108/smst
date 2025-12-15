@@ -5474,6 +5474,20 @@ footer .footer-bottom a {
 .faculty-details-section .faculty-flex .user-all-detals .tab-content .tab-pane .items-list .items ul li {
   list-style: none !important;
 }
+.faculty-details-section .faculty-flex .user-all-detals .tab-content .tab-pane .field--name-field-research-area .field__item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  gap: 10px;
+}
+.faculty-details-section .faculty-flex .user-all-detals .tab-content .tab-pane .field--name-field-research-area .field__item::before {
+  content: "\f134";
+  font-family: bootstrap-icons !important;
+}
+.faculty-details-section .faculty-flex .user-all-detals .tab-content .tab-pane .field--name-field-research-area .field__item a {
+  color: #000;
+  text-decoration: none;
+}
 
 .central-research-facilities {
   padding-top: 20px;
