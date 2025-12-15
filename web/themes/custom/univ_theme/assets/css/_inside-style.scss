@@ -1125,6 +1125,19 @@
                             }
                         }
                     }
+
+                    .field--name-field-research-area {
+                        .field__item {
+                            &::before {
+                                content: "\f134";
+                                font-family: bootstrap-icons !important;
+                            }
+                            a {
+                                color: #000;
+                                text-decoration: none;
+                            }
+                        }
+                    }
                 }
             }
         }
