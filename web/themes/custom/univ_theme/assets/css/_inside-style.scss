@@ -1425,8 +1425,8 @@
 .inside-research-highlights-section {
     @include p-left-right();
     @include inside-page-padding-t-b();
-    padding: 0px;
-    // margin: 0px;
+
+    margin: 0px;
 }
 .inside-research-highlights-view {
     .view-content {
