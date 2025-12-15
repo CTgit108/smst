@@ -158,6 +158,10 @@ table tr th {
   font-family: inherit;
 }
 
+.node--type-pag {
+  margin-bottom: 0px !important;
+}
+
 .navigation {
   width: 100%;
   position: relative;
