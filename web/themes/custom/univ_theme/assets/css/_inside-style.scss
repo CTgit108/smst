@@ -1128,6 +1128,8 @@
 
                     .field--name-field-research-area {
                         .field__item {
+                            display: flex;
+                            gap: 10px;
                             &::before {
                                 content: "\f134";
                                 font-family: bootstrap-icons !important;
