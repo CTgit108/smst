@@ -738,12 +738,13 @@
                 grid-template-columns: 1fr;
                 padding: 35px;
                 align-items: center;
+                grid-gap: 20px;
             }
             @include mymedia(1000px) {
                 grid-template-columns: 1fr 25%;
                 padding: 45px;
                 align-items: center;
-                grid-gap: 0px;
+                grid-gap: 40px;
             }
             .items {
                 h3 {
