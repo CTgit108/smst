@@ -6290,7 +6290,7 @@ footer .footer-bottom a {
 }
 
 .inside-faculty-list-view {
-  padding: 80px 0px;
+  margin-top: 80px;
 }
 .inside-faculty-list-view .view-content {
   display: grid;
