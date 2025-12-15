@@ -2828,6 +2828,7 @@ header .logo-and-button-section .button-box .user-info {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
+    grid-gap: 20px;
   }
 }
 @media (min-width: 1000px) {
@@ -2837,7 +2838,7 @@ header .logo-and-button-section .button-box .user-info {
     -webkit-box-align: center;
         -ms-flex-align: center;
             align-items: center;
-    grid-gap: 0px;
+    grid-gap: 40px;
   }
 }
 .hods-desk .container-fluid .hods-box .items h3 {
