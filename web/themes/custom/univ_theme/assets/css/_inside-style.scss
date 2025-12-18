@@ -84,6 +84,10 @@
         }
         .items-img {
             flex: 1;
+            .field--name-body {
+                border-radius: 15px;
+                overflow: hidden;
+            }
         }
     }
 }
@@ -101,6 +105,10 @@
         }
         .img-block {
             flex: 1;
+            .field--name-body {
+                border-radius: 15px;
+                overflow: hidden;
+            }
         }
         .content-block {
             flex: 2;
@@ -120,6 +128,10 @@
         }
         .img-block {
             flex: 1;
+            .field--name-body {
+                border-radius: 15px;
+                overflow: hidden;
+            }
         }
         .content-block {
             flex: 2;
