@@ -1195,6 +1195,16 @@
             c.$smst-primary-color
         );
     }
+
+    .col-12 {
+        display: flex;
+        .desc-block {
+            flex: 2;
+        }
+        .img-block {
+            flex: 1;
+        }
+    }
 }
 
 .academic-programs-inside {

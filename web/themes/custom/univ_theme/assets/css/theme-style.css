@@ -5651,6 +5651,21 @@ footer .footer-bottom a {
   -webkit-transform: translateX(-90px);
           transform: translateX(-90px);
 }
+.about-iitkgp-section .col-12 {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+.about-iitkgp-section .col-12 .desc-block {
+  -webkit-box-flex: 2;
+      -ms-flex: 2;
+          flex: 2;
+}
+.about-iitkgp-section .col-12 .img-block {
+  -webkit-box-flex: 1;
+      -ms-flex: 1;
+          flex: 1;
+}
 
 .academic-programs-inside .item-top-description {
   font-size: 1.5rem;
