@@ -5724,9 +5724,9 @@ footer .footer-bottom a {
 }
 
 .inside-adminssion-section .col-12 .item {
-  background-color: #ccc;
+  background-color: #f0f0f0;
   padding: 30px;
-  margin-bottom: 0px;
+  margin-bottom: 25px;
   border-radius: 40px;
   -webkit-box-shadow: var(--bs-box-shadow-sm) !important;
           box-shadow: var(--bs-box-shadow-sm) !important;
