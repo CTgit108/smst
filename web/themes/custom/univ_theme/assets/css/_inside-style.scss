@@ -1269,7 +1269,7 @@
             background-color: #f0f0f0;
             padding: 30px;
             margin-bottom: 25px;
-            border-radius: 40px;
+            border-radius: 20px;
             box-shadow: var(--bs-box-shadow-sm) !important;
             &:first-child {
                 margin-bottom: 0px;
@@ -1280,6 +1280,7 @@
             h2 {
                 font-size: 1.5rem;
                 font-family: f.$roboto-SemiBold;
+                color: #565dff;
             }
             &:nth-child(1) {
                 grid-column: 1/-1;
@@ -1827,6 +1828,7 @@
             flex-direction: column;
             align-items: center;
             border-radius: 12px;
+            margin-bottom: 0px;
             &::before {
                 content: "\f640";
                 font-family: bootstrap-icons !important;
