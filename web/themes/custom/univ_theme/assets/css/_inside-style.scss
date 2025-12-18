@@ -1202,6 +1202,9 @@
         .desc-block {
             flex: 2;
             text-align: justify;
+            .know_more {
+                margin-top: 0px !important;
+            }
         }
         .img-block {
             flex: 1;

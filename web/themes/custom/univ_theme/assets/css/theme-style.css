@@ -5663,6 +5663,9 @@ footer .footer-bottom a {
           flex: 2;
   text-align: justify;
 }
+.about-iitkgp-section .col-12 .desc-block .know_more {
+  margin-top: 0px !important;
+}
 .about-iitkgp-section .col-12 .img-block {
   -webkit-box-flex: 1;
       -ms-flex: 1;
