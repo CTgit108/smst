@@ -5731,6 +5731,12 @@ footer .footer-bottom a {
   -webkit-box-shadow: var(--bs-box-shadow-sm) !important;
           box-shadow: var(--bs-box-shadow-sm) !important;
 }
+.inside-adminssion-section .col-12 .item:first-child {
+  margin-bottom: 0px;
+}
+.inside-adminssion-section .col-12 .item:last-child {
+  margin-bottom: 0px;
+}
 .inside-adminssion-section .col-12 .item h2 {
   font-size: 1.5rem;
   font-family: "roboto-SemiBold";
