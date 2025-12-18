@@ -5931,6 +5931,8 @@ footer .footer-bottom a {
 }
 .inside-event-list-view .view-content .views-row .event-card .thum {
   width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
 }
 .inside-event-list-view .view-content .views-row .event-card .event-body {
   -webkit-box-flex: 1;
