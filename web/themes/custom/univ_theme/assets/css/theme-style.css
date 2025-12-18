@@ -5655,11 +5655,13 @@ footer .footer-bottom a {
   display: -webkit-box;
   display: -ms-flexbox;
   display: flex;
+  gap: 40px;
 }
 .about-iitkgp-section .col-12 .desc-block {
   -webkit-box-flex: 2;
       -ms-flex: 2;
           flex: 2;
+  text-align: justify;
 }
 .about-iitkgp-section .col-12 .img-block {
   -webkit-box-flex: 1;

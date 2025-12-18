@@ -1198,8 +1198,10 @@
 
     .col-12 {
         display: flex;
+        gap: 40px;
         .desc-block {
             flex: 2;
+            text-align: justify;
         }
         .img-block {
             flex: 1;
