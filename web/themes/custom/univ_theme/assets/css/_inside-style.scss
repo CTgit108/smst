@@ -1208,6 +1208,10 @@
         }
         .img-block {
             flex: 1;
+            .field--name-body {
+                border-radius: 15px;
+                overflow: hidden;
+            }
         }
     }
 }
