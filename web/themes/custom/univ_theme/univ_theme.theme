@@ -138,15 +138,39 @@ function univ_theme_preprocess_page(array &$variables) {
   $variables['current_node'] = $node;
   $variables['banner_image'] = '';
   
-  // Check if current node has a banner field
+  // Universal banner processing for ALL content types that have field_banner
   if ($node && $node->hasField('field_banner') && !$node->get('field_banner')->isEmpty()) {
     $banner_field = $node->get('field_banner')->first();
-    if ($banner_field) {
-      $file = $banner_field->get('entity')->getTarget()->getValue();
-      if ($file && $file instanceof \Drupal\file\Entity\File) {
-        $variables['banner_image'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+    if ($banner_field && $banner_field->get('entity')->getTarget()) {
+      $media_entity = $banner_field->get('entity')->getTarget()->getValue();
+      if ($media_entity && $media_entity instanceof \Drupal\media\Entity\Media) {
+        // Try different possible image field names in media entities
+        $image_fields = ['field_media_image', 'field_image', 'image'];
+        foreach ($image_fields as $image_field) {
+          if ($media_entity->hasField($image_field) && !$media_entity->get($image_field)->isEmpty()) {
+            $file = $media_entity->get($image_field)->entity;
+            if ($file && $file instanceof \Drupal\file\Entity\File) {
+              $variables['banner_image'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+              break; // Found banner image, stop looking
+            }
+          }
+        }
       }
     }
+  }
+  
+  // Get default banner from AVT Config if available
+  if (\Drupal::moduleHandler()->moduleExists('avt_config')) {
+    $variables['default_banner_url'] = avt_config_get_default_banner_url();
+    $variables['fallback_banner_path'] = avt_config_get_fallback_banner_path();
+    $variables['banner_overlay'] = theme_get_setting('banner_overlay', 'univ_theme') ?? TRUE;
+    $variables['banner_title_display'] = theme_get_setting('banner_title_display', 'univ_theme') ?? TRUE;
+  } else {
+    // Fallback when module is not enabled
+    $variables['default_banner_url'] = NULL;
+    $variables['fallback_banner_path'] = base_path() . 'themes/custom/univ_theme/assets/images/about2.png';
+    $variables['banner_overlay'] = TRUE;
+    $variables['banner_title_display'] = TRUE;
   }
   
   // Handle page layout field
@@ -169,6 +193,12 @@ function univ_theme_preprocess_page(array &$variables) {
         $variables['page_layout_class'] = 'default-page';
         break;
     }
+  }
+  
+  // Attach Colorbox to gallery pages
+  $current_path = \Drupal::request()->getPathInfo();
+  if (strpos($current_path, 'gallery') !== false) {
+    $variables['#attached']['library'][] = 'univ_theme/colorbox-init';
   }
 }
 
@@ -296,4 +326,68 @@ function _univ_theme_load_related_content($content_type, $faculty_id) {
   $nodes = $storage->loadMultiple($nids);
   
   return $nodes;
+}
+
+/**
+ * Helper function to get banner URL for a node.
+ * Works with ANY content type that has field_banner.
+ * 
+ * @param \Drupal\node\NodeInterface|null $node
+ *   The node to get banner for.
+ * 
+ * @return string|null
+ *   Banner URL or null if not found.
+ */
+function univ_theme_get_node_banner_url($node = NULL) {
+  if (!$node || !$node->hasField('field_banner') || $node->get('field_banner')->isEmpty()) {
+    return NULL;
+  }
+  
+  $banner_field = $node->get('field_banner')->first();
+  if ($banner_field && $banner_field->get('entity')->getTarget()) {
+    $media_entity = $banner_field->get('entity')->getTarget()->getValue();
+    if ($media_entity && $media_entity instanceof \Drupal\media\Entity\Media) {
+      // Try different possible image field names in media entities
+      $image_fields = ['field_media_image', 'field_image', 'image'];
+      foreach ($image_fields as $image_field) {
+        if ($media_entity->hasField($image_field) && !$media_entity->get($image_field)->isEmpty()) {
+          $file = $media_entity->get($image_field)->entity;
+          if ($file && $file instanceof \Drupal\file\Entity\File) {
+            return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+          }
+        }
+      }
+    }
+  }
+  
+  return NULL;
+}
+
+/**
+ * Helper function to get the final banner URL with fallback logic.
+ * 
+ * @param \Drupal\node\NodeInterface|null $node
+ *   The node to get banner for.
+ * 
+ * @return string
+ *   Final banner URL to use.
+ */
+function univ_theme_get_banner_url($node = NULL) {
+  // Try node banner first
+  $banner_url = univ_theme_get_node_banner_url($node);
+  if ($banner_url) {
+    return $banner_url;
+  }
+  
+  // Try AVT Config default banner
+  if (\Drupal::moduleHandler()->moduleExists('avt_config')) {
+    $default_banner = avt_config_get_default_banner_url();
+    if ($default_banner) {
+      return $default_banner;
+    }
+    return avt_config_get_fallback_banner_path();
+  }
+  
+  // Final fallback
+  return base_path() . 'themes/custom/univ_theme/assets/images/about2.png';
 }

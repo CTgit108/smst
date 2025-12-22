@@ -16,6 +16,17 @@ global-styling:
     - core/drupal
     - core/jquery
     - core/drupal.debounce
+    - colorbox/colorbox
+
+# Colorbox initialization for gallery
+colorbox-init:
+  js:
+    assets/js/colorbox-init.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - colorbox/colorbox
+    - colorbox/default
 
 # Component-specific libraries
 block-styling:

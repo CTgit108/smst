@@ -1,0 +1,244 @@
+<?php
+
+/**
+ * @file
+ * AVT Config module file.
+ */
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Implements hook_form_FORM_ID_alter() for system_theme_settings.
+ */
+function avt_config_form_system_theme_settings_alter(&$form, FormStateInterface $form_state, $form_id) {
+  // Only add to univ_theme settings
+  if ($form_id === 'system_theme_settings_univ_theme') {
+    $form['avt_config'] = [
+      '#type' => 'details',
+      '#title' => t('AVT Theme Configuration'),
+      '#open' => TRUE,
+      '#weight' => -10,
+    ];
+
+    $form['avt_config']['media'] = [
+      '#type' => 'details',
+      '#title' => t('Media Settings'),
+      '#open' => TRUE,
+    ];
+
+    // Default banner image setting
+    $form['avt_config']['media']['default_banner_image'] = [
+      '#type' => 'media_library',
+      '#allowed_bundles' => ['image'],
+      '#title' => t('Default Banner Image'),
+      '#description' => t('Select the default banner image to be used when content doesn\'t have a specific banner image. If none selected, will use the theme default.'),
+      '#default_value' => theme_get_setting('default_banner_image', 'univ_theme') ? [theme_get_setting('default_banner_image', 'univ_theme')] : [],
+      '#cardinality' => 1,
+    ];
+
+    $form['avt_config']['media']['fallback_banner_path'] = [
+      '#type' => 'textfield',
+      '#title' => t('Fallback Banner Path'),
+      '#description' => t('Path to the fallback banner image relative to theme assets folder. Default: images/about2.png'),
+      '#default_value' => theme_get_setting('fallback_banner_path', 'univ_theme') ?: 'images/about2.png',
+    ];
+
+    // Banner display settings
+    $form['avt_config']['banner_display'] = [
+      '#type' => 'details',
+      '#title' => t('Banner Display Settings'),
+      '#open' => TRUE,
+    ];
+
+    $form['avt_config']['banner_display']['banner_overlay'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Enable banner overlay'),
+      '#default_value' => theme_get_setting('banner_overlay', 'univ_theme') ?? TRUE,
+      '#description' => t('Add a dark overlay on the banner for better text readability.'),
+    ];
+
+    $form['avt_config']['banner_display']['banner_title_display'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show page title on banner'),
+      '#default_value' => theme_get_setting('banner_title_display', 'univ_theme') ?? TRUE,
+      '#description' => t('Display the page title over the banner image.'),
+    ];
+
+    // Banner field management
+    $form['avt_config']['field_management'] = [
+      '#type' => 'details',
+      '#title' => t('Banner Field Management'),
+      '#open' => FALSE,
+    ];
+
+    $form['avt_config']['field_management']['add_banner_fields'] = [
+      '#type' => 'submit',
+      '#value' => t('Add Banner Field to All Content Types'),
+      '#description' => t('This will add the field_banner field to all existing content types that don\'t have it.'),
+      '#submit' => ['avt_config_add_banner_fields_submit'],
+    ];
+
+    $form['avt_config']['field_management']['content_types_status'] = [
+      '#type' => 'markup',
+      '#markup' => avt_config_get_content_types_banner_status(),
+    ];
+  }
+}
+
+/**
+ * Submit handler to add banner fields to all content types.
+ */
+function avt_config_add_banner_fields_submit($form, FormStateInterface $form_state) {
+  $added_count = avt_config_add_banner_field_to_content_types();
+  if ($added_count > 0) {
+    \Drupal::messenger()->addStatus(t('Added banner field to @count content types.', ['@count' => $added_count]));
+  } else {
+    \Drupal::messenger()->addMessage(t('All content types already have the banner field.'));
+  }
+}
+
+/**
+ * Add banner field to all content types that don't have it.
+ */
+function avt_config_add_banner_field_to_content_types() {
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $node_types = $entity_type_manager->getStorage('node_type')->loadMultiple();
+  $added_count = 0;
+
+  foreach ($node_types as $node_type) {
+    $bundle = $node_type->id();
+    
+    // Check if field already exists
+    $field_config = \Drupal\field\Entity\FieldConfig::loadByName('node', $bundle, 'field_banner');
+    
+    if (!$field_config) {
+      // Create field storage if it doesn't exist
+      $field_storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_banner');
+      if (!$field_storage) {
+        $field_storage = \Drupal\field\Entity\FieldStorageConfig::create([
+          'field_name' => 'field_banner',
+          'entity_type' => 'node',
+          'type' => 'entity_reference',
+          'cardinality' => 1,
+          'settings' => [
+            'target_type' => 'media',
+          ],
+        ]);
+        $field_storage->save();
+      }
+
+      // Create field instance
+      $field_config = \Drupal\field\Entity\FieldConfig::create([
+        'field_storage' => $field_storage,
+        'bundle' => $bundle,
+        'label' => 'Banner',
+        'description' => 'Upload a banner image for this content.',
+        'required' => FALSE,
+        'settings' => [
+          'handler' => 'default:media',
+          'handler_settings' => [
+            'target_bundles' => ['image' => 'image'],
+            'sort' => ['field' => '_none', 'direction' => 'ASC'],
+            'auto_create' => FALSE,
+          ],
+        ],
+      ]);
+      $field_config->save();
+
+      // Add to form display
+      $form_display = \Drupal::entityTypeManager()
+        ->getStorage('entity_form_display')
+        ->load('node.' . $bundle . '.default');
+      
+      if ($form_display) {
+        $form_display->setComponent('field_banner', [
+          'type' => 'media_library_widget',
+          'weight' => 5,
+          'settings' => [
+            'media_types' => ['image'],
+          ],
+        ])->save();
+      }
+
+      // Add to view display
+      $view_display = \Drupal::entityTypeManager()
+        ->getStorage('entity_view_display')
+        ->load('node.' . $bundle . '.default');
+      
+      if ($view_display) {
+        $view_display->setComponent('field_banner', [
+          'type' => 'entity_reference_entity_view',
+          'weight' => 0,
+          'label' => 'hidden',
+          'settings' => [
+            'view_mode' => 'default',
+            'link' => FALSE,
+          ],
+        ])->save();
+      }
+
+      $added_count++;
+    }
+  }
+
+  return $added_count;
+}
+
+/**
+ * Get content types banner field status.
+ */
+function avt_config_get_content_types_banner_status() {
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $node_types = $entity_type_manager->getStorage('node_type')->loadMultiple();
+  
+  $status = '<h4>' . t('Banner Field Status by Content Type:') . '</h4><ul>';
+  
+  foreach ($node_types as $node_type) {
+    $bundle = $node_type->id();
+    $field_config = \Drupal\field\Entity\FieldConfig::loadByName('node', $bundle, 'field_banner');
+    
+    if ($field_config) {
+      $status .= '<li><strong>' . $node_type->label() . '</strong> (' . $bundle . '): ✅ <em>Has banner field</em></li>';
+    } else {
+      $status .= '<li><strong>' . $node_type->label() . '</strong> (' . $bundle . '): ❌ <em>No banner field</em></li>';
+    }
+  }
+  
+  $status .= '</ul>';
+  return $status;
+}
+
+/**
+ * Get the default banner image URL.
+ *
+ * @return string|null
+ *   The banner image URL or NULL if not set.
+ */
+function avt_config_get_default_banner_url() {
+  $default_banner_mid = theme_get_setting('default_banner_image', 'univ_theme');
+  
+  if ($default_banner_mid && is_array($default_banner_mid) && !empty($default_banner_mid)) {
+    $media_id = reset($default_banner_mid);
+    $media = \Drupal::entityTypeManager()->getStorage('media')->load($media_id);
+    
+    if ($media && $media->hasField('field_media_image')) {
+      $file = $media->get('field_media_image')->entity;
+      if ($file) {
+        return \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+      }
+    }
+  }
+  
+  return NULL;
+}
+
+/**
+ * Get the fallback banner path.
+ *
+ * @return string
+ *   The fallback banner path.
+ */
+function avt_config_get_fallback_banner_path() {
+  $path = theme_get_setting('fallback_banner_path', 'univ_theme') ?: 'images/about2.png';
+  return base_path() . 'themes/custom/univ_theme/assets/' . $path;
+}
