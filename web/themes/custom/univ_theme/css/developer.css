@@ -999,7 +999,9 @@ footer.node__meta,
     color: inherit;
     font-weight: bold;
 }
-
+.view-gallery a.colorbox .modal-content {
+  display: none;
+}
 /* ========================================
    END DEVELOPER CSS
    ======================================== */
