@@ -1,0 +1,5 @@
+name: 'AVT Config'
+type: module
+description: 'Provides configuration settings for the AVT theme including banner management.'
+core_version_requirement: ^9 || ^10 || ^11
+package: 'Custom'

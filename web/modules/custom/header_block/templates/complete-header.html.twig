@@ -53,9 +53,13 @@
   <div class="menu">
     <div class="logo-container">
       {% if logo_url %}
-        <img src="{{ logo_url }}" alt="{{ logo_alt }}" class="site-logo" />
+        <a href="{{ url('<front>') }}" title="Go to homepage" class="logo-link">
+          <img src="{{ logo_url }}" alt="{{ logo_alt }}" class="site-logo" />
+        </a>
       {% else %}
-        <div class="site-name">{{ site_name }}</div>
+        <a href="{{ url('<front>') }}" title="Go to homepage" class="logo-link">
+          <div class="site-name">{{ site_name }}</div>
+        </a>
       {% endif %}
     </div>
     

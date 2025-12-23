@@ -878,6 +878,74 @@ div[role="region"][aria-label*="Layout Builder tools"] {
     font-size: 16px;
 }
 
+/* Publication List Styling - Alternative format for faculty pages */
+.publication-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.publication-list .publication-item {
+  background: transparent;
+  border: none;
+  padding: 8px 0;
+  margin-bottom: 10px;
+  border-radius: 0;
+  display: flex;
+  align-items: flex-start;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.publication-list .publication-item .publication-check {
+  color: #28a745;
+  font-weight: bold;
+  margin-right: 8px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 1rem;
+}
+
+.publication-list .publication-item:hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ========================================
+   FACULTY PAGE SPECIFIC STYLES
+   ======================================== */
+
+/* Hide unwanted node metadata and timestamps on faculty pages */
+.faculty-details-section .node__meta,
+.faculty-details-section .node-submitted,
+.faculty-details-section .node__submitted,
+.faculty-details-section .submitted,
+.faculty-details-section .field--name-uid,
+.faculty-details-section .field--name-created,
+.faculty-details-section .field--name-changed,
+.node--type-faculty .node__meta,
+.node--type-faculty .node__submitted,
+.node--type-faculty .submitted,
+.node--view-mode-full .node__meta,
+.node--view-mode-full .node__submitted,
+.node--view-mode-full .submitted,
+.page-node-type-faculty .node__meta,
+.page-node-type-faculty .node__submitted,
+.page-node-type-faculty .submitted,
+footer.node__meta,
+.node__content .node__meta,
+.layout-container .node__meta {
+  display: none !important;
+}
+
+/* Hide any timestamp displays on faculty pages */
+.faculty-details-section time,
+.node--type-faculty time,
+.page-node-type-faculty time {
+  display: none !important;
+}
+
 /* Hide display_submitted for clean content */
 .node--type-publications .node__meta {
     display: none !important;
@@ -893,6 +961,43 @@ div[role="region"][aria-label*="Layout Builder tools"] {
 
 .node--type-patents .node__meta {
     display: none !important;
+}
+
+/* ========================================
+   LOGO LINK ENHANCEMENT
+   ======================================== */
+
+/* Ensure logo link has no default styling and proper cursor */
+.logo-container .logo-link {
+    text-decoration: none !important;
+    color: inherit !important;
+    display: inline-block;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.logo-container .logo-link:hover {
+    text-decoration: none !important;
+    opacity: 0.8;
+    transform: scale(1.02);
+}
+
+.logo-container .logo-link:focus {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Ensure site logo maintains its styling */
+.logo-container .logo-link .site-logo {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Site name styling when used as logo */
+.logo-container .logo-link .site-name {
+    color: inherit;
+    font-weight: bold;
 }
 
 /* ========================================
