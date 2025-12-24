@@ -6917,6 +6917,12 @@ footer .footer-bottom a {
   }
 }
 
+.gallery-listing-grid .view-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 40px;
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
