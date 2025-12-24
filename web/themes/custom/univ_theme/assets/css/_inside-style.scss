@@ -1958,5 +1958,17 @@
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         grid-gap: 40px;
+        .views-row {
+            padding: 0px;
+            .gallery-item {
+                .img-box {
+                    position: relative;
+                    .title {
+                        position: absolute;
+                        inset: 0;
+                    }
+                }
+            }
+        }
     }
 }
