@@ -2005,6 +2005,15 @@
             li {
                 .colorbox {
                     position: relative;
+                    .contextual-region {
+                        .field--name-thumbnail {
+                            float: none;
+                            margin: 0px;
+                            img {
+                                width: 100%;
+                            }
+                        }
+                    }
                 }
             }
         }
