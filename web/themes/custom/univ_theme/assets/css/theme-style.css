@@ -6922,6 +6922,16 @@ footer .footer-bottom a {
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 40px;
 }
+.gallery-listing-grid .view-content .views-row {
+  padding: 0px;
+}
+.gallery-listing-grid .view-content .views-row .gallery-item .img-box {
+  position: relative;
+}
+.gallery-listing-grid .view-content .views-row .gallery-item .img-box .title {
+  position: absolute;
+  inset: 0;
+}
 
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
