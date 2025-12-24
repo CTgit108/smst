@@ -1,36 +1,69 @@
 {#
 /**
  * @file
- * Header Widget Template - Dynamic Banner Header
+ * Header Widget Template - Enhanced Banner System
  * 
  * Available variables:
  * - page_title: The current page title
  * - banner_image: Banner image URL if available from current node
+ * - default_banner_url: Default banner URL from AVT Config
+ * - fallback_banner_path: Fallback banner path
+ * - banner_overlay: Boolean for overlay display
+ * - banner_title_display: Boolean for title display
  * - current_node: Current node object (if viewing a node)
+ * - banner_class: Additional CSS classes for banner
+ * - custom_title: Override the default page title
+ * - banner_content: Additional content to add to banner
  */
 #}
 
 {% set banner_url = '' %}
-{% set page_title_display = page_title|default('Welcome') %}
+{% set page_title_display = custom_title|default(page_title|default('Welcome')) %}
 
-{# Use banner from node if available, otherwise use default from assets/images #}
+{# Priority order: field_banner -> default_banner_url -> fallback_banner_path #}
 {% if banner_image %}
   {% set banner_url = banner_image %}
+{% elseif default_banner_url %}
+  {% set banner_url = default_banner_url %}
+{% elseif fallback_banner_path %}
+  {% set banner_url = fallback_banner_path %}
 {% else %}
-  {# Default banner from assets/images directory #}
+  {# Final fallback to theme default #}
   {% set banner_url = base_path ~ 'themes/custom/univ_theme/assets/images/about2.png' %}
 {% endif %}
 
+{# Set default classes #}
+{% set banner_classes = [
+  'inner-banner-section',
+  banner_class ? banner_class : ''
+] %}
+
 {# Dynamic Banner Section #}
-<section class="inner-banner-section">
+<section{{ attributes.addClass(banner_classes) }}>
   <div class="banner-container">
-    <img src="{{ banner_url }}" alt="{{ page_title_display }}" class="img-fluid banner-image" />
-    <div class="banner-overlay"></div>
-    <div class="container-fluid">
-      <div class="inside-title">
-        {{ page_title_display }}
-        <hr />
+    <img src="{{ banner_url }}" 
+         alt="{{ page_title_display }}" 
+         class="img-fluid banner-image" 
+         loading="lazy" />
+    
+    {% if banner_overlay is not defined or banner_overlay %}
+      <div class="banner-overlay"></div>
+    {% endif %}
+    
+    {% if banner_title_display is not defined or banner_title_display %}
+      <div class="container-fluid">
+        <div class="inside-title">
+          {{ page_title_display }}
+          <hr />
+        </div>
       </div>
-    </div>
+    {% endif %}
+    
+    {# Allow additional content to be added to banner #}
+    {% if banner_content %}
+      <div class="banner-additional-content">
+        {{ banner_content }}
+      </div>
+    {% endif %}
   </div>
 </section>

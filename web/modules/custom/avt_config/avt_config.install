@@ -1,0 +1,30 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for AVT Config module.
+ */
+
+/**
+ * Implements hook_install().
+ */
+function avt_config_install() {
+  // Set default theme settings using the config factory
+  $theme_settings = \Drupal::configFactory()->getEditable('univ_theme.settings');
+  
+  $default_settings = [
+    'fallback_banner_path' => 'images/about2.png',
+    'banner_overlay' => TRUE,
+    'banner_title_display' => TRUE,
+  ];
+  
+  foreach ($default_settings as $setting => $value) {
+    if ($theme_settings->get($setting) === NULL) {
+      $theme_settings->set($setting, $value);
+    }
+  }
+  
+  $theme_settings->save();
+  
+  \Drupal::messenger()->addStatus(t('AVT Config module has been installed with default settings.'));
+}

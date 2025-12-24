@@ -93,17 +93,28 @@ if (customSlides.length > 0) {
 // Show button after scrolling 100px
 window.onscroll = function () {
   const btn = document.getElementById("backToTop");
-  if (
+  if (btn && (
     document.body.scrollTop > 100 ||
     document.documentElement.scrollTop > 100
-  ) {
+  )) {
     btn.style.display = "block";
-  } else {
+  } else if (btn) {
     btn.style.display = "none";
   }
 };
 
 // Scroll to top smoothly
+document.addEventListener("DOMContentLoaded", function() {
+  const backToTopBtn = document.getElementById("backToTop");
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener("click", function() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    });
+  }
+});
 
 function openSearchPopup() {
   document.getElementById("searchPopup").classList.add("active");

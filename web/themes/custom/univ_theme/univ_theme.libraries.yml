@@ -5,7 +5,7 @@ global-styling:
       assets/laibray/bootstrap/bootstrap.min.css: {}
       assets/css/animate.min.css: {}
       assets/css/theme-style.min.css: {}
-      assets/css/developer.css: {}
+      css/developer.css: {}
 
   js:
     assets/laibray/bootstrap/bootstrap.bundle.min.js: {}
@@ -16,6 +16,17 @@ global-styling:
     - core/drupal
     - core/jquery
     - core/drupal.debounce
+    - colorbox/colorbox
+
+# Colorbox initialization for gallery
+colorbox-init:
+  js:
+    assets/js/colorbox-init.js: {}
+  dependencies:
+    - core/drupal
+    - core/jquery
+    - colorbox/colorbox
+    - colorbox/default
 
 # Component-specific libraries
 block-styling:
