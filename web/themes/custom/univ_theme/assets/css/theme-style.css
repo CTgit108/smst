@@ -6973,9 +6973,14 @@ footer .footer-bottom a {
 .details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail {
   float: none;
   margin: 0px;
+  height: 250px;
 }
 .details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail img {
   width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  margin: 0px;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
