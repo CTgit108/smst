@@ -6964,6 +6964,9 @@ footer .footer-bottom a {
   grid-template-columns: repeat(4, 1fr);
   grid-gap: 20px;
 }
+.details-gallery-section .img-box .list-group li {
+  padding: 0px;
+}
 .details-gallery-section .img-box .list-group li .colorbox {
   position: relative;
 }
