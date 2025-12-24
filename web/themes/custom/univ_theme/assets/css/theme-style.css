@@ -6916,6 +6916,9 @@ footer .footer-bottom a {
     padding-bottom: 70px;
   }
 }
+.inside-gallery-listing-section .views-element-container {
+  margin-bottom: 0px;
+}
 
 .gallery-listing-grid .view-content {
   display: grid;
@@ -6937,6 +6940,13 @@ footer .footer-bottom a {
   background: -webkit-gradient(linear, left top, left bottom, from(rgba(255, 255, 255, 0)), to(rgba(0, 0, 0, 0.24)));
   background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.24) 100%);
   padding: 15px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+      -ms-flex-align: end;
+          align-items: flex-end;
+  color: #fff;
 }
 
 .sliderbanner .carousel .carousel-control-prev,

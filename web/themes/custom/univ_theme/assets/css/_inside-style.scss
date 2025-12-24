@@ -1951,6 +1951,9 @@
 .inside-gallery-listing-section {
     @include p-left-right();
     @include p-top-bottom();
+    .views-element-container {
+        margin-bottom: 0px;
+    }
 }
 
 .gallery-listing-grid {
@@ -1971,6 +1974,9 @@
                         background: #ffffff;
                         background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.24) 100%);
                         padding: 15px;
+                        display: flex;
+                        align-items: flex-end;
+                        color: #fff;
                     }
                 }
             }
