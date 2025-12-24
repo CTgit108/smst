@@ -6947,6 +6947,8 @@ footer .footer-bottom a {
       -ms-flex-align: end;
           align-items: flex-end;
   color: #fff;
+  text-decoration: none;
+  font-size: 1.4rem;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
