@@ -6876,6 +6876,47 @@ footer .footer-bottom a {
   width: 100%;
 }
 
+.inside-gallery-listing-section {
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+@media (min-width: 1280px) {
+  .inside-gallery-listing-section {
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-gallery-listing-section {
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-gallery-listing-section {
+    padding-left: 140px;
+    padding-right: 140px;
+  }
+}
+@media (min-width: 1280px) {
+  .inside-gallery-listing-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}
+@media (min-width: 1400px) {
+  .inside-gallery-listing-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+}
+@media (min-width: 1600px) {
+  .inside-gallery-listing-section {
+    padding-top: 70px;
+    padding-bottom: 70px;
+  }
+}
+
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
   width: 130px;
