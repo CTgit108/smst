@@ -7000,6 +7000,8 @@ footer .footer-bottom a {
   opacity: 0;
   -webkit-transition: all 0.5s;
   transition: all 0.5s;
+  background-color: rgba(0, 0, 0, 0.6078431373);
+  color: #fff;
 }
 .details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail:hover::before {
   opacity: 100;
