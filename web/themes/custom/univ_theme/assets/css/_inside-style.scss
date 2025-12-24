@@ -1960,7 +1960,7 @@
     .view-content {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        grid-gap: 40px;
+        grid-gap: 20px;
         .views-row {
             padding: 0px;
             .gallery-item {
@@ -1990,6 +1990,21 @@
                             transform: scale(1.2);
                         }
                     }
+                }
+            }
+        }
+    }
+}
+
+.details-gallery-section {
+    .img-box {
+        .list-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 20px;
+            li {
+                .colorbox {
+                    position: relative;
                 }
             }
         }

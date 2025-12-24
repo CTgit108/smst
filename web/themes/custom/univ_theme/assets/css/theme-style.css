@@ -6923,7 +6923,7 @@ footer .footer-bottom a {
 .gallery-listing-grid .view-content {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-gap: 40px;
+  grid-gap: 20px;
 }
 .gallery-listing-grid .view-content .views-row {
   padding: 0px;
@@ -6957,6 +6957,15 @@ footer .footer-bottom a {
 .gallery-listing-grid .view-content .views-row .gallery-item:hover .img-box img {
   -webkit-transform: scale(1.2);
           transform: scale(1.2);
+}
+
+.details-gallery-section .img-box .list-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-gap: 20px;
+}
+.details-gallery-section .img-box .list-group li .colorbox {
+  position: relative;
 }
 
 .sliderbanner .carousel .carousel-control-prev,
