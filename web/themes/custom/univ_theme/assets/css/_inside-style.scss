@@ -2028,6 +2028,8 @@
                                 font-size: 2rem;
                                 opacity: 0;
                                 transition: all 0.5s;
+                                background-color: #0000009b;
+                                color: #fff;
                             }
                             &:hover {
                                 &::before {
