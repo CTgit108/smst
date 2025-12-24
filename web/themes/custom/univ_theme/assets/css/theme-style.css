@@ -6982,6 +6982,28 @@ footer .footer-bottom a {
      object-fit: cover;
   margin: 0px;
 }
+.details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail::before {
+  content: "\f62c";
+  position: absolute;
+  font-family: bootstrap-icons !important;
+  inset: 0;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  font-size: 2rem;
+  opacity: 0;
+  -webkit-transition: all 0.5s;
+  transition: all 0.5s;
+}
+.details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail:hover::before {
+  opacity: 100;
+}
 
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
