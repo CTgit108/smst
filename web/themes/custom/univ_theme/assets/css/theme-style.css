@@ -6967,6 +6967,13 @@ footer .footer-bottom a {
 .details-gallery-section .img-box .list-group li .colorbox {
   position: relative;
 }
+.details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail {
+  float: none;
+  margin: 0px;
+}
+.details-gallery-section .img-box .list-group li .colorbox .contextual-region .field--name-thumbnail img {
+  width: 100%;
+}
 
 .sliderbanner .carousel .carousel-control-prev,
 .sliderbanner .carousel .carousel-control-next {
