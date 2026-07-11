@@ -12,3 +12,12 @@ faculty_profile.profile_redirect:
     _controller: '\Drupal\faculty_profile\Controller\FacultyDashboardController::dashboard'
   requirements:
     _custom_access: '\Drupal\faculty_profile\Controller\FacultyDashboardController::access'
+
+faculty_profile.retire:
+  path: '/admin/faculty/{node}/retire'
+  defaults:
+    _controller: '\Drupal\faculty_profile\Controller\FacultyController::retire'
+    _title: 'Retire Faculty'
+  requirements:
+    _permission: 'administer nodes'
+    node: '\d+'
