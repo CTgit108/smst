@@ -59,7 +59,6 @@ class FacultyDashboardController extends ControllerBase {
     
     // Add custom CSS
     $build['#attached']['library'][] = 'faculty_profile/dashboard';
-    
     return $build;
   }
 
