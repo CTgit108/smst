@@ -121,8 +121,15 @@ function univ_theme_preprocess_page(array &$variables) {
   $route = $route_match->getRouteObject();
   $title = \Drupal::service('title_resolver')->getTitle($request, $route);
   
-  if (is_object($title)) {
-    $title = $title->render();
+  // Handle render arrays and markup objects safely.
+  if (is_array($title)) {
+    $title = \Drupal::service('renderer')->renderPlain($title);
+  }
+  elseif ($title instanceof \Drupal\Component\Render\MarkupInterface) {
+    $title = (string) $title;
+  }
+  elseif (is_object($title) && method_exists($title, '__toString')) {
+    $title = (string) $title;
   }
   
   // Default page title
