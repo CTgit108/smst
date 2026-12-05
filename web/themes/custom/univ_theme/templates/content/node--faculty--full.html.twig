@@ -153,15 +153,8 @@
                     </div>
                     
                     <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
-                        {% if related_publications %}
-                            <ul class="publication-list">
-                                {% for publication in related_publications %}
-                                    <li class="publication-item">
-                                        <span class="publication-check">✓</span>
-                                        {{ publication.title.value ?: publication.getTitle() }}
-                                    </li>
-                                {% endfor %}
-                            </ul>
+                        {% if publication_view %}
+                            {{ publication_view }}
                         {% else %}
                             <p>Publications will be updated soon.</p>
                         {% endif %}

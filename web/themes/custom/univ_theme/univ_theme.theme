@@ -308,6 +308,16 @@ function univ_theme_preprocess_node(&$variables) {
       }
     }
   }
+
+  if ($node->bundle() === 'faculty' && $variables['view_mode'] === 'full') {
+
+    $variables['publication_view'] = views_embed_view(
+      'publication',
+      'block_1',
+      $node->id()
+    );
+
+  }
 }
 
 /**

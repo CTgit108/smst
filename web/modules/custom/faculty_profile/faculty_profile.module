@@ -62,6 +62,20 @@ function faculty_profile_node_access(NodeInterface $node, $op, AccountInterface 
 }
 
 /**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function faculty_profile_form_node_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+
+  $node = $form_state->getFormObject()->getEntity();
+
+  if ($node->bundle() === 'publications') {
+    // Hide title field from Add/Edit form.
+    $form['title']['#access'] = FALSE;
+  }
+}
+
+
+/**
  * Implements hook_form_alter().
  */
 function faculty_profile_form_alter(&$form, FormStateInterface $form_state, $form_id) {
@@ -137,26 +151,46 @@ function faculty_profile_entity_presave(EntityInterface $entity) {
       $entity->set('field_user', $current_user_id);
     }
   }
+
+  if ($entity instanceof NodeInterface && $entity->bundle() === 'publications') {
+
+    if (
+      $entity->hasField('field_publication_name') &&
+      !$entity->get('field_publication_name')->isEmpty()
+    ) {
+
+      $publication_name = trim($entity->get('field_publication_name')->value);
+
+      // Limit node title to 255 characters.
+      $title = mb_substr($publication_name, 0, 255);
+
+      $entity->setTitle($title);
+    }
+  }
 }
 
 /**
  * Implements hook_entity_field_access().
  */
-function faculty_profile_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, FieldItemListInterface $items = NULL) {
-  // Restrict sensitive fields for faculty users
-  if ($field_definition->getTargetEntityTypeId() === 'node' && 
-      $field_definition->getTargetBundle() === 'faculty') {
-    
+function faculty_profile_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, ?FieldItemListInterface $items = NULL) {
+
+  // Restrict sensitive fields for faculty users.
+  if ($field_definition->getTargetEntityTypeId() === 'node' && $field_definition->getTargetBundle() === 'faculty') {
+
     $restricted_fields = ['field_user', 'status', 'promote', 'sticky'];
+
     $user = User::load($account->id());
-    
-    if (in_array($field_definition->getName(), $restricted_fields) && 
-        $user && $user->hasRole('faculty') && 
-        !$account->hasPermission('administer nodes')) {
+
+    if (
+      in_array($field_definition->getName(), $restricted_fields, TRUE) &&
+      $user &&
+      $user->hasRole('faculty') &&
+      !$account->hasPermission('administer nodes')
+    ) {
       return AccessResult::forbidden('This field is restricted for faculty users.');
     }
   }
-  
+
   return AccessResult::neutral();
 }
 
