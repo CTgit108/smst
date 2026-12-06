@@ -151,28 +151,133 @@
                             <p>Teaching information will be updated soon.</p>
                         {% endif %}
                     </div>
-                    
+
                     <div class="tab-pane fade" id="pills-publications" role="tabpanel" aria-labelledby="pills-publications-tab">
+
                         {% if publication_view %}
-                            {{ publication_view }}
+
+                            {# Show Latest 10 Publications #}
+                            <div class="latest-publications">
+                                {{ publication_view }}
+                            </div>
+
+                            {# View All Button #}
+                            <div class="text-center mt-3">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#allPublicationsModal">
+                                    View All Publications
+                                </button>
+                            </div>
+
+                            {# All Publications Modal #}
+                            <div class="modal fade" id="allPublicationsModal" tabindex="-1" aria-labelledby="allPublicationsModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="allPublicationsModalLabel">
+                                                All Publications
+                                            </h5>
+
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+                                            {{ publication_all_view }}
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                                Close
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         {% else %}
                             <p>Publications will be updated soon.</p>
                         {% endif %}
                     </div>
                     
                     <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
-                        {% if related_projects %}
-                            <ul class="publication-list">
-                                {% for project in related_projects %}
-                                    <li class="publication-item">
-                                        <span class="publication-check">✓</span>
-                                        {{ project.title.value ?: project.getTitle() }}
-                                    </li>
-                                {% endfor %}
-                            </ul>
-                        {% else %}
-                            <p>Projects will be updated soon.</p>
-                        {% endif %}
+
+                        {# Principal Investigator Projects #}
+                        <div class="faculty-projects-section">
+                            {% if principal_investigator_projects %}
+                                <h3 class="section-title">Principal Investigator</h3>
+
+                                <div class="principal-investigator-projects">
+                                    {{ principal_investigator_projects }}
+                                </div>
+                            {% else %}
+                                <p>Projects will be updated soon.</p>
+                            {% endif %}
+                        </div>
+
+                        {# Co-Principal Investigator Projects #}
+                        <div class="faculty-projects-section mt-4">
+                            {% if co_principal_investigator_projects %}
+                                <h3 class="section-title">Co-Principal Investigator</h3>
+                                <div class="co-principal-investigator-projects">
+                                    {{ co_principal_investigator_projects }}
+                                </div>
+                            {% else %}
+                                <p>Projects will be updated soon.</p>
+                            {% endif %}
+                        </div>
+
+                        {# Completed Projects Button #}
+                        <div class="completed-projects-section text-center mt-4">
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#completedProjectsModal">
+                                Completed Projects
+                            </button>
+                        </div>
+
+                        {# Completed Projects Modal #}
+                        <div class="modal fade" id="completedProjectsModal" tabindex="-1" aria-labelledby="completedProjectsModalLabel" aria-hidden="true">
+
+                            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="completedProjectsModalLabel">
+                                            Completed Projects
+                                        </h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+
+                                    <div class="modal-body">
+
+                                        {# Principal Investigator #}
+                                        <div class="completed-pi-projects mb-4">
+                                            {% if completed_pi_projects %}
+                                                <h4>Principal Investigator</h4>
+                                                {{ completed_pi_projects }}
+                                            {% else %}
+                                                <p>No completed projects available.</p>
+                                            {% endif %}
+                                        </div>
+
+                                        <hr>
+
+                                        {# Co-Principal Investigator #}
+                                        <div class="completed-copi-projects mt-4">
+                                            {% if completed_copi_projects %}
+                                                <h4>Co-Principal Investigator</h4>
+                                                {{ completed_copi_projects }}
+                                            {% else %}
+                                                <p>No completed projects available.</p>
+                                            {% endif %}
+                                        </div>
+
+                                    </div>
+
+                                    <div class="modal-footer">
+
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                            Close
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
                     <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">

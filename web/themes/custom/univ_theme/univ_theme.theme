@@ -317,6 +317,41 @@ function univ_theme_preprocess_node(&$variables) {
       $node->id()
     );
 
+    // All publications.
+    $variables['publication_all_view'] = views_embed_view(
+      'publication',
+      'block_2',
+      $node->id()
+    );
+
+    // Principal Investigator Projects.
+    $variables['principal_investigator_projects'] = views_embed_view(
+      'project',
+      'block_1',
+      $node->id()
+    );
+
+    // Co-Principal Investigator Projects.
+    $variables['co_principal_investigator_projects'] = views_embed_view(
+      'project',
+      'block_2',
+      $node->id()
+    );
+
+    // Completed Principal Investigator Projects.
+    $variables['completed_pi_projects'] = views_embed_view(
+      'project',
+      'block_3',
+      $node->id()
+    );
+
+    // Completed Co-Principal Investigator Projects.
+    $variables['completed_copi_projects'] = views_embed_view(
+      'project',
+      'block_4',
+      $node->id()
+    );
+
   }
 }
 

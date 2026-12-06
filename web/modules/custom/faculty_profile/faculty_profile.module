@@ -72,6 +72,11 @@ function faculty_profile_form_node_form_alter(array &$form, FormStateInterface $
     // Hide title field from Add/Edit form.
     $form['title']['#access'] = FALSE;
   }
+
+  if ($node->bundle() === 'projects') {
+    // Hide title field from Add/Edit form.
+    $form['title']['#access'] = FALSE;
+  }
 }
 
 
@@ -163,6 +168,26 @@ function faculty_profile_entity_presave(EntityInterface $entity) {
 
       // Limit node title to 255 characters.
       $title = mb_substr($publication_name, 0, 255);
+
+      $entity->setTitle($title);
+    }
+  }
+
+  if ($entity instanceof NodeInterface && $entity->bundle() === 'projects') {
+
+    if (
+      $entity->hasField('field_project_title') &&
+      !$entity->get('field_project_title')->isEmpty()
+    ) {
+
+      $project_title = html_entity_decode(
+            strip_tags($entity->get('field_project_title')->value),
+            ENT_QUOTES | ENT_HTML5,
+            'UTF-8'
+          );
+
+      // Limit node title to 255 characters.
+      $title = mb_substr($project_title, 0, 255);
 
       $entity->setTitle($title);
     }
