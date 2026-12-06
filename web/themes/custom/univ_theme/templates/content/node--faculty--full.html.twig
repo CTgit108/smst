@@ -197,88 +197,86 @@
                         {% endif %}
                     </div>
                     
-                    <div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
+<div class="tab-pane fade" id="pills-projects" role="tabpanel" aria-labelledby="pills-projects-tab">
 
-                        {# Principal Investigator Projects #}
-                        <div class="faculty-projects-section">
-                            {% if principal_investigator_projects %}
-                                <h3 class="section-title">Principal Investigator</h3>
+    {# Principal Investigator Projects #}
+    {% set pi_projects = principal_investigator_projects|render|striptags|trim %}
 
-                                <div class="principal-investigator-projects">
-                                    {{ principal_investigator_projects }}
-                                </div>
-                            {% else %}
-                                <p>Projects will be updated soon.</p>
-                            {% endif %}
-                        </div>
+    {% if pi_projects %}
+        <div class="faculty-projects-section">
+            <h3 class="section-title">Principal Investigator</h3>
+            <div class="principal-investigator-projects">
+                {{ principal_investigator_projects }}
+            </div>
+        </div>
+    {% endif %}
 
-                        {# Co-Principal Investigator Projects #}
-                        <div class="faculty-projects-section mt-4">
-                            {% if co_principal_investigator_projects %}
-                                <h3 class="section-title">Co-Principal Investigator</h3>
-                                <div class="co-principal-investigator-projects">
-                                    {{ co_principal_investigator_projects }}
-                                </div>
-                            {% else %}
-                                <p>Projects will be updated soon.</p>
-                            {% endif %}
-                        </div>
+    {# Co-Principal Investigator Projects #}
+    {% set copi_projects = co_principal_investigator_projects|render|striptags|trim %}
 
-                        {# Completed Projects Button #}
-                        <div class="completed-projects-section text-center mt-4">
-                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#completedProjectsModal">
-                                Completed Projects
-                            </button>
-                        </div>
+    {% if copi_projects %}
+        <div class="faculty-projects-section mt-4">
+            <h3 class="section-title">Co-Principal Investigator</h3>
+            <div class="co-principal-investigator-projects">
+                {{ co_principal_investigator_projects }}
+            </div>
+        </div>
+    {% endif %}
 
-                        {# Completed Projects Modal #}
-                        <div class="modal fade" id="completedProjectsModal" tabindex="-1" aria-labelledby="completedProjectsModalLabel" aria-hidden="true">
+    {# Completed Projects Button and Modal #}
+    {% set completed_pi = completed_pi_projects|render|striptags|trim %}
+    {% set completed_copi = completed_copi_projects|render|striptags|trim %}
 
-                            <div class="modal-dialog modal-xl modal-dialog-scrollable">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        <h5 class="modal-title" id="completedProjectsModalLabel">
-                                            Completed Projects
-                                        </h5>
-                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                    </div>
+    {% if completed_pi or completed_copi %}
+        <div class="completed-projects-section text-center mt-4">
+            <button type="button" class="btn btn-primary"
+                    data-bs-toggle="modal"
+                    data-bs-target="#completedProjectsModal">
+                Completed Projects
+            </button>
+        </div>
 
-                                    <div class="modal-body">
-
-                                        {# Principal Investigator #}
-                                        <div class="completed-pi-projects mb-4">
-                                            {% if completed_pi_projects %}
-                                                <h4>Principal Investigator</h4>
-                                                {{ completed_pi_projects }}
-                                            {% else %}
-                                                <p>No completed projects available.</p>
-                                            {% endif %}
-                                        </div>
-
-                                        <hr>
-
-                                        {# Co-Principal Investigator #}
-                                        <div class="completed-copi-projects mt-4">
-                                            {% if completed_copi_projects %}
-                                                <h4>Co-Principal Investigator</h4>
-                                                {{ completed_copi_projects }}
-                                            {% else %}
-                                                <p>No completed projects available.</p>
-                                            {% endif %}
-                                        </div>
-
-                                    </div>
-
-                                    <div class="modal-footer">
-
-                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
-                                            Close
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+        <div class="modal fade" id="completedProjectsModal" tabindex="-1"
+             aria-labelledby="completedProjectsModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="completedProjectsModalLabel">
+                            Completed Projects
+                        </h5>
+                        <button type="button" class="btn-close"
+                                data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
+
+                    <div class="modal-body">
+                        {% if completed_pi %}
+                            <div class="completed-pi-projects mb-4">
+                                <h4>Principal Investigator</h4>
+                                {{ completed_pi_projects }}
+                            </div>
+                        {% endif %}
+
+                        {% if completed_copi %}
+                            <hr>
+                            <div class="completed-copi-projects mt-4">
+                                <h4>Co-Principal Investigator</h4>
+                                {{ completed_copi_projects }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                                data-bs-dismiss="modal">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
                     
                     <div class="tab-pane fade" id="pills-awards" role="tabpanel" aria-labelledby="pills-awards-tab">
                         {% if related_awards %}
