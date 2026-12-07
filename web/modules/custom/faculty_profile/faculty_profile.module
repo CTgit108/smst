@@ -13,6 +13,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\node\NodeInterface;
 use Drupal\user\Entity\User;
+use Drupal\Core\Entity\EntityFormInterface;
 
 /**
  * Implements hook_node_access().
@@ -118,6 +119,50 @@ function faculty_profile_form_alter(&$form, FormStateInterface $form_state, $for
       $form['#validate'][] = 'faculty_profile_node_form_validate';
     }
   }
+
+  $form_object = $form_state->getFormObject();
+
+  // Only process entity forms.
+  if (!$form_object instanceof EntityFormInterface) {
+    return;
+  }
+
+  $node = $form_object->getEntity();
+
+  // Apply only to Projects and Publications.
+  if (
+    $node->getEntityTypeId() === 'node' &&
+    in_array($node->bundle(), ['projects', 'publications'], TRUE)
+  ) {
+    if (isset($form['actions']['submit'])) {
+      $form['actions']['submit']['#submit'][] = 'faculty_profile_node_submit_redirect';
+    }
+  }
+}
+
+/**
+ * Redirect after saving Projects and Publications.
+ */
+function faculty_profile_node_submit_redirect(&$form, FormStateInterface $form_state) {
+
+  $node = $form_state->getFormObject()->getEntity();
+
+  if ($node->hasField('field_faculty') && !$node->get('field_faculty')->isEmpty()) {
+
+    $faculty = $node->get('field_faculty')->entity;
+
+    if ($faculty) {
+      $form_state->setRedirect('entity.node.canonical', [
+        'node' => $faculty->id(),
+      ]);
+      return;
+    }
+  }
+
+  // Fallback: redirect to the saved node.
+  $form_state->setRedirect('entity.node.canonical', [
+    'node' => $node->id(),
+  ]);
 }
 
 /**
