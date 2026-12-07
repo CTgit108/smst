@@ -307,49 +307,120 @@
                             <p>Patents will be updated soon.</p>
                         {% endif %}
                     </div>
-                    
+
                     <div class="tab-pane fade" id="pills-group" role="tabpanel" aria-labelledby="pills-group-tab">
+
+                        {# Current Research Scholars #}
                         {% if research_group_cards is not empty %}
                             <div class="row">
                                 {% for card in research_group_cards %}
                                     <div class="col-md-6 col-lg-4 mb-4">
                                         <div class="card h-100 research-scholar-card">
+
                                             {% if card.thumbnail_url %}
                                                 <div class="card-img-top-wrapper">
-                                                    <img src="{{ card.thumbnail_url }}" 
-                                                         class="card-img-top" 
-                                                         alt="{{ card.name|default('Research Scholar') }}">
+                                                    <img src="{{ card.thumbnail_url }}" class="card-img-top" alt="{{ card.name|default('Research Scholar') }}">
                                                 </div>
                                             {% endif %}
+
                                             <div class="card-body">
                                                 <h5 class="card-title mb-2">
                                                     {{ card.name|default('Name not available') }}
                                                 </h5>
+
                                                 {% if card.designation %}
                                                     <p class="card-text designation mb-1">
                                                         <strong>{{ card.designation }}</strong>
                                                     </p>
                                                 {% endif %}
+
                                                 {% if card.degree %}
                                                     <p class="card-text degree mb-2">
                                                         <small class="text-muted">{{ card.degree }}</small>
                                                     </p>
                                                 {% endif %}
+
                                                 {% if card.topic %}
                                                     <p class="card-text topic">
-                                                        <em>{{ card.topic }}</em>
+                                                        <em><strong>Area of Research:</strong> {{ card.topic }}</em>
                                                     </p>
                                                 {% endif %}
                                             </div>
+
                                         </div>
                                     </div>
                                 {% endfor %}
                             </div>
-                        {% elseif content.field_research %}
-                            {{ content.field_research }}
                         {% else %}
                             <p>Research group information will be updated soon.</p>
                         {% endif %}
+
+                        {# Alumni Members Button and Modal #}
+                        {% if alumni_cards is not empty %}
+
+                            <div class="text-center mt-4 mb-4">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#alumniMembersModal">
+                                    Alumni members
+                                </button>
+                            </div>
+
+                            <div class="modal fade" id="alumniMembersModal" tabindex="-1" aria-labelledby="alumniMembersModalLabel" aria-hidden="true">
+                                <div class="modal-dialog modal-xl modal-dialog-scrollable">
+                                    <div class="modal-content">
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="alumniMembersModalLabel">
+                                                Alumni members
+                                            </h5>
+
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+
+                                        <div class="modal-body">
+
+                                            <h4 class="text-center mb-3">
+                                                <u>Ph. D. Students</u>
+                                            </h4>
+
+                                            <div class="row">
+                                                {% for card in alumni_cards %}
+                                                    <div class="col-md-6 mb-3">
+                                                        <div class="card h-100 alumni-scholar-card">
+                                                            <div class="card-body">
+
+                                                                <h5 class="card-title">
+                                                                    {{ card.name|default('Name not available') }}
+                                                                    {% if card.completion_year %}
+                                                                        ({{ card.completion_year }})
+                                                                    {% endif %}
+                                                                </h5>
+
+                                                                {% if card.topic %}
+                                                                    <p class="mb-1">
+                                                                        <strong>Area of Research:</strong>
+                                                                        {{ card.topic }}
+                                                                    </p>
+                                                                {% endif %}
+
+                                                                {% if card.thesis_title %}
+                                                                    <p class="mb-1">
+                                                                        <strong>Thesis Title:</strong>
+                                                                        {{ card.thesis_title }}
+                                                                    </p>
+                                                                {% endif %}
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        {% endif %}
+
                     </div>
                 </div>
             </div>

@@ -274,36 +274,83 @@ function univ_theme_preprocess_node(&$variables) {
       
       // Process research group paragraphs
       $variables['research_group_cards'] = [];
+      $variables['alumni_cards'] = [];
+
+      // Get today's date using Drupal's configured timezone.
+      $timezone = \Drupal::config('system.date')->get('timezone.default') ?: 'UTC';
+      $today = new \DateTimeImmutable('now', new \DateTimeZone($timezone));
+      $today_date = $today->format('Y-m-d');
+
       if ($node->hasField('field_research_group') && !$node->get('field_research_group')->isEmpty()) {
         foreach ($node->get('field_research_group')->referencedEntities() as $paragraph) {
+
           $card_data = [];
-          
-          // Get text fields
+
+          // Get text fields.
           if ($paragraph->hasField('field_name') && !$paragraph->get('field_name')->isEmpty()) {
             $card_data['name'] = $paragraph->get('field_name')->value;
           }
+
           if ($paragraph->hasField('field_designation') && !$paragraph->get('field_designation')->isEmpty()) {
             $card_data['designation'] = $paragraph->get('field_designation')->value;
           }
+
           if ($paragraph->hasField('field_degree') && !$paragraph->get('field_degree')->isEmpty()) {
             $card_data['degree'] = $paragraph->get('field_degree')->value;
           }
+
           if ($paragraph->hasField('field_topic') && !$paragraph->get('field_topic')->isEmpty()) {
             $card_data['topic'] = $paragraph->get('field_topic')->value;
           }
-          
-          // Get thumbnail image
+
+          // Get thesis title, if the field exists.
+          if ($paragraph->hasField('field_thesis_title') && !$paragraph->get('field_thesis_title')->isEmpty()) {
+            $card_data['thesis_title'] = $paragraph->get('field_thesis_title')->value;
+          }
+
+          // Get thumbnail image.
           if ($paragraph->hasField('field_thumbnail') && !$paragraph->get('field_thumbnail')->isEmpty()) {
             $media = $paragraph->get('field_thumbnail')->entity;
+
             if ($media && $media->hasField('field_media_image')) {
               $file = $media->get('field_media_image')->entity;
+
               if ($file) {
-                $card_data['thumbnail_url'] = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+                $card_data['thumbnail_url'] = \Drupal::service('file_url_generator')
+                  ->generateAbsoluteString($file->getFileUri());
               }
             }
           }
-          
-          $variables['research_group_cards'][] = $card_data;
+
+          // Get completion date.
+          $completion_date = NULL;
+
+          if ($paragraph->hasField('field_date_of_completion') && !$paragraph->get('field_date_of_completion')->isEmpty()) {
+            $completion_date = $paragraph->get('field_date_of_completion')->value;
+          }
+
+          // Separate current scholars and alumni.
+          if (!empty($completion_date)) {
+
+            // Date field value is compared in YYYY-MM-DD format.
+            $completion_date_only = substr($completion_date, 0, 10);
+
+            if ($completion_date_only <= $today_date) {
+              // Completion date is today or in the past: Alumni.
+              $card_data['completion_year'] = substr($completion_date_only, 0, 4);
+              $variables['alumni_cards'][] = $card_data;
+            }
+            else {
+              // Completion date is in the future: Current Research Scholar.
+              $variables['research_group_cards'][] = $card_data;
+            }
+
+          }
+          else {
+            // Empty completion date: Current Research Scholar.
+            $variables['research_group_cards'][] = $card_data;
+          }
+
         }
       }
     }
