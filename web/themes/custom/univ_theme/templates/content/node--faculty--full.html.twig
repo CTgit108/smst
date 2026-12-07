@@ -130,8 +130,15 @@
                     <div class="tab-pane fade show active" id="pills-about" role="tabpanel" aria-labelledby="pills-about-tab">
                         {% if content.field_about %}
                             {{ content.field_about }}
+                            
                         {% else %}
                             <p>Faculty information will be updated soon.</p>
+                        {% endif %}
+
+                        {% if content.field_youtube_video %}
+                            <div class="faculty-youtube-video mt-4">
+                                {{ content.field_youtube_video }}
+                            </div>
                         {% endif %}
                     </div>
                     
