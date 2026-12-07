@@ -143,7 +143,7 @@
                                     {% set video_url = media.field_media_oembed_video_1.value %}
                                     {% set video_id = video_url|split('youtu.be/')|last|split('?')|first %}
 
-                                    <div class="faculty-youtube-video mt-4">
+                                    <div class="faculty-youtube-video mt-4 rounded-5 overflow-hidden">
                                         <div class="ratio ratio-16x9">
                                             <iframe
                                                 src="https://www.youtube-nocookie.com/embed/{{ video_id }}"
