@@ -135,10 +135,16 @@
                             <p>Faculty information will be updated soon.</p>
                         {% endif %}
 
-                        {% if content.field_youtube_video %}
-                            <div class="faculty-youtube-video mt-4">
-                                {{ content.field_youtube_video }}
-                            </div>
+                        {% if node.field_youtube_video is not empty %}
+                            {% for item in node.field_youtube_video %}
+                                {% set media = item.entity %}
+
+                                {% if media and media.field_media_oembed_video_1.value %}
+                                    <div class="faculty-youtube-video mt-4">
+                                        {{ media.field_media_oembed_video_1.value }}
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
                         {% endif %}
                     </div>
                     
