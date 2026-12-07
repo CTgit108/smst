@@ -140,8 +140,20 @@
                                 {% set media = item.entity %}
 
                                 {% if media and media.field_media_oembed_video_1.value %}
+                                    {% set video_url = media.field_media_oembed_video_1.value %}
+                                    {% set video_id = video_url|split('youtu.be/')|last|split('?')|first %}
+
                                     <div class="faculty-youtube-video mt-4">
-                                        {{ media.field_media_oembed_video_1.value }}
+                                        <h4>YouTube Video</h4>
+
+                                        <div class="ratio ratio-16x9">
+                                            <iframe
+                                                src="https://www.youtube-nocookie.com/embed/{{ video_id }}"
+                                                title="Faculty YouTube Video"
+                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                                allowfullscreen>
+                                            </iframe>
+                                        </div>
                                     </div>
                                 {% endif %}
                             {% endfor %}
