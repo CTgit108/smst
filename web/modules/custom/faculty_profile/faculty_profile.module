@@ -146,17 +146,29 @@ function faculty_profile_form_alter(&$form, FormStateInterface $form_state, $for
 function faculty_profile_node_submit_redirect(&$form, FormStateInterface $form_state) {
 
   $node = $form_state->getFormObject()->getEntity();
+  $faculty = NULL;
 
+  // First priority: Principal Investigator.
   if ($node->hasField('field_faculty') && !$node->get('field_faculty')->isEmpty()) {
-
     $faculty = $node->get('field_faculty')->entity;
+  }
 
-    if ($faculty) {
-      $form_state->setRedirect('entity.node.canonical', [
-        'node' => $faculty->id(),
-      ]);
-      return;
-    }
+  // Second priority: Co-Principal Investigator (Projects only).
+  if (
+    !$faculty &&
+    $node->bundle() === 'projects' &&
+    $node->hasField('field_co_principal_investigator') &&
+    !$node->get('field_co_principal_investigator')->isEmpty()
+  ) {
+    $faculty = $node->get('field_co_principal_investigator')->entity;
+  }
+
+  // Redirect to the selected Faculty profile.
+  if ($faculty) {
+    $form_state->setRedirect('entity.node.canonical', [
+      'node' => $faculty->id(),
+    ]);
+    return;
   }
 
   // Fallback: redirect to the saved node.
