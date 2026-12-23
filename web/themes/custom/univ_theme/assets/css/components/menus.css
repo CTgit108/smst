@@ -147,7 +147,7 @@
   position: relative;
 }
 
-.nav-dropdown > li.has-dropdown:after {
+/* .nav-dropdown > li.has-dropdown:after {
   content: "\203A";
   position: absolute;
   right: 15px;
@@ -155,7 +155,7 @@
   transform: translateY(-50%);
   font-size: 18px;
   color: #999;
-}
+} */
 
 .nav-dropdown > li > a {
   width: 100%;
