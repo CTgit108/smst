@@ -1713,10 +1713,12 @@
           }
         }
         .mark-retired {
-          background: #ffc107;
-          padding: 3px 7px;
-          text-decoration: none;
-          color: black;
+          a {
+            background: #ffc107;
+            padding: 3px 7px;
+            text-decoration: none;
+            color: black;
+          }
         }
       }
     }
